@@ -1,0 +1,62 @@
+[
+  {
+    "id": "B01",
+    "nombre": "Frigorífico Regional Ejemplo S.A.C. (FICTICIO)",
+    "tipo": "Frigorífico regional",
+    "producto": "Carne de alpaca y ovino en pie",
+    "sectores": ["alpaca_fibra", "agricola"],
+    "precioReferencia": "S/ 9.50 por kg en pie (referencia DEMO)",
+    "contacto": "+51 900 000 001 (ficticio)",
+    "provincias": ["Canchis", "Espinar", "Canas"]
+  },
+  {
+    "id": "B02",
+    "nombre": "Acopiador de Fibra Demo Andina (FICTICIO)",
+    "tipo": "Acopiador de fibra",
+    "producto": "Fibra de alpaca clasificada",
+    "sectores": ["alpaca_fibra", "textil"],
+    "precioReferencia": "S/ 14 por libra, fibra huacaya (referencia DEMO)",
+    "contacto": "+51 900 000 002 (ficticio)",
+    "provincias": ["Espinar", "Chumbivilcas", "Canchis"]
+  },
+  {
+    "id": "B03",
+    "nombre": "Restaurante Muestra Plaza Cusco (FICTICIO)",
+    "tipo": "Restaurante",
+    "producto": "Papa nativa, quesos, trucha y hortalizas",
+    "sectores": ["agricola", "agroindustria"],
+    "precioReferencia": "Contrato de compra mensual a precio fijo (DEMO)",
+    "contacto": "+51 900 000 003 (ficticio)",
+    "provincias": ["Cusco", "Urubamba", "Calca", "Quispicanchi"]
+  },
+  {
+    "id": "B04",
+    "nombre": "Programa de Compras Públicas (ejemplo de convenio, FICTICIO)",
+    "tipo": "Compras públicas",
+    "producto": "Alimentos para programas sociales; uniformes y chompas",
+    "sectores": ["agroindustria", "agricola", "textil"],
+    "precioReferencia": "Precio según bases del proceso (DEMO)",
+    "contacto": "compras-demo@ejemplo.pe (ficticio)",
+    "provincias": ["Todas"]
+  },
+  {
+    "id": "B05",
+    "nombre": "Cooperativa Lanera Prueba (FICTICIO)",
+    "tipo": "Cooperativa",
+    "producto": "Hilado y prendas tejidas para exportación",
+    "sectores": ["textil", "alpaca_fibra"],
+    "precioReferencia": "Pedido anticipado con adelanto del 30 % (DEMO)",
+    "contacto": "+51 900 000 005 (ficticio)",
+    "provincias": ["Canchis", "Quispicanchi", "Cusco"]
+  },
+  {
+    "id": "B06",
+    "nombre": "Hotel Modelo Valle Sagrado (FICTICIO)",
+    "tipo": "Hotel y turismo",
+    "producto": "Servicios de transporte, alimentos y artesanía",
+    "sectores": ["servicios", "textil", "agroindustria"],
+    "precioReferencia": "Convenio trimestral (DEMO)",
+    "contacto": "+51 900 000 006 (ficticio)",
+    "provincias": ["Urubamba", "Calca", "Cusco"]
+  }
+]

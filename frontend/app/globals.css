@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-arena text-stone-900 antialiased;
+}
+
+/* Transición suave del color de los distritos al simular el avance de la sequía */
+.leaflet-interactive {
+  transition: fill 0.9s ease, fill-opacity 0.9s ease;
+}
+.leaflet-tooltip {
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

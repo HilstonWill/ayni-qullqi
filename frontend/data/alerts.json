@@ -1,0 +1,974 @@
+[
+ {
+  "ubigeo": "080101",
+  "distrito": "Cusco",
+  "provincia": "Cusco",
+  "nivel_nov": "ambar",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080102",
+  "distrito": "Ccorca",
+  "provincia": "Cusco",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080103",
+  "distrito": "Poroy",
+  "provincia": "Cusco",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080104",
+  "distrito": "San Jerónimo",
+  "provincia": "Cusco",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080105",
+  "distrito": "San Sebastián",
+  "provincia": "Cusco",
+  "nivel_nov": "ambar",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080106",
+  "distrito": "Santiago",
+  "provincia": "Cusco",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080107",
+  "distrito": "Saylla",
+  "provincia": "Cusco",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080108",
+  "distrito": "Wanchaq",
+  "provincia": "Cusco",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080201",
+  "distrito": "Acomayo",
+  "provincia": "Acomayo",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080202",
+  "distrito": "Acopia",
+  "provincia": "Acomayo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080203",
+  "distrito": "Acos",
+  "provincia": "Acomayo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080204",
+  "distrito": "Mosoc Llacta",
+  "provincia": "Acomayo",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080205",
+  "distrito": "Pomacanchi",
+  "provincia": "Acomayo",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080206",
+  "distrito": "Rondocan",
+  "provincia": "Acomayo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080207",
+  "distrito": "Sangarara",
+  "provincia": "Acomayo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080301",
+  "distrito": "Anta",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080302",
+  "distrito": "Ancahuasi",
+  "provincia": "Anta",
+  "nivel_nov": "ambar",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080303",
+  "distrito": "Cachimayo",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080304",
+  "distrito": "Chinchaypujio",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080305",
+  "distrito": "Huarocondo",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080306",
+  "distrito": "Limatambo",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080307",
+  "distrito": "Mollepata",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080308",
+  "distrito": "Pucyura",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080309",
+  "distrito": "Zurite",
+  "provincia": "Anta",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080401",
+  "distrito": "Calca",
+  "provincia": "Calca",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080402",
+  "distrito": "Coya",
+  "provincia": "Calca",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080403",
+  "distrito": "Lamay",
+  "provincia": "Calca",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080404",
+  "distrito": "Lares",
+  "provincia": "Calca",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080405",
+  "distrito": "Písac",
+  "provincia": "Calca",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080406",
+  "distrito": "San Salvador",
+  "provincia": "Calca",
+  "nivel_nov": "ambar",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080407",
+  "distrito": "Taray",
+  "provincia": "Calca",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080408",
+  "distrito": "Yanatile",
+  "provincia": "Calca",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080501",
+  "distrito": "Yanaoca",
+  "provincia": "Canas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080502",
+  "distrito": "Checca",
+  "provincia": "Canas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080503",
+  "distrito": "Kunturkanki",
+  "provincia": "Canas",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080504",
+  "distrito": "Langui",
+  "provincia": "Canas",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080505",
+  "distrito": "Layo",
+  "provincia": "Canas",
+  "nivel_nov": "verde",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080506",
+  "distrito": "Pampamarca",
+  "provincia": "Canas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080507",
+  "distrito": "Quehue",
+  "provincia": "Canas",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080508",
+  "distrito": "Túpac Amaru",
+  "provincia": "Canas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080601",
+  "distrito": "Sicuani",
+  "provincia": "Canchis",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080602",
+  "distrito": "Checacupe",
+  "provincia": "Canchis",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080603",
+  "distrito": "Combapata",
+  "provincia": "Canchis",
+  "nivel_nov": "verde",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080604",
+  "distrito": "Marangani",
+  "provincia": "Canchis",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080605",
+  "distrito": "Pitumarca",
+  "provincia": "Canchis",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080606",
+  "distrito": "San Pablo",
+  "provincia": "Canchis",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080607",
+  "distrito": "San Pedro",
+  "provincia": "Canchis",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080608",
+  "distrito": "Tinta",
+  "provincia": "Canchis",
+  "nivel_nov": "verde",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080701",
+  "distrito": "Santo Tomás",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080702",
+  "distrito": "Capacmarca",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080703",
+  "distrito": "Chamaca",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080704",
+  "distrito": "Colquemarca",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080705",
+  "distrito": "Livitaca",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080706",
+  "distrito": "Llusco",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080707",
+  "distrito": "Quiñota",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080708",
+  "distrito": "Velille",
+  "provincia": "Chumbivilcas",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080801",
+  "distrito": "Espinar",
+  "provincia": "Espinar",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080802",
+  "distrito": "Condoroma",
+  "provincia": "Espinar",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080803",
+  "distrito": "Coporaque",
+  "provincia": "Espinar",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080804",
+  "distrito": "Ocoruro",
+  "provincia": "Espinar",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080805",
+  "distrito": "Pallpata",
+  "provincia": "Espinar",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080806",
+  "distrito": "Pichigua",
+  "provincia": "Espinar",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080807",
+  "distrito": "Suyckutambo",
+  "provincia": "Espinar",
+  "nivel_nov": "verde",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080808",
+  "distrito": "Alto Pichigua",
+  "provincia": "Espinar",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080901",
+  "distrito": "Santa Ana",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080902",
+  "distrito": "Echarati",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080903",
+  "distrito": "Huayopata",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080904",
+  "distrito": "Maranura",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080905",
+  "distrito": "Ocobamba",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080906",
+  "distrito": "Quellouno",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080907",
+  "distrito": "Kimbiri",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080908",
+  "distrito": "Santa Teresa",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080909",
+  "distrito": "Vilcabamba",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "080910",
+  "distrito": "Pichari",
+  "provincia": "La Convención",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081001",
+  "distrito": "Paruro",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081002",
+  "distrito": "Accha",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081003",
+  "distrito": "Ccapi",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081004",
+  "distrito": "Colcha",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081005",
+  "distrito": "Huanoquite",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081006",
+  "distrito": "Omacha",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081007",
+  "distrito": "Paccaritambo",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081008",
+  "distrito": "Pillpinto",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081009",
+  "distrito": "Yaurisque",
+  "provincia": "Paruro",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081101",
+  "distrito": "Paucartambo",
+  "provincia": "Paucartambo",
+  "nivel_nov": "ambar",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081102",
+  "distrito": "Caicay",
+  "provincia": "Paucartambo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081103",
+  "distrito": "Challabamba",
+  "provincia": "Paucartambo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081104",
+  "distrito": "Colquepata",
+  "provincia": "Paucartambo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081105",
+  "distrito": "Huancarani",
+  "provincia": "Paucartambo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081106",
+  "distrito": "Kosñipata",
+  "provincia": "Paucartambo",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081201",
+  "distrito": "Urcos",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081202",
+  "distrito": "Andahuaylillas",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081203",
+  "distrito": "Camanti",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081204",
+  "distrito": "Ccarhuayo",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081205",
+  "distrito": "Ccatca",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081206",
+  "distrito": "Cusipata",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081207",
+  "distrito": "Huaro",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "verde",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081208",
+  "distrito": "Lucre",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081209",
+  "distrito": "Marcapata",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081210",
+  "distrito": "Ocongate",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081211",
+  "distrito": "Oropesa",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081212",
+  "distrito": "Quiquijana",
+  "provincia": "Quispicanchi",
+  "nivel_nov": "ambar",
+  "nivel_dic": "rojo",
+  "nivel_ene": "rojo",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081301",
+  "distrito": "Urubamba",
+  "provincia": "Urubamba",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081302",
+  "distrito": "Chinchero",
+  "provincia": "Urubamba",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081303",
+  "distrito": "Huayllabamba",
+  "provincia": "Urubamba",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081304",
+  "distrito": "Machu Picchu",
+  "provincia": "Urubamba",
+  "nivel_nov": "verde",
+  "nivel_dic": "ambar",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081305",
+  "distrito": "Maras",
+  "provincia": "Urubamba",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081306",
+  "distrito": "Ollantaytambo",
+  "provincia": "Urubamba",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "verde",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ },
+ {
+  "ubigeo": "081307",
+  "distrito": "Yucay",
+  "provincia": "Urubamba",
+  "nivel_nov": "verde",
+  "nivel_dic": "verde",
+  "nivel_ene": "ambar",
+  "fuente": "DEMO basada en escenario CENEPRED"
+ }
+]

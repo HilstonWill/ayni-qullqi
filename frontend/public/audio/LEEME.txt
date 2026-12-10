@@ -1,0 +1,9 @@
+Coloque aquí los audios de la alerta grabados por el líder del equipo:
+
+  alerta-qu.mp3   (Runasimi)
+  alerta-es.mp3   (Español)
+
+Texto sugerido (español): "Aviso SENAMHI/ENFEN: su distrito está en riesgo muy alto de sequía
+de diciembre a febrero. ¿Quiere saber si su negocio aguanta? Responda con 5 datos."
+
+Mientras no existan, la burbuja de audio muestra el aviso "Audio pendiente de grabar".

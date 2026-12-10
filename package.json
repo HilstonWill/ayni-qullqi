@@ -1,0 +1,14 @@
+{
+  "name": "ayni-qullqi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ayni Qullqi — alerta, prueba de estrés y respaldo financiero para MYPE frente a El Niño (demo, Hackathon COREMYPE Cusco 2026).",
+  "scripts": {
+    "sync": "node scripts/sync-shared.mjs",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "test": "npm --prefix backend test",
+    "build": "npm run sync && npm --prefix backend run build && npm --prefix frontend run build",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev"
+  }
+}
