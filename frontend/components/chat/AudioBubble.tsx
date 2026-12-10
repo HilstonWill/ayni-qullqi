@@ -53,7 +53,7 @@ export function AudioBubble({ idioma, etiqueta }: { idioma: Idioma; etiqueta: st
             />
           ))}
         </div>
-        <span className="text-[11px] text-stone-500">
+        <span className="text-[11px] text-tinta-tenue">
           {etiqueta} · {idioma === "qu" ? "Runasimi" : "Español"}
         </span>
       </div>

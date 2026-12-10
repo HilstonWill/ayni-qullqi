@@ -11,13 +11,13 @@ import { useDatos } from "@/store/useDatos";
 
 type CampoNum = "ventasMensuales" | "costosVariablesPct" | "costosFijosMensuales" | "cuotaActual" | "cajaDisponible" | "ultimoCreditoMonto";
 
-const CAMPOS: Array<{ k: CampoNum; label: string; ayuda: string; sufijo?: string; prefijo?: string; extra?: boolean }> = [
-  { k: "ventasMensuales", label: "1. Ventas en un mes normal", ayuda: "Promedio de lo que vende al mes cuando no hay sequía.", prefijo: "S/" },
-  { k: "costosVariablesPct", label: "2. Costos que suben con la venta", ayuda: "Insumos, forraje, materia prima: qué parte de cada S/ 100 vendido se gasta.", sufijo: "%" },
-  { k: "costosFijosMensuales", label: "3. Gastos fijos del mes", ayuda: "Alquiler, sueldos, luz, transporte: lo que paga venda o no venda.", prefijo: "S/" },
-  { k: "cuotaActual", label: "4. Cuota que ya paga", ayuda: "Cuota mensual de sus créditos actuales (0 si no tiene).", prefijo: "S/" },
-  { k: "cajaDisponible", label: "5. Ahorros y efectivo", ayuda: "Dinero que tiene disponible hoy para emergencias.", prefijo: "S/" },
-  { k: "ultimoCreditoMonto", label: "Último crédito recibido", ayuda: "Sirve para calcular el tope del crédito nuevo (50 % del último, máximo S/ 10,000).", prefijo: "S/", extra: true },
+const CAMPOS: Array<{ k: CampoNum; label: string; ayuda: string; sufijo?: string; prefijo?: string; extra?: boolean; max: number; paso: number }> = [
+  { k: "ventasMensuales", label: "1. Ventas en un mes normal", ayuda: "Promedio de lo que vende al mes cuando no hay sequía.", prefijo: "S/", max: 30000, paso: 100 },
+  { k: "costosVariablesPct", label: "2. Costos que suben con la venta", ayuda: "Insumos, forraje, materia prima: qué parte de cada S/ 100 vendido se gasta.", sufijo: "%", max: 95, paso: 1 },
+  { k: "costosFijosMensuales", label: "3. Gastos fijos del mes", ayuda: "Alquiler, sueldos, luz, transporte: lo que paga venda o no venda.", prefijo: "S/", max: 15000, paso: 50 },
+  { k: "cuotaActual", label: "4. Cuota que ya paga", ayuda: "Cuota mensual de sus créditos actuales (0 si no tiene).", prefijo: "S/", max: 5000, paso: 10 },
+  { k: "cajaDisponible", label: "5. Ahorros y efectivo", ayuda: "Dinero que tiene disponible hoy para emergencias.", prefijo: "S/", max: 50000, paso: 100 },
+  { k: "ultimoCreditoMonto", label: "Último crédito recibido", ayuda: "Sirve para calcular el tope del crédito nuevo (50 % del último, máximo S/ 10,000).", prefijo: "S/", extra: true, max: 30000, paso: 500 },
 ];
 
 function aTexto(e: EntradaMype, k: CampoNum): string {
@@ -122,28 +122,44 @@ export function InputsForm({ compacto = false, conDistrito = true }: { compacto?
           ))}
         </Select>
       </div>
-      {CAMPOS.map((c) => (
-        <div key={c.k} className="grid gap-1">
-          <Label htmlFor={c.k} className="flex items-center gap-1">
-            {c.label}
-            <InfoTip supuesto={c.ayuda} />
-          </Label>
-          <div className="relative">
-            {c.prefijo && <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-500">{c.prefijo}</span>}
-            <Input
-              id={c.k}
-              inputMode="decimal"
-              value={textos[c.k]}
+      {CAMPOS.map((c) => {
+        const valorNum = Number(textos[c.k].replace(",", ".")) || 0;
+        const max = Math.max(c.max, Math.ceil((valorNum * 1.25) / c.paso) * c.paso);
+        const pctRango = Math.min(100, (valorNum / max) * 100);
+        return (
+          <div key={c.k} className="grid gap-1" data-guia={c.k === "ventasMensuales" ? "datos" : undefined}>
+            <Label htmlFor={c.k} className="flex items-center gap-1">
+              {c.label}
+              <InfoTip supuesto={c.ayuda} />
+            </Label>
+            <div className="relative">
+              {c.prefijo && <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-tinta-tenue">{c.prefijo}</span>}
+              <Input
+                id={c.k}
+                inputMode="decimal"
+                value={textos[c.k]}
+                onChange={(e) => cambiar(c.k, e.target.value)}
+                onFocus={(e) => e.target.select()}
+                className={cn("tabular", c.prefijo && "pl-9", c.sufijo && "pr-8", errores[c.k] && "border-semaforo-rojo ring-1 ring-semaforo-rojo")}
+                aria-invalid={!!errores[c.k]}
+              />
+              {c.sufijo && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-tinta-tenue">{c.sufijo}</span>}
+            </div>
+            <input
+              type="range"
+              className="rango"
+              aria-label={`Ajustar: ${c.label}`}
+              min={0}
+              max={max}
+              step={c.paso}
+              value={Math.min(valorNum, max)}
+              style={{ ["--p" as string]: `${pctRango}%` }}
               onChange={(e) => cambiar(c.k, e.target.value)}
-              onFocus={(e) => e.target.select()}
-              className={cn(c.prefijo && "pl-9", c.sufijo && "pr-8", errores[c.k] && "border-semaforo-rojo ring-1 ring-semaforo-rojo")}
-              aria-invalid={!!errores[c.k]}
             />
-            {c.sufijo && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-stone-500">{c.sufijo}</span>}
+            {errores[c.k] && <p className="text-xs font-medium text-semaforo-rojo">{errores[c.k]}</p>}
           </div>
-          {errores[c.k] && <p className="text-xs font-medium text-semaforo-rojo">{errores[c.k]}</p>}
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

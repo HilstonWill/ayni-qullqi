@@ -135,7 +135,7 @@ export function MypeChat({ animarInicio = false, className }: { animarInicio?: b
 
   return (
     <PhoneFrame idioma={idioma} escribiendo={escribiendo} className={className}>
-      <div className="mx-auto mb-3 w-fit rounded-md bg-[#FFF5C4] px-3 py-1 text-center text-[11px] text-stone-700 shadow-sm">
+      <div className="mx-auto mb-3 w-fit rounded-md bg-[#FFF5C4] px-3 py-1 text-center text-[11px] text-tinta-suave shadow-panel">
         🔒 Simulación · datos de demostración
       </div>
 

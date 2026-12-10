@@ -1,3 +1,11 @@
+/* VOICE   trabajo: herramienta financiera que ven la MYPE, la Caja y el Estado; sobria y precisa
+   IDEA    el aguayo andino (franjas tejidas) llevado a la mesa de riesgos de una Caja
+   PICTURE el resultado vivo: semáforo de 3 escenarios, la caja que se agota y el mapa de Cusco
+   COLOUR  fondo blanco, tinta #14201A, verde andino dominante, terracota de acento, oro puntual;
+           semáforo validado con dataviz (#15803D · #E39B0B · #B42318)
+   TYPE    Sora (títulos) + Inter (texto)
+   LAYOUT  escritorio: encabezado de vista con guía (?) y acciones, contenido en columnas;
+           móvil: título, resultado, controles */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,22 +14,117 @@
   color-scheme: light;
 }
 
-body {
-  @apply bg-arena text-stone-900 antialiased;
+* {
+  min-width: 0;
 }
 
-/* Transición suave del color de los distritos al simular el avance de la sequía */
+body {
+  @apply bg-white text-tinta antialiased;
+  overflow-x: clip;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Franja de aguayo: firma visual de la marca */
+.aguayo {
+  background: repeating-linear-gradient(
+    90deg,
+    #0e3b26 0 18px,
+    #1f7a4d 18px 30px,
+    #e3a92b 30px 34px,
+    #c2562d 34px 46px,
+    #f6f1e7 46px 49px,
+    #c2562d 49px 52px,
+    #1f7a4d 52px 64px
+  );
+}
+
+/* Controles deslizantes con el estilo de la marca */
+input[type="range"].rango {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].rango::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1f7a4d var(--p, 50%), #e3e6e1 var(--p, 50%));
+}
+input[type="range"].rango::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e3e6e1;
+}
+input[type="range"].rango::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #1f7a4d;
+}
+input[type="range"].rango::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -8px;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1f7a4d;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s;
+}
+input[type="range"].rango::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #1f7a4d;
+}
+input[type="range"].rango:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+input[type="range"].rango:focus-visible {
+  outline: none;
+}
+input[type="range"].rango:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(31, 122, 77, 0.25);
+}
+
+/* Transición suave del color de los distritos */
 .leaflet-interactive {
   transition: fill 0.9s ease, fill-opacity 0.9s ease;
 }
 .leaflet-tooltip {
   border-radius: 10px;
   padding: 8px 10px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e3e6e1;
+  box-shadow: 0 8px 24px rgba(20, 32, 26, 0.14);
+}
+.leaflet-container {
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {

@@ -3,7 +3,7 @@
 // Aquí viven los datos de la MYPE de la mesa: nunca se envían a un servidor.
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
-import type { EntradaMype, Supuestos } from "@/lib/engine/types";
+import type { EntradaMype, EscenarioId, Supuestos } from "@/lib/engine/types";
 import { ChatPaso, type Idioma } from "@/lib/chat/script";
 import type { Mes } from "@/lib/labels";
 
@@ -64,6 +64,12 @@ interface AyniState {
   estados: Record<string, EstadoCliente>;
   validaciones: Validacion[];
   demoPaso: number;
+  /** Escenario resaltado en las tarjetas y el gráfico (interacción). */
+  escenarioFoco: EscenarioId | null;
+  /** El gráfico de caja incluye el crédito sugerido. */
+  conCredito: boolean;
+  /** Plazo elegido en el simulador de plazo (null = el recomendado). */
+  plazoElegido: number | null;
 
   setIdioma: (i: Idioma) => void;
   setConsentimiento: (v: boolean) => void;
@@ -77,6 +83,9 @@ interface AyniState {
   agregarValidacion: (v: Validacion) => void;
   eliminarValidacion: (id: string) => void;
   setDemoPaso: (p: number) => void;
+  setEscenarioFoco: (e: EscenarioId | null) => void;
+  setConCredito: (v: boolean) => void;
+  setPlazoElegido: (n: number | null) => void;
   cargarMypeDemo: () => void;
   borrarMype: () => void;
   reiniciarDemo: () => void;
@@ -126,6 +135,9 @@ export const useAyni = create<AyniState>()(
       estados: {},
       validaciones: [],
       demoPaso: 0,
+      escenarioFoco: null,
+      conCredito: true,
+      plazoElegido: null,
 
       setIdioma: (idioma) => set({ idioma }),
       setConsentimiento: (consentimiento) => set({ consentimiento }),
@@ -145,6 +157,9 @@ export const useAyni = create<AyniState>()(
       agregarValidacion: (v) => set((s) => ({ validaciones: [...s.validaciones, v] })),
       eliminarValidacion: (id) => set((s) => ({ validaciones: s.validaciones.filter((v) => v.id !== id) })),
       setDemoPaso: (demoPaso) => set({ demoPaso }),
+      setEscenarioFoco: (escenarioFoco) => set({ escenarioFoco }),
+      setConCredito: (conCredito) => set({ conCredito }),
+      setPlazoElegido: (plazoElegido) => set({ plazoElegido }),
       cargarMypeDemo: () =>
         set({
           nombreMype: MYPE_DEMO.nombre,

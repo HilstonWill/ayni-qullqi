@@ -34,3 +34,10 @@ Lo que la especificación no definía, o donde hubo que elegir. Se tomó la opci
 23. **Hidratación:** el estado persistido se rehidrata en el cliente (`skipHydration` + `rehydrate()` en `Providers`) para evitar diferencias con el HTML del servidor.
 24. La preaprobación desde el chat de la MYPE ("Activar mi preaprobación") registra directamente el estado "preaprobado" (simulado), que se ve en el tablero de la Caja como NUEVA. La Caja también puede preaprobar desde el panel lateral.
 25. Fuentes: Inter (texto) y Baloo 2 (títulos), con `next/font`. Requieren internet **al compilar**, no al usar la app.
+
+## Rediseño visual (v2)
+26. **Identidad:** franja de aguayo (textil andino) como firma, en la barra superior, la portada y el pie de página. Fondo blanco, verde andino profundo en las bandas, terracota como acento y tipografías Sora (títulos) e Inter (texto). El ícono (gota con moneda) está en `app/icon.svg`, `app/favicon.ico` y `app/apple-icon.png`.
+27. **Semáforo validado** con el script de la skill dataviz (`validate_palette.js`). El original (#16A34A / #D97706 / #DC2626) fallaba la separación rojo-ámbar (ΔE 14.4 < 15). El nuevo, #15803D / #E39B0B / #B42318, pasa todas las pruebas. El ámbar tiene poco contraste sobre blanco, así que siempre va con etiqueta directa, ícono y texto (nunca solo color).
+28. **Gráficos** según las reglas de dataviz: líneas de 2 px, cuadrícula fina y sólida, etiquetas directas al final de cada línea, leyenda, tooltip con cruz y un solo eje.
+29. **Guía (?) en cada vista** (`components/guia/Guia.tsx`, contenido en `lib/guias.ts`): un panel que explica cada componente y un recorrido guiado que resalta en pantalla los elementos marcados con `data-guia`.
+30. **Interactividad:** simulador en la portada; deslizadores en los 5 datos; tarjetas de escenario que resaltan su línea en el gráfico; interruptor con o sin crédito; simulador de plazo; en la Caja, barra de distribución que filtra, búsqueda, columnas ordenables y preaprobación masiva; en el Estado, línea de tiempo con reproducción, ficha de distrito al hacer clic y ranking de provincias que resalta el mapa; resumen automático en Validación.

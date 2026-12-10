@@ -3,14 +3,14 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-andino focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-andino focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-andino text-white hover:bg-andino-dark",
-        acento: "bg-terracota text-white hover:bg-terracota/90",
-        outline: "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
-        ghost: "text-stone-700 hover:bg-stone-100",
+        default: "bg-andino text-white shadow-panel hover:bg-andino-dark",
+        acento: "bg-terracota text-white shadow-panel hover:bg-terracota-dark",
+        outline: "border border-linea bg-white text-tinta shadow-panel hover:border-andino/50 hover:bg-andino-wash",
+        ghost: "text-tinta-suave hover:bg-andino-wash hover:text-tinta",
         destructive: "bg-semaforo-rojo text-white hover:bg-semaforo-rojo/90",
       },
       size: {

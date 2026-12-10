@@ -18,6 +18,9 @@ export interface DistrictMapProps {
   alto?: number | string;
   conMosaicos?: boolean;
   resaltar?: string; // ubigeo a resaltar (la MYPE de la mesa)
+  seleccionado?: string | null;
+  provinciaFoco?: string | null;
+  onSeleccionar?: (ubigeo: string) => void;
 }
 
 function Encuadre({ datos }: { datos: FeatureCollection | null }) {
@@ -30,12 +33,22 @@ function Encuadre({ datos }: { datos: FeatureCollection | null }) {
   return null;
 }
 
-export default function DistrictMapClient({ mes, alertas, conteos = {}, alto = 520, conMosaicos = true, resaltar }: DistrictMapProps) {
+export default function DistrictMapClient({
+  mes,
+  alertas,
+  conteos = {},
+  alto = 520,
+  conMosaicos = true,
+  resaltar,
+  seleccionado,
+  provinciaFoco,
+  onSeleccionar,
+}: DistrictMapProps) {
   const [geo, setGeo] = useState<FeatureCollection<Geometry, Props> | null>(null);
   const [error, setError] = useState(false);
   const capa = useRef<L.GeoJSON | null>(null);
-  const actual = useRef({ mes, alertas, conteos, resaltar });
-  actual.current = { mes, alertas, conteos, resaltar };
+  const actual = useRef({ mes, alertas, conteos, resaltar, seleccionado, provinciaFoco, onSeleccionar });
+  actual.current = { mes, alertas, conteos, resaltar, seleccionado, provinciaFoco, onSeleccionar };
 
   useEffect(() => {
     fetch("/geo/cusco-distritos.geojson")
@@ -51,12 +64,14 @@ export default function DistrictMapClient({ mes, alertas, conteos = {}, alto = 5
 
   const estilo = (f?: Feature<Geometry, Props>): L.PathOptions => {
     const ub = f?.properties.ubigeo ?? "";
-    const destacado = ub === actual.current.resaltar;
+    const elegido = ub === actual.current.seleccionado;
+    const destacado = elegido || ub === actual.current.resaltar;
+    const fuera = !!actual.current.provinciaFoco && f?.properties.provincia !== actual.current.provinciaFoco;
     return {
       fillColor: NIVEL_COLOR[nivelDe(ub)],
-      fillOpacity: 0.72,
-      color: destacado ? "#111827" : "#ffffff",
-      weight: destacado ? 3 : 0.8,
+      fillOpacity: fuera ? 0.18 : elegido ? 0.92 : 0.74,
+      color: destacado ? "#14201A" : "#ffffff",
+      weight: elegido ? 3.5 : destacado ? 2.5 : 0.8,
     };
   };
 
@@ -64,7 +79,7 @@ export default function DistrictMapClient({ mes, alertas, conteos = {}, alto = 5
   useEffect(() => {
     capa.current?.setStyle((f) => estilo(f as Feature<Geometry, Props>));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mes, alertas, resaltar]);
+  }, [mes, alertas, resaltar, seleccionado, provinciaFoco]);
 
   const alEntrar = (f: Feature<Geometry, Props>, layer: L.Layer) => {
     (layer as L.Path).bindTooltip(
@@ -85,20 +100,21 @@ export default function DistrictMapClient({ mes, alertas, conteos = {}, alto = 5
     layer.on({
       mouseover: (e) => (e.target as L.Path).setStyle({ weight: 2.5, color: "#1c1917" }),
       mouseout: (e) => (e.target as L.Path).setStyle(estilo(f)),
+      click: () => actual.current.onSeleccionar?.(f.properties.ubigeo),
     });
   };
 
   if (error) {
-    return <div className="flex items-center justify-center rounded-xl bg-stone-100 text-stone-500" style={{ height: alto }}>No se pudo cargar el mapa.</div>;
+    return <div className="flex items-center justify-center rounded-xl bg-andino-wash text-tinta-tenue" style={{ height: alto }}>No se pudo cargar el mapa.</div>;
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-stone-200" style={{ height: alto }}>
+    <div data-guia="mapa" className="overflow-hidden rounded-xl border border-linea" style={{ height: alto }}>
       <MapContainer
         center={[-13.8, -72.0]}
         zoom={7}
         scrollWheelZoom={false}
-        style={{ height: "100%", width: "100%", background: "#EAE1CF" }}
+        style={{ height: "100%", width: "100%", background: "#EEF2EE" }}
         attributionControl={conMosaicos}
       >
         {conMosaicos && (

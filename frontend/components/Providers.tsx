@@ -44,7 +44,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       {listo ? (
         children
       ) : (
-        <div className="flex min-h-[50vh] items-center justify-center text-stone-500">Cargando…</div>
+        <div className="flex min-h-[50vh] items-center justify-center text-tinta-tenue">Cargando…</div>
       )}
       <Toaster />
     </>

@@ -32,12 +32,12 @@ export function Toaster() {
         <div
           key={t.id}
           onClick={() => remove(t.id)}
-          className="pointer-events-auto flex animate-aparecer items-start gap-3 rounded-xl border border-stone-200 bg-white p-4 shadow-lg"
+          className="pointer-events-auto flex animate-aparecer items-start gap-3 rounded-xl border border-linea bg-white p-4 shadow-lg"
         >
           {t.tipo === "info" ? <Info className="mt-0.5 h-5 w-5 text-sky-600" /> : <CheckCircle2 className="mt-0.5 h-5 w-5 text-semaforo-verde" />}
           <div>
-            <div className="font-semibold text-stone-900">{t.titulo}</div>
-            {t.detalle && <div className="text-sm text-stone-600">{t.detalle}</div>}
+            <div className="font-semibold text-tinta">{t.titulo}</div>
+            {t.detalle && <div className="text-sm text-tinta-suave">{t.detalle}</div>}
           </div>
         </div>
       ))}

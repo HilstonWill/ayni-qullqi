@@ -1,17 +1,22 @@
 "use client";
 import { CajaDashboard } from "@/components/caja/CajaDashboard";
 import { SelectorMes } from "@/components/estado/EstadoDashboard";
+import { PageHeader } from "@/components/PageHeader";
 
 export default function CajaPage() {
   return (
-    <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-3xl font-bold">Tablero del asesor · Caja</h1>
-          <p className="text-stone-600">Cartera ficticia evaluada con la prueba de estrés El Niño. Las preaprobaciones son simuladas.</p>
-        </div>
-        <SelectorMes />
-      </div>
+    <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
+      <PageHeader
+        vista="caja"
+        contexto="Vista del asesor de la Caja"
+        titulo="Cartera frente a la sequía"
+        descripcion="Cada cliente ficticio evaluado con la prueba de estrés El Niño. Las preaprobaciones son simuladas."
+        acciones={
+          <span data-guia="mes">
+            <SelectorMes />
+          </span>
+        }
+      />
       <CajaDashboard />
     </main>
   );

@@ -1,15 +1,16 @@
 "use client";
 import { EstadoDashboard } from "@/components/estado/EstadoDashboard";
+import { PageHeader } from "@/components/PageHeader";
 
 export default function EstadoPage() {
   return (
-    <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6">
-      <div className="mb-4">
-        <h1 className="font-display text-3xl font-bold">Tablero del Estado · Produce / GORE Cusco</h1>
-        <p className="text-stone-600">
-          Distritos de Cusco coloreados por nivel de alerta. Pase el cursor por un distrito para ver las MYPE en riesgo y las protegidas.
-        </p>
-      </div>
+    <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
+      <PageHeader
+        vista="estado"
+        contexto="Vista del Estado · Produce y GORE Cusco"
+        titulo="Cobertura de las MYPE por distrito"
+        descripcion="El avance de la sequía en Cusco y cuántas MYPE en riesgo ya tienen respaldo. Haga clic en un distrito para ver su ficha."
+      />
       <EstadoDashboard />
     </main>
   );

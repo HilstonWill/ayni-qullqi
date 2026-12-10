@@ -1,5 +1,6 @@
 "use client";
 import { ExternalLink, RotateCcw } from "lucide-react";
+import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { supuestosSchema } from "@/lib/engine/schema";
@@ -33,9 +34,9 @@ function Num({
           const n = Number(e.target.value);
           if (Number.isFinite(n)) onChange(pct ? n / 100 : n);
         }}
-        className={`${ancho} h-9 rounded-md border border-stone-300 bg-white px-2 text-right tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-andino`}
+        className={`${ancho} h-9 rounded-md border border-linea bg-white px-2 text-right tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-andino`}
       />
-      {pct && <span className="text-stone-500">%</span>}
+      {pct && <span className="text-tinta-tenue">%</span>}
     </span>
   );
 }
@@ -70,26 +71,27 @@ export default function SupuestosPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-3 py-6 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-3xl font-bold">Supuestos y fuentes</h1>
-          <p className="text-stone-600">
-            Todos los valores son <b>supuestos de demostración</b>: ajustarlos con los datos de la MYPE y de la Caja (lo valida el contador). Los
-            cambios recalculan todas las vistas al instante.
-          </p>
-        </div>
-        <Button variant="outline" disabled={!propios} onClick={() => (setSupuestos(null), toast("Supuestos restablecidos"))}>
-          <RotateCcw /> Restablecer
-        </Button>
-      </div>
+    <main className="mx-auto max-w-7xl space-y-6 px-3 py-6 sm:px-6 sm:py-8">
+      <PageHeader
+        vista="supuestos"
+        contexto="Transparencia del motor"
+        titulo="Supuestos y fuentes"
+        descripcion="Todos los valores son supuestos de demostración: se ajustan con los datos de la MYPE y de la Caja (lo valida el contador). Cada cambio recalcula todas las vistas al instante."
+        acciones={
+          <span data-guia="restablecer">
+            <Button variant="outline" disabled={!propios} onClick={() => (setSupuestos(null), toast("Supuestos restablecidos"))}>
+              <RotateCcw /> Restablecer
+            </Button>
+          </span>
+        }
+      />
 
-      <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+      <section data-guia="caidas" className="rounded-2xl border border-linea bg-white p-5 shadow-panel">
         <h2 className="mb-1 font-display text-xl font-bold">Caída de ventas por sector y escenario</h2>
-        <p className="mb-3 text-sm text-stone-500">Supuesto, ajustar con datos de la MYPE.</p>
+        <p className="mb-3 text-sm text-tinta-tenue">Supuesto, ajustar con datos de la MYPE.</p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
-            <thead className="bg-arena text-left text-xs uppercase text-stone-600">
+            <thead className="bg-andino-wash text-left text-xs text-tinta-suave">
               <tr>
                 <th className="p-2">Sector</th>
                 {ESCENARIOS.map((e) => (
@@ -101,7 +103,7 @@ export default function SupuestosPage() {
             </thead>
             <tbody>
               {SECTORES.map((sec) => (
-                <tr key={sec} className="border-t border-stone-100">
+                <tr key={sec} className="border-t border-linea">
                   <td className="p-2 font-medium">{SECTOR_LABEL[sec]}</td>
                   {ESCENARIOS.map((e) => (
                     <td key={e} className="p-2 text-right">
@@ -110,7 +112,7 @@ export default function SupuestosPage() {
                   ))}
                 </tr>
               ))}
-              <tr className="border-t-2 border-stone-200 bg-stone-50">
+              <tr className="border-t-2 border-linea bg-andino-wash">
                 <td className="p-2 font-medium">Alza de costos variables (forraje, agua)</td>
                 {ESCENARIOS.map((e) => (
                   <td key={e} className="p-2 text-right">
@@ -124,14 +126,14 @@ export default function SupuestosPage() {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+        <div data-guia="credito" className="rounded-2xl border border-linea bg-white p-5 shadow-panel">
           <h2 className="mb-3 font-display text-xl font-bold">Crédito y semáforo</h2>
-          <dl className="divide-y divide-stone-100 text-sm">
+          <dl className="divide-y divide-linea text-sm">
             {filas.map(([label, k, pct, nota]) => (
               <div key={k} className="flex items-center justify-between gap-3 py-2">
                 <dt>
                   <div className="font-medium">{label}</div>
-                  <div className="text-xs text-stone-500">{nota}</div>
+                  <div className="text-xs text-tinta-tenue">{nota}</div>
                 </dt>
                 <dd>
                   <Num pct={pct} paso={pct ? 1 : k.startsWith("plazo") || k === "mesesAlertaCaja" ? 1 : 100} valor={s[k] as number} onChange={(v) => actualizar((d) => void ((d[k] as number) = v))} />
@@ -141,11 +143,11 @@ export default function SupuestosPage() {
             <div className="flex items-center justify-between gap-3 py-2">
               <dt>
                 <div className="font-medium">Meses de gracia según la alerta del distrito</div>
-                <div className="text-xs text-stone-500">Los intereses se capitalizan durante la gracia</div>
+                <div className="text-xs text-tinta-tenue">Los intereses se capitalizan durante la gracia</div>
               </dt>
               <dd className="flex gap-2">
                 {(["verde", "ambar", "rojo"] as const).map((n) => (
-                  <label key={n} className="flex flex-col items-center text-xs capitalize text-stone-500">
+                  <label key={n} className="flex flex-col items-center text-xs capitalize text-tinta-tenue">
                     {n === "ambar" ? "ámbar" : n}
                     <Num ancho="w-14" paso={1} valor={s.graciaPorNivel[n]} onChange={(v) => actualizar((d) => void (d.graciaPorNivel[n] = Math.round(v)))} />
                   </label>
@@ -155,21 +157,21 @@ export default function SupuestosPage() {
           </dl>
         </div>
 
-        <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+        <div data-guia="fuentes" className="rounded-2xl border border-linea bg-white p-5 shadow-panel">
           <h2 className="mb-3 font-display text-xl font-bold">Fuentes</h2>
           <ul className="space-y-3 text-sm">
             {fuentes.map((f) => (
-              <li key={f.id} className="rounded-lg border border-stone-100 p-3">
+              <li key={f.id} className="rounded-lg border border-linea p-3">
                 <a href={f.url} target="_blank" rel="noreferrer" className="flex items-start gap-1 font-semibold text-andino-dark hover:underline">
                   {f.nombre}
                   <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 </a>
-                <div className="text-stone-600">{f.uso}</div>
-                <div className="text-xs text-stone-400">Fecha: {f.fecha}</div>
+                <div className="text-tinta-suave">{f.uso}</div>
+                <div className="text-xs text-tinta-tenue">Fecha: {f.fecha}</div>
               </li>
             ))}
           </ul>
-          <div className="mt-4 rounded-lg bg-arena p-3 text-xs text-stone-600">
+          <div className="mt-4 rounded-lg bg-arena p-3 text-xs text-tinta-suave">
             <b>Fórmulas (sección 7.2):</b> ventas = ventas normales × (1 − caída) · cv = cv × (1 + alza) · margen = ventas × (1 − cv) − fijos · flujo
             = margen − cuota actual · meses = caja ÷ |flujo| si flujo &lt; 0 · cuota máx = máx(0, flujo × factor) · i = (1 + TEA)^(1/12) − 1 · cuota
             = P·i / (1 − (1 + i)^−n).

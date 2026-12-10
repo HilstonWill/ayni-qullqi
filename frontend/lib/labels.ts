@@ -28,7 +28,7 @@ export const ESCENARIO_LABEL: Record<EscenarioId, string> = {
 export const NIVEL_LABEL: Record<Nivel, string> = { verde: "Verde", ambar: "Ámbar", rojo: "Rojo" };
 export const NIVEL_RIESGO: Record<Nivel, string> = { verde: "bajo", ambar: "alto", rojo: "muy alto" };
 
-export const NIVEL_COLOR: Record<Nivel, string> = { verde: "#16A34A", ambar: "#D97706", rojo: "#DC2626" };
+export const NIVEL_COLOR: Record<Nivel, string> = { verde: "#15803D", ambar: "#E39B0B", rojo: "#B42318" };
 
 export const TIPO_LABEL: Record<Recomendacion["tipo"], string> = {
   credito: "Crédito de emergencia",

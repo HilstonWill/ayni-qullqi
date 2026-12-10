@@ -17,14 +17,14 @@ export function InfoTip({ supuesto, fuente, className }: { supuesto: string; fue
         }}
         onMouseEnter={() => setAbierto(true)}
         onMouseLeave={() => setAbierto(false)}
-        className="rounded-full text-stone-400 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-andino"
+        className="rounded-full text-tinta-tenue hover:text-andino focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-andino"
       >
         <Info className="h-3.5 w-3.5" />
       </button>
       {abierto && (
-        <span className="absolute bottom-full left-1/2 z-50 mb-2 w-60 -translate-x-1/2 rounded-lg bg-stone-900 p-2.5 text-left text-xs font-normal leading-snug text-white shadow-lg">
+        <span className="absolute bottom-full left-1/2 z-50 mb-2 w-60 -translate-x-1/2 rounded-lg bg-tinta p-2.5 text-left text-xs font-normal leading-snug text-white shadow-lg">
           <span className="block">{supuesto}</span>
-          {fuente && <span className="mt-1 block text-stone-300">Fuente: {fuente}</span>}
+          {fuente && <span className="mt-1 block text-white/70">Fuente: {fuente}</span>}
         </span>
       )}
     </span>

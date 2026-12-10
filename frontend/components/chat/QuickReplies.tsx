@@ -17,7 +17,7 @@ export function QuickReplies({ opciones, onElegir }: { opciones: Opcion[]; onEle
           disabled={o.disabled}
           onClick={() => onElegir(o.id)}
           className={cn(
-            "min-h-11 rounded-lg border bg-white px-3 py-2 text-[15px] font-semibold text-[#008069] shadow-sm transition hover:bg-green-50 disabled:opacity-40",
+            "min-h-11 rounded-lg border bg-white px-3 py-2 text-[15px] font-semibold text-[#008069] shadow-panel transition hover:bg-green-50 disabled:opacity-40",
             o.primaria && "border-[#008069]",
           )}
         >

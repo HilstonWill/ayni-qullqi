@@ -15,12 +15,12 @@ export function BuyersList({ sector, provincia }: { sector: Sector; provincia?: 
   return (
     <ul className="space-y-2">
       {lista.map((b) => (
-        <li key={b.id} className="rounded-lg border border-stone-200 bg-white p-2.5 text-sm">
-          <div className="font-semibold text-stone-900">{b.nombre}</div>
-          <div className="text-stone-600">
+        <li key={b.id} className="rounded-lg border border-linea bg-white p-2.5 text-sm">
+          <div className="font-semibold text-tinta">{b.nombre}</div>
+          <div className="text-tinta-suave">
             {b.tipo} · {b.producto}
           </div>
-          <div className="text-xs text-stone-500">{b.precioReferencia}</div>
+          <div className="text-xs text-tinta-tenue">{b.precioReferencia}</div>
           <div className="mt-1 flex items-center gap-1 text-xs text-andino-dark">
             <Phone className="h-3 w-3" />
             {b.contacto}

@@ -47,14 +47,14 @@ export function PreapprovalDrawer({ cliente, onClose }: { cliente: ClienteEvalua
       }
     >
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-stone-600">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-tinta-suave">
           <span>
             {cliente.distrito}, {cliente.provincia}
           </span>
           · <span>{SECTOR_LABEL[cliente.sector]}</span>· Alerta <NivelBadge nivel={cliente.nivelDistrito} />
         </div>
 
-        <div className="grid grid-cols-2 gap-2 rounded-xl border border-stone-200 bg-white p-3 text-sm sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-linea bg-white p-3 text-sm sm:grid-cols-3">
           {[
             ["Ventas/mes", soles(cliente.ventasMensuales)],
             ["Costos variables", pct(cliente.costosVariablesPct)],
@@ -64,7 +64,7 @@ export function PreapprovalDrawer({ cliente, onClose }: { cliente: ClienteEvalua
             ["Último crédito", soles(cliente.ultimoCreditoMonto ?? 0)],
           ].map(([k, v]) => (
             <div key={k}>
-              <div className="text-xs text-stone-500">{k}</div>
+              <div className="text-xs text-tinta-tenue">{k}</div>
               <div className="font-semibold">{v}</div>
             </div>
           ))}
@@ -73,7 +73,7 @@ export function PreapprovalDrawer({ cliente, onClose }: { cliente: ClienteEvalua
         <Recommendation rec={rec} />
         <ScenarioCards escenarios={cliente.escenarios} supuestos={supuestos} sector={cliente.sector} compacto />
 
-        <div className="rounded-xl border border-stone-200 bg-white p-3">
+        <div className="rounded-xl border border-linea bg-white p-3">
           <div className="mb-1 text-sm font-semibold">Caja proyectada a 12 meses (con el crédito sugerido)</div>
           <CashRunwayChart entrada={cliente} supuestos={supuestos} recomendacion={rec} alto={200} />
         </div>
@@ -93,7 +93,7 @@ export function PreapprovalDrawer({ cliente, onClose }: { cliente: ClienteEvalua
           </div>
         )}
 
-        <div className="sticky bottom-0 -mx-5 flex flex-wrap gap-2 border-t border-stone-200 bg-arena px-5 py-3">
+        <div className="sticky bottom-0 -mx-5 flex flex-wrap gap-2 border-t border-linea bg-arena px-5 py-3">
           {est ? (
             <>
               <Badge variant={est.tipo === "preaprobado" ? "verde" : "ambar"} className="px-3 py-1 text-sm">

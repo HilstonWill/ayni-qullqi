@@ -50,7 +50,7 @@ export function PhoneFrame({
         {children}
       </div>
       <div className="flex items-center gap-2 bg-[#F0F0F0] px-2 py-2">
-        <div className="flex flex-1 items-center gap-2 rounded-full bg-white px-3 py-2 text-sm text-stone-400">
+        <div className="flex flex-1 items-center gap-2 rounded-full bg-white px-3 py-2 text-sm text-tinta-tenue">
           <Paperclip className="h-4 w-4" />
           Mensaje (simulación)
         </div>

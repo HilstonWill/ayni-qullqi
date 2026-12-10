@@ -6,12 +6,12 @@ const badgeVariants = cva("inline-flex items-center gap-1 rounded-full px-2.5 py
   variants: {
     variant: {
       default: "bg-andino-light text-andino-dark",
-      verde: "bg-green-100 text-green-800",
-      ambar: "bg-amber-100 text-amber-800",
-      rojo: "bg-red-100 text-red-800",
-      outline: "border border-stone-300 text-stone-700",
+      verde: "bg-[#E7F4EC] text-semaforo-verde ring-1 ring-inset ring-semaforo-verde/20",
+      ambar: "bg-oro-light text-semaforo-ambarTexto ring-1 ring-inset ring-semaforo-ambar/30",
+      rojo: "bg-[#FBEAE8] text-semaforo-rojo ring-1 ring-inset ring-semaforo-rojo/20",
+      outline: "border border-linea text-tinta-suave",
       nueva: "bg-terracota text-white",
-      demo: "bg-stone-800 text-white",
+      demo: "bg-tinta text-white",
     },
   },
   defaultVariants: { variant: "default" },
