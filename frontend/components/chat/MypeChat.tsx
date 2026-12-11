@@ -3,7 +3,6 @@
 import { COMPRADORES } from "@ayni/financial-engine";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AudioBubble } from "@/components/chat/AudioBubble";
 import { ChatBubble, TypingBubble } from "@/components/chat/ChatBubble";
 import { PhoneFrame } from "@/components/chat/PhoneFrame";
 import { QuickReplies } from "@/components/chat/QuickReplies";
@@ -87,9 +86,6 @@ export function MypeChat({ className }: { className?: string }) {
         <>
           <ChatBubble de="bot" hora={hora}>
             {alerta}
-          </ChatBubble>
-          <ChatBubble de="bot" hora={hora}>
-            <AudioBubble idioma={idioma} etiqueta={t("audio", idioma)} />
           </ChatBubble>
         </>
       )}

@@ -68,5 +68,5 @@ Registro de lo que el prompt maestro no definía, o donde hubo que elegir. Se to
 ## Pendiente o fuera de alcance
 - No hay despliegue verificado (ni Render ni Vercel): falta configurar las cuentas, las variables y hacer la prueba de humo con URL real.
 - Sin pruebas E2E en navegador real; las pruebas de UI cubren cliente API, privacidad, CSV y rendimiento.
-- Traducción al quechua y audios de alerta pendientes de validación con hablantes.
+- Traducción al quechua pendiente de validación con hablantes. El aviso de voz del chat se quitó porque no hay audio grabado.
 - Verificación de fuentes oficiales (DU 015-2026, CENEPRED, SBS) antes del pitch.

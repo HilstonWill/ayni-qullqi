@@ -29,7 +29,6 @@ const T = {
     es: "ℹ️ Alerta de demostración: por ahora su distrito {distrito} no tiene alerta. Igual puede prepararse.",
     qu: null, // QU: revisar con el líder del equipo
   },
-  audio: { es: "Escuche el aviso", qu: null },
   invitacion: { es: "¿Quiere saber si su negocio aguanta una emergencia? Con 5 datos le damos un diagnóstico.", qu: null }, // QU: revisar
   si: { es: "Sí, quiero saber", qu: null },
   ahoraNo: { es: "Ahora no", qu: null },
@@ -61,7 +60,3 @@ export function t(clave: ClaveTexto, idioma: Idioma, vars: Record<string, string
   return base.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`);
 }
 
-/** Ruta del audio grabado por el líder del equipo (public/audio). */
-export function rutaAudio(idioma: Idioma): string {
-  return idioma === "qu" ? "/audio/alerta-qu.mp3" : "/audio/alerta-es.mp3";
-}
