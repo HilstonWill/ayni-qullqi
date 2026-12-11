@@ -70,7 +70,7 @@ export default function ValidacionPage() {
 
   const csv = () =>
     descargarArchivo(
-      `validacion-ayni-qullqi-${new Date().toISOString().slice(0, 10)}.csv`,
+      `validacion-qullqi-masi-${new Date().toISOString().slice(0, 10)}.csv`,
       aCsv(registros as unknown as Array<Record<string, unknown>>, [
         "fecha",
         "mype",

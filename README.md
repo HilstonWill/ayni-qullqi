@@ -76,7 +76,7 @@ Seguridad: helmet, CORS con lista exacta de orígenes, límite de peticiones, cu
 
 ## Despliegue
 
-**Producción actual:** web en https://qullqi-masi.vercel.app (Vercel, proyecto `ayni-qullqi`) y API en https://qullqi-masi.onrender.com/api/v1 (Render, servicio `qullqi-masi`). Ambas se despliegan solas desde `main`. Las direcciones anteriores (`ayni-qullqi.vercel.app`, `ayni-qullqi-api.onrender.com`) siguen activas.
+**Producción actual:** web en https://qullqi-masi.vercel.app (Vercel, proyecto `qullqi-masi`) y API en https://qullqi-masi.onrender.com/api/v1 (Render, servicio `qullqi-masi`), ambas desplegadas desde la rama `main` de [HilstonWill/qullqi-masi](https://github.com/HilstonWill/qullqi-masi). El dominio antiguo `ayni-qullqi.vercel.app` redirige al nuevo; la API antigua `ayni-qullqi-api` está retirada.
 
 **No hay despliegue verificado todavía.** Pasos previstos:
 

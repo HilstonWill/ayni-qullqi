@@ -184,7 +184,7 @@ export function Movimientos({ tipo }: { tipo: "ventas" | "gastos" }) {
               variant="outline"
               size="sm"
               disabled={!filtrados.length}
-              onClick={() => descargarArchivo(`${tipo}-ayni-qullqi.csv`, aCsv(filtrados as unknown as Array<Record<string, unknown>>, ["fecha", "concepto", "categoria", "importe", "metodo", "estado", ...(esVenta ? [] : ["tipo"])]), "text/csv;charset=utf-8")}
+              onClick={() => descargarArchivo(`${tipo}-qullqi-masi.csv`, aCsv(filtrados as unknown as Array<Record<string, unknown>>, ["fecha", "concepto", "categoria", "importe", "metodo", "estado", ...(esVenta ? [] : ["tipo"])]), "text/csv;charset=utf-8")}
             >
               <Download /> CSV
             </Button>

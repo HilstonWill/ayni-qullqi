@@ -34,7 +34,7 @@ export function usePasaporte() {
     setGenerando(true);
     try {
       const blob = await crearBlob();
-      descargarArchivo(`pasaporte-ayni-qullqi-${new Date().toISOString().slice(0, 10)}.pdf`, blob);
+      descargarArchivo(`pasaporte-qullqi-masi-${new Date().toISOString().slice(0, 10)}.pdf`, blob);
       toast("Pasaporte descargado", "Generado en este dispositivo. No se subió a ningún servidor.");
     } catch (err) {
       console.error(err);

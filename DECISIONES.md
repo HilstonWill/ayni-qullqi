@@ -56,7 +56,7 @@ Registro de lo que el prompt maestro no definía, o donde hubo que elegir. Se to
 34. **«Sus datos son suyos»**: exportar e importar una copia JSON local de los datos (base de portabilidad tipo Open Finance). No hay conexión con entidades: Open Finance real queda fuera de alcance.
 35. **Sequía y riego**: regla nueva que pide calcular el costo del riego de emergencia y consultar por riego tecnificado; actividad agrícola rotulada con cacao, café, cítricos y frutales.
 36. **Consejos nuevos**: crecer (comercio → servicio → producción), uso del celular y apoyos (PROCOMPITE, COREMYPE) con aviso de verificar requisitos en la fuente oficial. No se citan montos ni plazos de programas.
-37. **Dominio `qullqi-masi`**: web en `qullqi-masi.vercel.app` y API en `qullqi-masi.onrender.com` (servicio nuevo, porque Render no permite cambiar el subdominio). CORS acepta ambos dominios de la web.
+37. **Dominio `qullqi-masi`**: web en `qullqi-masi.vercel.app` y API en `qullqi-masi.onrender.com` (servicio nuevo, porque Render no permite cambiar el subdominio). El repositorio pasó a `HilstonWill/qullqi-masi` y el proyecto de Vercel a `qullqi-masi`. El servicio antiguo de Render se suspendió y el dominio antiguo de la web redirige al nuevo; CORS acepta solo `qullqi-masi.vercel.app`.
 
 ## Pendiente o fuera de alcance
 - No hay despliegue verificado (ni Render ni Vercel): falta configurar las cuentas, las variables y hacer la prueba de humo con URL real.
