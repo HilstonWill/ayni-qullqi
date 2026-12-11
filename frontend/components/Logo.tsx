@@ -1,4 +1,4 @@
-/** Logo "Ayni Qullqi": gota de agua con una moneda (SVG propio, sin marcas reales). Igual que app/icon.svg. */
+/** Logo "Qullqi Masi": gota de agua con una moneda (SVG propio, sin marcas reales). Igual que app/icon.svg. */
 export function LogoIcon({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
@@ -17,7 +17,7 @@ export function Logo({ compacto = false, claro = false }: { compacto?: boolean; 
       <LogoIcon />
       {!compacto && (
         <span className="flex flex-col leading-none">
-          <span className={`font-display text-[19px] font-bold tracking-tight ${claro ? "text-white" : "text-tinta"}`}>Ayni Qullqi</span>
+          <span className={`font-display text-[19px] font-bold tracking-tight ${claro ? "text-white" : "text-tinta"}`}>Qullqi Masi</span>
           <span className={`mt-1 text-[11px] font-medium ${claro ? "text-white/70" : "text-tinta-tenue"}`}>Finanzas simples para su negocio</span>
         </span>
       )}

@@ -1,4 +1,4 @@
-# Blueprint de Render para el backend de Ayni Qullqi 2.0 (API de demostración).
+# Blueprint de Render para el backend de Qullqi Masi (API de demostración).
 # Render → New → Blueprint → este repositorio. Usa la raíz del repo para acceder a los workspaces.
 # Plan gratuito: no aprovisiona recursos pagos. El servicio puede dormir; el frontend tiene respaldo local.
 services:

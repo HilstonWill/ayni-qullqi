@@ -1,4 +1,4 @@
-# Ayni Qullqi 2.0 — amplía la cartera ficticia v1 (36 clientes) a más sectores y añade
+# Qullqi Masi — amplía la cartera ficticia v1 (36 clientes) a más sectores y añade
 # atributos opcionales (registros, formalización, seguro…). Semilla fija: resultado reproducible.
 # Uso: python scripts/diversificar_cartera.py <portfolio_v1.json> <salida.json>
 import json

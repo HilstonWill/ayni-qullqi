@@ -21,7 +21,7 @@ export default function FormalizacionPage() {
       <PageHeader escena="telar"
         vista="formalizacion"
         titulo="Formalizarme paso a paso"
-        descripcion="A su ritmo. Puede usar Ayni Qullqi aunque sea informal."
+        descripcion="A su ritmo. Puede usar Qullqi Masi aunque sea informal."
       />
       <Card>
         <CardHeader>

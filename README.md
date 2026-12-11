@@ -1,4 +1,4 @@
-# Ayni Qullqi 2.0
+# Qullqi Masi
 
 Herramienta para que la micro y pequeña empresa (MYPE) mida cuánto aguanta su caja frente a El Niño y otros riesgos, y elija un financiamiento que pueda pagar. Hackathon MYPE El Niño · Cusco 2026 · Eje 3: Financiamiento.
 

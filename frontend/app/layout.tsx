@@ -10,12 +10,12 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const display = Sora({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Ayni Qullqi 2.0 · Prueba de estrés y financiamiento para la MYPE", template: "%s · Ayni Qullqi" },
+  title: { default: "Qullqi Masi · Prueba de estrés y financiamiento para la MYPE", template: "%s · Qullqi Masi" },
   description:
     "Prueba de estrés frente a El Niño y otros riesgos, ruta de financiamiento pagable y pasaporte financiero para MYPE de Cusco. Demostración con datos ficticios.",
-  applicationName: "Ayni Qullqi",
+  applicationName: "Qullqi Masi",
   openGraph: {
-    title: "Ayni Qullqi 2.0 · Prueba de estrés y financiamiento para la MYPE",
+    title: "Qullqi Masi · Prueba de estrés y financiamiento para la MYPE",
     description: "Cuánto aguanta su negocio y qué financiamiento puede pagar (demostración).",
     type: "website",
     locale: "es_PE",

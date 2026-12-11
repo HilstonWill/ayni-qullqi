@@ -52,7 +52,7 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
   const sensibles = m.riesgosSensibles.length > 0 && m.incluirSensiblesEnPdf;
   const riesgoTexto = RIESGOS_SENSIBLES.includes(ev.riesgo) && !m.incluirSensiblesEnPdf ? "Riesgo declarado (no incluido por privacidad)" : RIESGO_LABEL[ev.riesgo];
   return (
-    <Document title={`Pasaporte financiero ${d.codigo}`} author="Ayni Qullqi (demo)" creator="Ayni Qullqi" producer="Ayni Qullqi">
+    <Document title={`Pasaporte financiero ${d.codigo}`} author="Qullqi Masi (demo)" creator="Qullqi Masi" producer="Qullqi Masi">
       <Page size="A4" style={st.page}>
         <Text style={st.aviso}>
           {d.origen === "demo" ? "DATOS FICTICIOS DE DEMOSTRACIÓN · " : ""}Información declarada y orientativa · No es certificación ni aprobación crediticia
@@ -158,7 +158,7 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
         {sensibles && <Text style={st.li}>• Riesgos sensibles declarados (con consentimiento): {m.riesgosSensibles.map((r) => RIESGO_LABEL[r]).join(", ")}.</Text>}
 
         <Text style={st.pie} fixed>
-          Ayni Qullqi · Información declarada, orientativa; no es certificación ni aprobación crediticia. Código {d.codigo} sin validez externa.
+          Qullqi Masi · Información declarada, orientativa; no es certificación ni aprobación crediticia. Código {d.codigo} sin validez externa.
         </Text>
       </Page>
     </Document>

@@ -18,7 +18,7 @@ export const QU_PENDIENTE = true;
 type Texto = { es: string; qu: string | null };
 
 const T = {
-  contacto: { es: "Ayni Qullqi (simulación)", qu: null },
+  contacto: { es: "Qullqi Masi (simulación)", qu: null },
   enLinea: { es: "en línea", qu: null },
   escribiendo: { es: "escribiendo…", qu: null },
   alerta: {

@@ -170,7 +170,7 @@ export default function ValidacionPage() {
         </Card>
         <div className="grid content-start gap-4">
           <div className="hidden print:block">
-            <h1 className="text-xl font-bold">Ayni Qullqi · Registro de validación</h1>
+            <h1 className="text-xl font-bold">Qullqi Masi · Registro de validación</h1>
             <p className="text-sm">Generado el {fechaLarga()}.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5">

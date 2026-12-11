@@ -43,10 +43,10 @@ const MYPE = "La micro o pequeña empresa (formal o informal), desde su celular 
 export const GUIAS: Record<VistaId, Guia> = {
   inicio: {
     titulo: "Inicio",
-    paraQuien: "Jurado, aliados y cualquier persona que conoce Ayni Qullqi por primera vez.",
+    paraQuien: "Jurado, aliados y cualquier persona que conoce Qullqi Masi por primera vez.",
     intro: "Presenta la propuesta para los tres perfiles (MYPE, entidad financiera y Estado) y lleva a la demostración guiada.",
     pasos: [
-      { id: "hero", titulo: "La propuesta", texto: "Qué hace Ayni Qullqi y el botón «Iniciar demo» (6 pasos, menos de 4 minutos)." },
+      { id: "hero", titulo: "La propuesta", texto: "Qué hace Qullqi Masi y el botón «Iniciar demo» (6 pasos, menos de 4 minutos)." },
       { id: "perfiles", titulo: "Tres perfiles", texto: "Cada tarjeta abre la vista de uno de los actores." },
       { id: "privacidad", titulo: "Privacidad", texto: "Modo demostración con datos ficticios y modo privado que no envía nada a servidores." },
     ],

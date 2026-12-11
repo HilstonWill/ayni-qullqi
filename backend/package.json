@@ -2,7 +2,7 @@
   "name": "@ayni/backend",
   "version": "2.0.0",
   "private": true,
-  "description": "API de Ayni Qullqi (demo): alertas por distrito, cartera ficticia, compradores, supuestos y motor de prueba de estrés El Niño.",
+  "description": "API de Qullqi Masi (demo): alertas por distrito, cartera ficticia, compradores, supuestos y motor de prueba de estrés El Niño.",
   "main": "dist/server.js",
   "scripts": {
     "prebuild": "npm run build --prefix ../packages/financial-engine",

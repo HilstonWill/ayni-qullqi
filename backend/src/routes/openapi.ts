@@ -43,7 +43,7 @@ const solicitudFixture = {
 export const openapi = {
   openapi: "3.1.0",
   info: {
-    title: "Ayni Qullqi API (DEMO)",
+    title: "Qullqi Masi API (DEMO)",
     version: METHODOLOGY_VERSION,
     description:
       "API de demostración. Solo datos ficticios: los POST financieros aceptan identificadores de fixtures y parámetros demo, nunca datos personales ni texto libre. Los cálculos con datos reales ocurren en el navegador. No otorga créditos ni contrata seguros. Importes: cadenas decimales con dos posiciones; porcentajes internos como fracciones 0–1 salvo los campos *Pct (puntos porcentuales). Fechas ISO 8601 en UTC.",
@@ -295,9 +295,9 @@ export const openapi = {
   },
 };
 
-export const docsHtml = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ayni Qullqi API (DEMO)</title>
+export const docsHtml = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Qullqi Masi API (DEMO)</title>
 <style>body{font-family:system-ui,sans-serif;max-width:880px;margin:2rem auto;padding:0 1rem;color:#1c2b22}code{background:#f6f1e7;padding:2px 4px;border-radius:4px}li{margin:.25rem 0}.m{display:inline-block;width:3.5rem;font-weight:700}</style></head>
-<body><h1>Ayni Qullqi API · DEMO</h1><p>Datos ficticios. No otorga créditos ni contrata seguros. Especificación completa: <a href="openapi.json">openapi.json</a> (OpenAPI 3.1).</p>
+<body><h1>Qullqi Masi API · DEMO</h1><p>Datos ficticios. No otorga créditos ni contrata seguros. Especificación completa: <a href="openapi.json">openapi.json</a> (OpenAPI 3.1).</p>
 <ul>${Object.entries(openapi.paths)
   .flatMap(([p, ops]) => Object.entries(ops as Record<string, { summary: string }>).map(([m, o]) => `<li><span class="m">${m.toUpperCase()}</span><code>/api/v1${p}</code> — ${o.summary}</li>`))
   .join("")}</ul></body></html>`;

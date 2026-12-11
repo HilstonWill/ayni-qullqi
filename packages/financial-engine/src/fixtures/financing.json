@@ -5,7 +5,7 @@
     "finalidad": "Ordenar registros, separar finanzas y formar una reserva antes de solicitar crédito.",
     "requisitosReferenciales": ["Registro de ventas y gastos de al menos 3 meses", "Documento de identidad"],
     "advertencias": ["No implica crédito. Es el paso recomendado cuando la capacidad de pago es insuficiente."],
-    "fuente": "Orientación general de educación financiera (Ayni Qullqi)",
+    "fuente": "Orientación general de educación financiera (Qullqi Masi)",
     "estadoVerificacion": "no_aplica",
     "fechaVerificacion": null
   },
@@ -75,7 +75,7 @@
     "finalidad": "Postergar el inicio de pagos durante el shock.",
     "requisitosReferenciales": ["Negociación con la entidad"],
     "advertencias": ["En gracia total los intereses se capitalizan y la cuota posterior sube."],
-    "fuente": "Fórmula del simulador de Ayni Qullqi",
+    "fuente": "Fórmula del simulador de Qullqi Masi",
     "estadoVerificacion": "no_aplica",
     "fechaVerificacion": null
   },

@@ -1,4 +1,4 @@
-// Ayni Qullqi 2.0 — motor financiero compartido (navegador y Node). Tipos.
+// Qullqi Masi — motor financiero compartido (navegador y Node). Tipos.
 // Sin dependencias de Express ni APIs exclusivas de Node.
 
 export const METHODOLOGY_VERSION = "2.0.0";

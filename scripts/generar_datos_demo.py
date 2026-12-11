@@ -1,5 +1,5 @@
 """
-Genera los datos de DEMOSTRACIÓN de Ayni Qullqi.
+Genera los datos de DEMOSTRACIÓN de Qullqi Masi.
 
 Uso:
     python scripts/generar_datos_demo.py <ruta_peru_distrital_simple.geojson>
