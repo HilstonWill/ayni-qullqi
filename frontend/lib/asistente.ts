@@ -121,7 +121,7 @@ export const RESPUESTAS: Respuesta[] = [
     pregunta: "¿Qué es la cuota según temporada?",
     claves: ["temporada", "cuota fija", "fija", "calendario", "estacional", "pagar menos", "meses malos", "cronograma", "diferencia"],
     texto:
-      "En vez de pagar lo mismo cada mes, paga poco o nada en los meses de El Niño y más cuando vende más. En el taller de telares (S/ 10,000 a 12 meses, TEA 30 %), la cuota fija es S/ 958; según temporada es S/ 550 en meses medios, S/ 0 de diciembre a marzo y S/ 1,832 en temporada alta. El déficit baja 72 %. Es una simulación: pregunte a su entidad si ofrece ese cronograma.",
+      "En vez de pagar lo mismo cada mes, paga poco o nada en los meses de El Niño y más cuando vende más. En el taller de telares (S/ 10,000 a 12 meses, TEA 30 %), la cuota fija es S/ 958; según temporada es S/ 550 en meses bajos, S/ 0 de diciembre a marzo y S/ 1,832 en temporada alta. El déficit baja 72 %. Es una simulación: pregunte a su entidad si ofrece ese cronograma.",
     enlaces: [{ href: "/mype/calendario", label: "Ver el calendario" }],
     rutas: ["/mype/calendario"],
   },
