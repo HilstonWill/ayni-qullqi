@@ -74,10 +74,10 @@ export default function PerfilPage() {
       <PageHeader escena="telar"
         vista="perfil"
         titulo="Mis datos"
-        descripcion="Solo 5 preguntas. Si no sabe, marque «No sé»."
+        descripcion="Solo 5 preguntas. Si no sabe, toque «No sé» y le ayudamos."
       />
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card className="lg:col-span-2 border-andino">
+        <Card className="lg:col-span-2 border-andino" data-guia="datos">
           <CardHeader>
             <CardTitle>Sus 5 datos</CardTitle>
           </CardHeader>

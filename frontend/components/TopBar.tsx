@@ -2,6 +2,7 @@
 import { Handshake, Home, Play } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { GuiaBoton } from "@/components/guia/Guia";
 import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
 import { useConexion } from "@/store/useConexion";
@@ -60,6 +61,7 @@ export function TopBar() {
               </Link>
             ))}
           </nav>
+          <GuiaBoton />
           <Link
             href="/demo"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-terracota px-3 py-2 text-sm font-semibold text-white shadow-panel transition hover:bg-terracota-dark"

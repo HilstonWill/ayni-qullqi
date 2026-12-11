@@ -145,6 +145,7 @@ export default function RiesgosPage() {
       <section
         className={cn("mt-6 rounded-3xl p-6", sev.brecha > 0 ? "bg-[#FBEAE8]" : "bg-[#E7F4EC]")}
         aria-live="polite"
+        data-guia="resultado"
       >
         <div className="flex items-start gap-4">
           {sev.brecha > 0 ? (

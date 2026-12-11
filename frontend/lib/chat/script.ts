@@ -39,7 +39,7 @@ const T = {
     qu: null, // QU: revisar
   },
   acepto: { es: "Acepto", qu: null },
-  pedirDatos: { es: "Gracias. Escriba sus 5 datos. Si no sabe uno, márquelo como «no sé».", qu: null },
+  pedirDatos: { es: "Gracias. Son 5 preguntas sobre su negocio. Si no sabe una, toque «No sé» y le ayudamos a calcularla.", qu: null },
   verResultado: { es: "Ver mi diagnóstico", qu: null },
   diagnostico: { es: "Este es su diagnóstico:", qu: null },
   escenarios: { es: "Y así le iría en tres escenarios:", qu: null },

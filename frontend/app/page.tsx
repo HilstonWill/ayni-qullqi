@@ -1,4 +1,5 @@
-import { ArrowRight, FileText, HandCoins, Lock, NotebookPen, Play, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { AnioTelares } from "@/components/inicio/AnioTelares";
+import { ArrowRight, FileText, HandCoins, Lock, NotebookPen, Play, ShieldCheck, Sparkles, XCircle, Zap } from "lucide-react";
 import Link from "next/link";
 import { Aparecer, Inclinacion, Mosaico, Parallax } from "@/components/inicio/Efectos";
 import { buttonVariants } from "@/components/ui/button";
@@ -88,7 +89,7 @@ export default function Inicio() {
               </p>
             </Aparecer>
             <Aparecer retraso={360}>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3" data-guia="hero">
                 <Link href="/mype" className={cn(buttonVariants({ size: "lg" }), "bg-white text-andino-deep shadow-lg hover:bg-white/90")}>
                   Empezar con mi negocio <ArrowRight />
                 </Link>
@@ -120,24 +121,18 @@ export default function Inicio() {
               <Mosaico escena="andes" columnas={5} filas={4} className="h-full w-full" retraso={200} />
               <div className="absolute -left-3 top-8 sm:-left-10" style={{ transform: "translateZ(90px)" }}>
                 <Aparecer retraso={1900}>
-                  <Tarjeta className="flex items-center gap-3">
-                    <span className="relative flex h-3 w-3">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-semaforo-ambar opacity-60" />
-                      <span className="relative inline-flex h-3 w-3 rounded-full bg-semaforo-ambar" />
-                    </span>
-                    <div>
-                      <div className="text-xs text-tinta-suave">Semáforo</div>
-                      <div className="font-semibold">Necesita atención</div>
-                    </div>
+                  <Tarjeta>
+                    <div className="text-xs text-tinta-suave">Taller de telares</div>
+                    <div className="font-semibold">Vende más de abril a setiembre</div>
                   </Tarjeta>
                 </Aparecer>
               </div>
               <div className="absolute -right-3 top-[42%] sm:-right-8" style={{ transform: "translateZ(130px)" }}>
                 <Aparecer retraso={2150}>
                   <Tarjeta>
-                    <div className="text-xs text-tinta-suave">Si llega El Niño (fuerte)</div>
-                    <div className="flex items-center gap-1.5 font-semibold">
-                      <ShieldCheck className="h-4 w-4 text-semaforo-verde" /> Su caja aguanta
+                    <div className="text-xs text-tinta-suave">Cuota fija + El Niño</div>
+                    <div className="flex items-center gap-1.5 font-semibold text-semaforo-rojo">
+                      <XCircle className="h-4 w-4" /> En rojo desde diciembre
                     </div>
                   </Tarjeta>
                 </Aparecer>
@@ -145,15 +140,29 @@ export default function Inicio() {
               <div className="absolute -bottom-6 left-6 sm:left-10" style={{ transform: "translateZ(110px)" }}>
                 <Aparecer retraso={2400}>
                   <Tarjeta>
-                    <div className="text-xs text-tinta-suave">Puede pedir hasta</div>
-                    <div className="font-display text-2xl font-bold text-andino-dark">S/ 1,900</div>
-                    <div className="text-xs text-tinta-suave">cuota de S/ 223 · 12 meses</div>
+                    <div className="text-xs text-tinta-suave">Cuota según temporada</div>
+                    <div className="font-display text-2xl font-bold text-andino-dark">72 % menos déficit</div>
+                    <div className="text-xs text-tinta-suave">S/ 0 de diciembre a marzo</div>
                   </Tarjeta>
                 </Aparecer>
               </div>
             </Inclinacion>
-            <p className="mt-16 text-center text-xs text-white/50">Resultados de un negocio de ejemplo (ficticio).</p>
+            <p className="mt-16 text-center text-xs text-white/50">Caso real de un taller de telares, sin nombre. Algunos montos son estimados.</p>
           </Parallax>
+        </div>
+      </section>
+
+      {/* ── Un año del taller (reproducción interactiva) ─────────────────── */}
+      <section className="relative bg-andino-deep text-white">
+        <div className="mx-auto max-w-6xl px-4 pb-20 pt-4 sm:px-6">
+          <Aparecer className="mb-8 text-center">
+            <div className="text-sm font-semibold uppercase tracking-wider text-sky-300">Un caso real</div>
+            <h2 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-tight">Un año del taller de telares</h2>
+            <p className="mt-2 text-lg text-white/70">Mire mes a mes qué pasa con su dinero.</p>
+          </Aparecer>
+          <div data-guia="anio">
+            <AnioTelares />
+          </div>
         </div>
       </section>
 
@@ -165,7 +174,7 @@ export default function Inicio() {
             <h2 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-tight">Cada negocio tiene sus propios golpes</h2>
             <p className="mt-3 text-lg text-tinta-suave">Vea cómo quedaría su dinero.</p>
           </Aparecer>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+          <div className="mt-14 grid gap-8 md:grid-cols-3" data-guia="negocios">
             {NEGOCIOS.map(({ escena, titulo, texto, velocidad }, i) => (
               <Parallax key={titulo} velocidad={velocidad} relativo>
                 <Aparecer retraso={i * 120}>
@@ -187,7 +196,7 @@ export default function Inicio() {
 
       {/* ── Cómo funciona ───────────────────────────────────── */}
       <section className="bg-andino-wash">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6" data-guia="como">
           <Aparecer className="text-center">
             <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold">Cómo funciona</h2>
             <p className="mt-2 text-lg text-tinta-suave">4 pasos, desde su celular.</p>

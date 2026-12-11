@@ -1,4 +1,3 @@
-import { GuiaBoton } from "@/components/guia/Guia";
 import { Inclinacion, Mosaico, type NombreEscena } from "@/components/inicio/Efectos";
 import type { VistaId } from "@/lib/guias";
 
@@ -33,7 +32,6 @@ export function PageHeader({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {acciones}
-        <GuiaBoton vista={vista} />
       </div>
     </div>
   );

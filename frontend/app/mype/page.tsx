@@ -99,7 +99,7 @@ export default function ResumenPage() {
         <Escuchar texto={textoVoz} claro className="mt-4" />
       </section>
 
-      <div className="grid gap-3">
+      <div className="grid gap-3" data-guia="cuadros">
         <Cuadro icono={PiggyBank} etiqueta="Le queda al mes" valor={soles(nor.flujoLibre)} href="/mype/ventas" tono={nor.flujoLibre >= 0 ? "normal" : "mal"} />
         <Cuadro
           icono={aguanta ? ShieldCheck : ShieldAlert}
@@ -122,7 +122,7 @@ export default function ResumenPage() {
         </Link>
       )}
 
-      <section className="rounded-2xl border border-linea bg-white p-5 shadow-panel">
+      <section className="rounded-2xl border border-linea bg-white p-5 shadow-panel" data-guia="avance">
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-display text-lg font-bold">Su avance</h2>
           <span className="text-sm font-semibold text-andino">

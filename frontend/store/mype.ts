@@ -43,6 +43,10 @@ export interface Perfil {
   /** Ventas de un mes de temporada alta / baja (S/). null = no sabe: se usa el mes normal. */
   ventasAlta?: number | null;
   ventasBaja?: number | null;
+  /** Préstamo que piensa pedir (S/), para el calendario. */
+  montoPlan?: number | null;
+  /** Cuota que podría pagar en un mes de temporada baja (plan por temporada). */
+  cuotaBaja?: number | null;
 }
 
 export interface Balance {
@@ -88,6 +92,8 @@ export interface MypeStore extends MypeDatos {
   borrarTodo: () => void;
   /** Reemplaza los datos con una copia cargada desde un archivo del propio usuario. */
   cargarDatos: (d: Partial<MypeDatos>) => void;
+  /** Reemplaza todo por un ejemplo (modo demo). */
+  cargarEjemplo: (d: MypeDatos) => void;
 }
 
 export const ENTRADA_VACIA: EntradaMype = {
@@ -116,31 +122,99 @@ const VACIO: MypeDatos = {
   formalizacionHecha: [],
 };
 
-/** MYPE FICTICIA del modo demo (Sicuani, Canchis). No corresponde a ningún negocio real. */
-export const MYPE_DEMO: MypeDatos = {
-  ...VACIO,
-  perfil: { nombreComercial: "Alpacas Ejemplo Sicuani (ficticio)", ubigeo: "080601", antiguedadAnios: 6, trabajadores: 2, ruc: "", objetivos: ["capital_trabajo"], garante: false, socios: 0, temporadaAlta: "abril a setiembre", mesesAlta: [4, 5, 6, 7, 8, 9], ventasAlta: 6500, ventasBaja: 3500 },
-  entrada: {
-    sector: "alpaca_fibra",
-    ventasMensuales: 5000,
-    costosVariablesPct: 0.4,
-    costosFijosMensuales: 800,
-    cuotaActual: 300,
-    cajaDisponible: 4000,
-    ultimoCreditoMonto: 6000,
-    inventario: 2500,
-    cuentasPorCobrar: 600,
-    cuentasPorPagar: 400,
-    deudaTotal: 3200,
-    formalizacion: "en_proceso",
-    registraVentas: true,
-    registraGastos: false,
-    separaFinanzas: false,
-    tieneSeguro: false,
-    tienePlanContinuidad: false,
+/**
+ * Ejemplos del modo demo, basados en las empresas que presentaron su caso al equipo (anonimizados: sin nombre
+ * ni marca). Los datos que el empresario no dio se marcan como estimados en `nota`.
+ */
+export type EjemploId = "telares" | "cacao";
+
+export const EJEMPLOS: Record<EjemploId, { titulo: string; nota: string; datos: MypeDatos }> = {
+  telares: {
+    titulo: "Taller de telares",
+    nota: "Caso real, sin nombre. Algunos montos son estimados.",
+    datos: {
+      ...VACIO,
+      perfil: {
+        nombreComercial: "Taller de telares (caso real)",
+        ubigeo: "080101",
+        antiguedadAnios: 20,
+        trabajadores: 3,
+        ruc: "",
+        objetivos: ["capital_trabajo"],
+        garante: null,
+        socios: 0,
+        temporadaAlta: "abril a setiembre",
+        mesesAlta: [4, 5, 6, 7, 8, 9],
+        // 5 telares de S/ 2,500 en temporada alta y 2 en baja (estimado).
+        ventasAlta: 12500,
+        ventasBaja: 5000,
+        montoPlan: 10000,
+        cuotaBaja: 550,
+      },
+      entrada: {
+        sector: "artesania",
+        ventasMensuales: 8750,
+        costosVariablesPct: 0.65,
+        // S/ 500 del taller (gastos trimestrales / 3) + S/ 1,200 de gasto familiar (estimado).
+        costosFijosMensuales: 1700,
+        cuotaActual: 0,
+        cajaDisponible: 2000,
+        ultimoCreditoMonto: 20000,
+        tea: 0.3,
+        formalizacion: "formal",
+        registraVentas: true,
+        registraGastos: true,
+        separaFinanzas: false,
+        tieneSeguro: false,
+        tienePlanContinuidad: false,
+      },
+      riesgo: "el_nino",
+      consentimiento: true,
+    },
   },
-  consentimiento: true,
+  cacao: {
+    titulo: "Cacao y chocolate",
+    nota: "Problemas reales del caso; los montos son estimados.",
+    datos: {
+      ...VACIO,
+      perfil: {
+        nombreComercial: "Cacao y chocolate (caso real)",
+        ubigeo: "080101",
+        antiguedadAnios: 8,
+        trabajadores: 4,
+        ruc: "",
+        objetivos: ["capital_trabajo"],
+        garante: null,
+        socios: 0,
+        temporadaAlta: "",
+        mesesAlta: [],
+        ventasAlta: null,
+        ventasBaja: null,
+        montoPlan: 8000,
+        cuotaBaja: null,
+      },
+      entrada: {
+        sector: "agroindustria",
+        ventasMensuales: 7000,
+        costosVariablesPct: 0.55,
+        costosFijosMensuales: 1800,
+        cuotaActual: 400,
+        cajaDisponible: 3000,
+        ultimoCreditoMonto: 8000,
+        formalizacion: "en_proceso",
+        registraVentas: true,
+        registraGastos: false,
+        separaFinanzas: false,
+        tieneSeguro: false,
+        tienePlanContinuidad: false,
+      },
+      riesgo: "sequia",
+      consentimiento: true,
+    },
+  },
 };
+
+export const MYPE_DEMO: MypeDatos = EJEMPLOS.telares.datos;
 
 function crearStore(nombre: string, inicial: MypeDatos, privado: boolean): UseBoundStore<Mutate<StoreApi<MypeStore>, [["zustand/persist", unknown]]>> {
   return create<MypeStore>()(
@@ -171,6 +245,7 @@ function crearStore(nombre: string, inicial: MypeDatos, privado: boolean): UseBo
             formalizacionHecha: s.formalizacionHecha.includes(id) ? s.formalizacionHecha.filter((x) => x !== id) : [...s.formalizacionHecha, id],
           })),
         borrarTodo: () => set({ ...inicial, persistirLocal: false }),
+        cargarEjemplo: (d) => set({ ...d }),
         cargarDatos: (d) => set((s) => ({ ...d, perfil: { ...s.perfil, ...(d.perfil ?? {}) }, entrada: { ...s.entrada, ...(d.entrada ?? {}) } })),
       }),
       {
@@ -183,7 +258,7 @@ function crearStore(nombre: string, inicial: MypeDatos, privado: boolean): UseBo
   );
 }
 
-export const useMypeDemo = crearStore("ayni-mype-demo-v2", MYPE_DEMO, false);
+export const useMypeDemo = crearStore("ayni-mype-demo-v3", MYPE_DEMO, false);
 export const useMypePrivado = crearStore("ayni-mype-privado-v2", VACIO, true);
 
 /** Selector sobre la MYPE del modo activo. */

@@ -187,12 +187,19 @@ export function FinanciamientoCard({ f, conSupuestos = true }: { f: Recomendacio
       data-guia="recomendacion"
       className={cn("rounded-xl border-2 bg-white p-4", ok ? "border-semaforo-verde" : f.nivel === "rojo" ? "border-semaforo-rojo" : "border-semaforo-ambar")}
     >
-      <div className="flex flex-wrap items-center gap-2">
-        {ok ? <ShieldCheck className="h-5 w-5 text-semaforo-verde" /> : <ShieldX className="h-5 w-5 text-semaforo-rojo" />}
-        <span className="font-display font-bold">{DECISION_LABEL[f.decision]}</span>
-        {f.nivel && <NivelBadge nivel={f.nivel} />}
+      <div className="flex items-center gap-3">
+        {ok ? <ShieldCheck className="h-10 w-10 shrink-0 text-semaforo-verde" /> : <ShieldX className={cn("h-10 w-10 shrink-0", f.nivel === "rojo" ? "text-semaforo-rojo" : "text-semaforo-ambar")} />}
+        <div>
+          <div className="font-display text-2xl font-bold leading-tight">
+            {ok ? `Puede pedir hasta ${soles(f.monto)}` : f.decision === "no_recomendado" ? "Hoy no conviene pedir" : f.decision === "fortalecimiento" ? "Primero fortalezca su caja" : "Faltan datos"}
+          </div>
+          <div className="text-sm text-tinta-suave">{DECISION_LABEL[f.decision]}</div>
+        </div>
       </div>
-      <p className="mt-2 text-[15px] leading-relaxed">{f.textoSimple}</p>
+      <details className="mt-3 text-[15px]">
+        <summary className="cursor-pointer font-semibold text-andino">Por qué</summary>
+        <p className="mt-2 leading-relaxed">{f.textoSimple}</p>
+      </details>
       {ok && (
         <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           {[
@@ -209,7 +216,7 @@ export function FinanciamientoCard({ f, conSupuestos = true }: { f: Recomendacio
         </dl>
       )}
       {f.verificaciones.length > 0 && (
-        <ul className="mt-3 grid gap-1 text-xs">
+        <ul className="mt-3 hidden gap-1 text-xs sm:grid">
           {f.verificaciones.map((v) => (
             <li key={v.id} className="flex items-center gap-1.5">
               {v.ok ? <CheckCircle2 className="h-3.5 w-3.5 text-semaforo-verde" /> : <OctagonAlert className="h-3.5 w-3.5 text-semaforo-rojo" />}
@@ -239,25 +246,31 @@ export function ReglasList({ reglas, max }: { reglas: Regla[]; max?: number }) {
   return (
     <ol className="grid gap-2" data-guia="reglas">
       {lista.map((r) => (
-        <li key={r.id} className="rounded-xl border border-linea bg-white p-3">
-          <div className="flex items-center gap-2">
+        <li key={r.id} className="rounded-2xl border border-linea bg-white p-4">
+          <div className="flex items-start gap-3">
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-[11px] font-bold",
-                r.prioridad === 1 ? "bg-[#FBEAE8] text-semaforo-rojo" : r.prioridad === 2 ? "bg-oro-light text-semaforo-ambarTexto" : "bg-andino-light text-andino-dark",
+                "mt-1 h-3 w-3 shrink-0 rounded-full",
+                r.prioridad === 1 ? "bg-semaforo-rojo" : r.prioridad === 2 ? "bg-semaforo-ambar" : "bg-andino",
               )}
-            >
-              {r.prioridad === 1 ? "Urgente" : r.prioridad === 2 ? "Importante" : "Recomendado"}
-            </span>
-            <span className="font-semibold">{r.titulo}</span>
-            <InfoTip supuesto={`Regla «${r.id}» · categoría ${r.categoria}. Reglas deterministas, sin IA externa.`} />
+              title={r.prioridad === 1 ? "Urgente" : r.prioridad === 2 ? "Importante" : "Recomendado"}
+            />
+            <div className="min-w-0 flex-1">
+              <div className="text-[17px] font-bold leading-snug">{r.titulo}</div>
+              {r.pasos[0] && <p className="mt-1 text-[15px] text-tinta">{r.pasos[0]}</p>}
+              {(r.pasos.length > 1 || r.justificacion) && (
+                <details className="mt-2 text-sm">
+                  <summary className="cursor-pointer font-semibold text-andino">Ver pasos</summary>
+                  <p className="mt-2 text-tinta-suave">{r.justificacion}</p>
+                  <ul className="mt-1 list-disc pl-5">
+                    {r.pasos.slice(1).map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
           </div>
-          <p className="mt-1 text-sm text-tinta-suave">{r.justificacion}</p>
-          <ul className="mt-1 list-disc pl-5 text-sm">
-            {r.pasos.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
         </li>
       ))}
     </ol>

@@ -31,24 +31,28 @@ export default function SegurosPage() {
                 <CardDescription>{s.finalidad}</CardDescription>
               </CardHeader>
               <CardContent className="grid gap-2 text-sm">
-                <div className="text-xs text-tinta-suave">Riesgos relacionados: {s.riesgos.map((r) => RIESGO_LABEL[r]).join(", ")}</div>
-                <div>
-                  <div className="font-semibold">Exclusiones frecuentes</div>
-                  <ul className="list-disc pl-5">
-                    {s.exclusionesComunes.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <div className="font-semibold">Preguntas para la aseguradora</div>
-                  <ul className="list-disc pl-5">
-                    {s.preguntasAseguradora.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </div>
-                <p className="text-xs text-tinta-tenue">Fuente: {s.fuente}</p>
+                <details>
+                  <summary className="cursor-pointer font-semibold text-andino">Qué NO cubre y qué preguntar</summary>
+                  <div className="mt-2 grid gap-2">
+                    <div>
+                      <div className="font-semibold">Suele NO cubrir</div>
+                      <ul className="list-disc pl-5">
+                        {s.exclusionesComunes.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <div className="font-semibold">Pregunte</div>
+                      <ul className="list-disc pl-5">
+                        {s.preguntasAseguradora.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <p className="text-xs text-tinta-tenue">Para: {s.riesgos.map((r) => RIESGO_LABEL[r]).join(", ")} · Fuente: {s.fuente}</p>
+                  </div>
+                </details>
               </CardContent>
             </Card>
           );

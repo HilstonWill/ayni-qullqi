@@ -7,7 +7,8 @@ describe("copia de datos del empresario", () => {
     const r = leerCopia(armarCopia(MYPE_DEMO, new Date("2026-12-11")));
     expect(r.ok).toBe(true);
     if (r.ok) {
-      expect(r.datos.entrada?.ventasMensuales).toBe(5000);
+      expect(r.datos.entrada?.ventasMensuales).toBe(MYPE_DEMO.entrada.ventasMensuales);
+      expect(r.datos.perfil?.montoPlan).toBe(10000);
       expect(r.datos.perfil?.mesesAlta).toEqual([4, 5, 6, 7, 8, 9]);
     }
   });

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { FINANCIAMIENTO } from "@ayni/financial-engine";
 import { CheckCircle2, Circle } from "lucide-react";
 import { FinanciamientoCard } from "@/components/mype/Resultados";
@@ -57,7 +58,14 @@ export default function FinanciamientoPage() {
         descripcion={`Una cuota que pueda pagar aunque le vaya mal (de S/ ${s.montoMinimo.toLocaleString("es-PE")} a S/ ${s.topeMaximo.toLocaleString("es-PE")}). Es una simulación.`}
       />
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-        <FinanciamientoCard f={f} />
+        <div className="grid gap-3">
+          <FinanciamientoCard f={f} />
+          {f.decision !== "credito_sugerido" && f.decision !== "datos_insuficientes" && (
+            <Link href="/mype/calendario" className="rounded-2xl bg-andino p-4 font-semibold text-white shadow-panel hover:bg-andino-dark">
+              ¿Igual necesita un préstamo? Vea la cuota según temporada →
+            </Link>
+          )}
+        </div>
         <Card>
           <CardHeader>
             <CardTitle>Para que le aprueben más fácil</CardTitle>
@@ -78,20 +86,23 @@ export default function FinanciamientoPage() {
         <Card className="lg:col-span-2" data-guia="cuota">
           <CardHeader>
             <CardTitle>¿No puede pagar su cuota?</CardTitle>
-            <CardDescription>Le puede pasar a cualquiera: sequía, robo, extorsión, un problema familiar o de salud. Actúe antes de atrasarse.</CardDescription>
+            <CardDescription>Actúe antes de atrasarse.</CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-3 md:grid-cols-3">
+          <CardContent className="grid gap-2 md:grid-cols-3">
             {[
-              ["1. Hable con su entidad antes de la fecha de pago", "Explique qué pasó. Si se atrasa primero, después es más difícil negociar y afecta su historial."],
-              ["2. Pida reprogramación o periodo de gracia", "Reprogramar cambia fechas o plazo; la gracia le da meses sin pagar capital. Pregunte cuánto pagará en total al final."],
-              ["3. Use el refinanciamiento solo si es necesario", "Refinanciar crea un nuevo crédito para pagar el anterior. Compare el costo total (TCEA) antes de aceptar."],
-            ].map(([t, d]) => (
-              <div key={t} className="rounded-xl bg-arena p-3">
-                <div className="font-semibold">{t}</div>
-                <p className="mt-1 text-sm text-tinta-suave">{d}</p>
-              </div>
+              ["Hable con su entidad antes de la fecha", "Explique qué pasó. Si se atrasa primero, es más difícil negociar y afecta su historial."],
+              ["Pida reprogramar o meses de gracia", "Reprogramar cambia fechas o plazo; la gracia da meses sin pagar capital. Pregunte cuánto pagará en total."],
+              ["Refinancie solo si es necesario", "Refinanciar crea un nuevo crédito para pagar el anterior. Compare el costo total (TCEA)."],
+            ].map(([t, d], i) => (
+              <details key={t} className="rounded-xl bg-arena p-3">
+                <summary className="flex cursor-pointer list-none items-center gap-3 font-semibold">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-andino text-white">{i + 1}</span>
+                  {t}
+                </summary>
+                <p className="mt-2 text-sm text-tinta-suave">{d}</p>
+              </details>
             ))}
-            <p className="text-xs text-tinta-tenue md:col-span-3">Ante robo o extorsión: denuncie en la comisaría o llame al 105. No ingrese detalles sensibles en esta aplicación.</p>
+            <p className="text-xs text-tinta-tenue md:col-span-3">Robo o extorsión: denuncie o llame al 105.</p>
           </CardContent>
         </Card>
 
@@ -105,8 +116,8 @@ export default function FinanciamientoPage() {
           </div>
         </details>
 
-        <section className="grid gap-3 lg:col-span-2">
-          <h2 className="font-display text-xl font-bold">Opciones que le pueden servir</h2>
+        <details className="grid gap-3 rounded-2xl border border-linea bg-white p-5 lg:col-span-2">
+          <summary className="cursor-pointer font-display text-lg font-bold">Opciones que le pueden servir</summary>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {destacadas.map((o) => (
               <Opcion key={o.id} o={o} marcada />
@@ -120,7 +131,7 @@ export default function FinanciamientoPage() {
               ))}
             </div>
           </details>
-        </section>
+        </details>
       </div>
     </>
   );

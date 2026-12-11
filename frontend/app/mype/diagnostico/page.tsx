@@ -21,12 +21,9 @@ export default function DiagnosticoPage() {
             <DiagnosticoPanel d={ev.diagnostico} />
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Cómo se decide el color</CardTitle>
-            <CardDescription>Umbrales configurables en <Link href="/supuestos" className="underline">Supuestos</Link>.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-2 text-sm">
+        <details className="rounded-2xl border border-linea bg-white p-5 shadow-panel">
+          <summary className="cursor-pointer font-display text-lg font-bold">Cómo se decide el color</summary>
+          <div className="mt-3 grid gap-2 text-sm">
             <p>
               <b className="text-semaforo-rojo">Rojo:</b> hay déficit mensual o el margen no cubre la cuota.
             </p>
@@ -38,8 +35,8 @@ export default function DiagnosticoPage() {
               <b className="text-semaforo-verde">Verde:</b> flujo positivo, cobertura adecuada y reserva suficiente.
             </p>
             <p className="text-tinta-suave">Si falta un dato esencial, el resultado es «incompleto». Ser informal no baja el semáforo.</p>
-          </CardContent>
-        </Card>
+          </div>
+        </details>
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Recomendaciones</CardTitle>

@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { CajaView } from "@/components/caja/CajaView";
 import { MypeChat } from "@/components/chat/MypeChat";
 import { EstadoView } from "@/components/estado/EstadoView";
-import { GuiaBoton } from "@/components/guia/Guia";
 import { CajaChart, DiagnosticoPanel, FinanciamientoCard, ReglasList, ScenarioCards } from "@/components/mype/Resultados";
 import { PeriodoSelector } from "@/components/PeriodoSelector";
 import { usePasaporte } from "@/components/report/usePasaporte";
@@ -130,7 +129,7 @@ export default function DemoPage() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <h1 className="font-display text-2xl font-bold">Demostración guiada</h1>
-          <GuiaBoton vista="demo" />
+          
         </div>
         <div className="flex items-center gap-2 text-sm">
           <span className={cn("inline-flex items-center gap-1 tabular", seg > 240 && "text-semaforo-rojo")}>

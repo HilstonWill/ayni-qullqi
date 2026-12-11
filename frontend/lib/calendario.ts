@@ -1,3 +1,4 @@
+import { cuotaFrancesa, tasaMensual } from "@ayni/financial-engine";
 // Calendario de pagos según temporada. Cálculo local con los datos declarados por el empresario;
 // no usa porcentajes inventados: si no declara ventas por temporada, usa su mes normal.
 
@@ -79,4 +80,146 @@ export function textoMesesAlta(meses: number[]): string {
     }
   }
   return tramos.join(" y ");
+}
+
+// ── Cuota fija frente a cuota según temporada ─────────────────────────────────
+// Simula 12 meses mes a mes desde el primer mes después de la temporada alta, partiendo de los ahorros.
+// La cuota por temporada: S/ 0 en los meses del golpe (alivio), una cuota menor en temporada baja y el resto
+// en temporada alta, calculado para que pague el mismo préstamo a la misma tasa (valor presente igual).
+
+export interface Golpe {
+  meses: number[];
+  /** Fracción: 0.3 = ventas 30 % abajo. */
+  caidaVentas: number;
+  /** Fracción: 0.1 = costos variables 10 % arriba. */
+  alzaCostos: number;
+}
+
+/** El Niño golpea en verano (lluvias): diciembre a marzo, menos turismo y alza de insumos. */
+export const GOLPE_EL_NINO: Golpe = { meses: [12, 1, 2, 3], caidaVentas: 0.3, alzaCostos: 0.1 };
+
+export interface EntradaPlanes {
+  mesesAlta: number[];
+  ventasAlta: number;
+  ventasBaja: number;
+  costosVariablesPct: number;
+  costosFijos: number;
+  cuotaActual: number;
+  ahorros: number;
+  monto: number;
+  tea: number;
+  /** Cuota en meses de temporada baja (plan por temporada). null = la mitad de la cuota fija. */
+  cuotaBaja: number | null;
+  golpe: Golpe | null;
+}
+
+export interface PlanPago {
+  cuotas: number[];
+  saldos: number[];
+  minimo: number;
+  /** Mes (1–12) del saldo más bajo. */
+  mesMinimo: number;
+  /** Primer mes en que el saldo queda en negativo, o null. */
+  primerRojo: number | null;
+  total: number;
+}
+
+export interface ResultadoPlanes {
+  /** Meses simulados en orden (1–12). */
+  meses: number[];
+  /** Lo que deja el negocio cada mes antes de pagar el préstamo nuevo. */
+  flujoBase: number[];
+  fija: PlanPago;
+  temporada: PlanPago | null;
+  cuotaFija: number;
+  cuotaAlta: number | null;
+  cuotaBaja: number;
+  /** ¿El negocio pierde dinero en los meses del golpe aun sin deuda nueva? */
+  pierdeSinDeuda: boolean;
+  /** Ventas de cada mes simulado (con el golpe aplicado). */
+  ventas: number[];
+}
+
+function armarPlan(meses: number[], flujoBase: number[], cuotas: number[], ahorros: number): PlanPago {
+  const saldos: number[] = [];
+  let saldo = ahorros;
+  meses.forEach((_, k) => {
+    saldo = r2(saldo + flujoBase[k]! - cuotas[k]!);
+    saldos.push(saldo);
+  });
+  const minimo = Math.min(...saldos);
+  const k = saldos.indexOf(minimo);
+  const rojo = saldos.findIndex((s) => s < 0);
+  return { cuotas, saldos, minimo, mesMinimo: meses[k]!, primerRojo: rojo >= 0 ? meses[rojo]! : null, total: r2(cuotas.reduce((a, c) => a + c, 0)) };
+}
+
+export function compararPlanes(e: EntradaPlanes): ResultadoPlanes {
+  const altas = new Set(e.mesesAlta);
+  // Empieza el mes siguiente al último mes alto (si no hay temporada, en enero).
+  const ultimoAlto = [...altas].find((m) => !altas.has((m % 12) + 1));
+  const inicio = ultimoAlto ? (ultimoAlto % 12) + 1 : 1;
+  const meses = Array.from({ length: 12 }, (_, k) => ((inicio - 1 + k) % 12) + 1);
+  const enGolpe = (m: number) => e.golpe !== null && e.golpe.meses.includes(m);
+
+  const ventasMes: number[] = [];
+  const flujoBase = meses.map((m) => {
+    let ventas = altas.has(m) ? e.ventasAlta : e.ventasBaja;
+    let cv = e.costosVariablesPct;
+    if (enGolpe(m)) {
+      ventas = ventas * (1 - e.golpe!.caidaVentas);
+      cv = cv * (1 + e.golpe!.alzaCostos);
+    }
+    ventasMes.push(r2(ventas));
+    return r2(ventas - ventas * cv - e.costosFijos - e.cuotaActual);
+  });
+
+  const i = tasaMensual(e.tea);
+  const exacta = cuotaFrancesa(e.monto, 12, i);
+  const cuotaFija = Math.round(exacta);
+  const fija = armarPlan(meses, flujoBase, meses.map(() => exacta), e.ahorros);
+
+  const cuotaBaja = e.cuotaBaja ?? Math.round(cuotaFija / 2 / 10) * 10;
+  let temporada: PlanPago | null = null;
+  let cuotaAlta: number | null = null;
+  if (altas.size > 0 && altas.size < 12 && e.monto > 0) {
+    const v = (t: number) => Math.pow(1 + i, -t);
+    let pvBaja = 0;
+    let sumaAlta = 0;
+    meses.forEach((m, k) => {
+      if (altas.has(m) && !enGolpe(m)) sumaAlta += v(k + 1);
+      else if (!enGolpe(m)) pvBaja += cuotaBaja * v(k + 1);
+    });
+    if (sumaAlta > 0 && pvBaja < e.monto) {
+      cuotaAlta = Math.round((e.monto - pvBaja) / sumaAlta);
+      const cuotas = meses.map((m) => (enGolpe(m) ? 0 : altas.has(m) ? cuotaAlta! : cuotaBaja));
+      temporada = armarPlan(meses, flujoBase, cuotas, e.ahorros);
+    }
+  }
+
+  const pierdeSinDeuda = meses.some((m, k) => enGolpe(m) && flujoBase[k]! < 0);
+  return { meses, flujoBase, fija, temporada, cuotaFija, cuotaAlta, cuotaBaja, pierdeSinDeuda, ventas: ventasMes };
+}
+
+/** Arma la entrada del comparador con los datos del empresario. */
+export function entradaPlanes(
+  perfil: { mesesAlta?: number[]; ventasAlta?: number | null; ventasBaja?: number | null; montoPlan?: number | null; cuotaBaja?: number | null },
+  e: { ventasMensuales: number | null; costosVariablesPct: number | null; costosFijosMensuales: number | null; cuotaActual: number | null; cajaDisponible: number | null; ultimoCreditoMonto?: number | null; tea?: number | null },
+  golpe: Golpe | null,
+  montoSugerido: number | null,
+): EntradaPlanes | null {
+  if (e.ventasMensuales === null || e.costosVariablesPct === null || e.costosFijosMensuales === null) return null;
+  const monto = perfil.montoPlan ?? montoSugerido ?? (e.ultimoCreditoMonto ? Math.round(e.ultimoCreditoMonto / 2 / 100) * 100 : 5000);
+  return {
+    mesesAlta: perfil.mesesAlta ?? [],
+    ventasAlta: perfil.ventasAlta ?? e.ventasMensuales,
+    ventasBaja: perfil.ventasBaja ?? e.ventasMensuales,
+    costosVariablesPct: e.costosVariablesPct,
+    costosFijos: e.costosFijosMensuales,
+    cuotaActual: e.cuotaActual ?? 0,
+    ahorros: e.cajaDisponible ?? 0,
+    monto,
+    tea: e.tea ?? 0.3,
+    cuotaBaja: perfil.cuotaBaja ?? null,
+    golpe,
+  };
 }
