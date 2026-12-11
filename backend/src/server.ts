@@ -1,6 +1,8 @@
 import { createApp } from "./app";
+import { loadConfig } from "./config/env";
 
-const port = Number(process.env.PORT ?? 4000);
-createApp().listen(port, () => {
-  console.log(`Ayni Qullqi API (DEMO) escuchando en http://localhost:${port}`);
+const config = loadConfig();
+createApp().listen(config.port, "0.0.0.0", () => {
+  console.log(`Ayni Qullqi API (DEMO) en http://0.0.0.0:${config.port}/api/v1 · entorno ${config.nodeEnv}`);
+  if (!config.allowedOrigins.length) console.warn("ALLOWED_ORIGINS vacío: ningún navegador podrá llamar a la API.");
 });

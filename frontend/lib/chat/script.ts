@@ -10,52 +10,47 @@ export enum ChatPaso {
   Consentimiento = 2,
   Datos = 3,
   Resultado = 4,
-  Confirmado = 5,
 }
+
+/** Idiomas con traducción revisada. Runasimi: pendiente de revisión (se muestra el español entre corchetes). */
+export const QU_PENDIENTE = true;
 
 type Texto = { es: string; qu: string | null };
 
 const T = {
-  contacto: { es: "Ayni Qullqi · Caja Cusco", qu: null },
+  contacto: { es: "Ayni Qullqi (simulación)", qu: null },
   enLinea: { es: "en línea", qu: null },
   escribiendo: { es: "escribiendo…", qu: null },
   alerta: {
-    es: "⚠️ Aviso SENAMHI/ENFEN: su distrito {distrito} está en riesgo {nivel} de sequía para {meses}.",
+    es: "⚠️ Alerta de demostración: su distrito {distrito} tiene nivel {nivel} por {riesgo} en {periodo}. Es un aviso ficticio para la demo.",
     qu: null, // QU: revisar con el líder del equipo
   },
   alertaVerde: {
-    es: "ℹ️ Aviso SENAMHI/ENFEN: por ahora su distrito {distrito} no tiene alerta de sequía. Le avisaremos si cambia.",
+    es: "ℹ️ Alerta de demostración: por ahora su distrito {distrito} no tiene alerta. Igual puede prepararse.",
     qu: null, // QU: revisar con el líder del equipo
   },
   audio: { es: "Escuche el aviso", qu: null },
-  invitacion: { es: "¿Quiere saber si su negocio aguanta la sequía? Responda con 5 datos.", qu: null }, // QU: revisar
+  invitacion: { es: "¿Quiere saber si su negocio aguanta una emergencia? Con 5 datos le damos un diagnóstico.", qu: null }, // QU: revisar
   si: { es: "Sí, quiero saber", qu: null },
   ahoraNo: { es: "Ahora no", qu: null },
-  ahoraNoRespuesta: { es: "Está bien. Cuando quiera, escriba HOLA y lo ayudamos.", qu: null },
+  ahoraNoRespuesta: { es: "Está bien. Cuando quiera, vuelva a esta pantalla.", qu: null },
   consentimiento: {
-    es: "🔒 Sus datos solo se usan para esta simulación. Se quedan en este teléfono y no se envían a nadie (Ley 29733). ¿Acepta?",
+    es: "🔒 Sus datos solo se usan para esta simulación y se quedan en este dispositivo. No se envían a ningún servidor (Ley 29733). ¿Acepta?",
     qu: null, // QU: revisar
   },
   acepto: { es: "Acepto", qu: null },
-  pedirDatos: { es: "Gracias. Escriba sus datos aquí. Los resultados cambian al momento.", qu: null },
-  verResultado: { es: "Listo, ver mi resultado", qu: null },
-  resultado: { es: "Este es el resultado de su prueba de estrés El Niño:", qu: null },
-  activar: { es: "Activar mi preaprobación", qu: null },
-  activarPuente: { es: "Activar crédito puente", qu: null },
-  reprogramar: { es: "Pedir reprogramación", qu: null },
-  compradores: { es: "Ver compradores", qu: null },
-  informe: { es: "Descargar mi informe", qu: null },
-  confirmado: {
-    es: "✅ Listo. Su crédito de {monto} queda preaprobado (simulación). Si la sequía se confirma en su distrito, se libera sin trámites nuevos.",
-    qu: null, // QU: revisar
-  },
-  confirmadoReprogramacion: {
-    es: "✅ Listo. Su pedido de reprogramación (DU 015-2026) fue enviado a su asesor de la Caja (simulación). Lo llamarán en 48 horas.",
-    qu: null, // QU: revisar
-  },
-  compradoresIntro: { es: "Estos compradores aliados compran productos como los suyos:", qu: null },
-  informeListo: { es: "📄 Su informe se está descargando.", qu: null },
-  mesesAlerta: { es: "diciembre 2026 a febrero 2027", qu: null },
+  pedirDatos: { es: "Gracias. Escriba sus 5 datos. Si no sabe uno, márquelo como «no sé».", qu: null },
+  verResultado: { es: "Ver mi diagnóstico", qu: null },
+  diagnostico: { es: "Este es su diagnóstico:", qu: null },
+  escenarios: { es: "Y así le iría en tres escenarios:", qu: null },
+  recomendacion: { es: "Mi recomendación:", qu: null },
+  verRuta: { es: "Ver ruta de financiamiento", qu: null },
+  compradores: { es: "Ver compradores (ficticios)", qu: null },
+  informe: { es: "Descargar mi pasaporte PDF", qu: null },
+  consejos: { es: "Ver consejos", qu: null },
+  compradoresIntro: { es: "Compradores FICTICIOS de la demo que compran productos como los suyos:", qu: null },
+  informeListo: { es: "📄 Su pasaporte financiero se genera en este dispositivo.", qu: null },
+  incompleto: { es: "Faltan datos para el diagnóstico. Puede completarlos en «Mi perfil».", qu: null },
 } satisfies Record<string, Texto>;
 
 export type ClaveTexto = keyof typeof T;

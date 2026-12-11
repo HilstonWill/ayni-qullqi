@@ -1,195 +1,48 @@
 "use client";
+import { SECTORES } from "@ayni/financial-engine";
 import { ClipboardCheck, FileDown, Printer, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
-import { SECTORES } from "@/lib/engine/types";
+import { aCsv } from "@/lib/csv";
 import { SECTOR_LABEL } from "@/lib/labels";
 import { descargarArchivo, fechaLarga } from "@/lib/utils";
-import { useAyni, type Validacion } from "@/store/useAyni";
+import { useValidacion, type RegistroValidacion } from "@/store/useValidacion";
 
-const VACIO: Omit<Validacion, "id" | "fecha"> = {
+type Borrador = Omit<RegistroValidacion, "id" | "fecha">;
+// Sin respuestas precargadas: el formulario empieza vacío.
+const VACIO: Borrador = {
   mype: "",
-  sector: SECTOR_LABEL.alpaca_fibra,
-  problemaConfirmado: true,
-  entendioResultado: 4,
-  usariaAlerta: true,
-  pediriaCredito: "si",
+  sector: "",
+  problemaConfirmado: "" as RegistroValidacion["problemaConfirmado"],
+  problemaDetalle: "",
+  comprension: 0,
+  utilidadChat: 0,
+  utilidadSimulador: 0,
+  utilidadPdf: 0,
+  intencionUso: "" as RegistroValidacion["intencionUso"],
   comentarios: "",
-  cambiosAplicados: "",
+  cambios: "",
 };
 
-const CREDITO_LABEL = { si: "Sí", no: "No", con_cambios: "Con cambios" };
-
-function csv(vs: Validacion[]): string {
-  const cab = ["fecha", "mype", "sector", "problema_confirmado", "entendio_resultado_1a5", "usaria_alerta_whatsapp", "pediria_credito", "comentarios", "cambios_aplicados"];
-  const esc = (x: string | number | boolean) => `"${String(x).replace(/"/g, '""')}"`;
-  const filas = vs.map((v) =>
-    [v.fecha, v.mype, v.sector, v.problemaConfirmado ? "si" : "no", v.entendioResultado, v.usariaAlerta ? "si" : "no", v.pediriaCredito, v.comentarios, v.cambiosAplicados]
-      .map(esc)
-      .join(","),
-  );
-  return "﻿" + [cab.join(","), ...filas].join("\r\n");
-}
-
-export default function ValidacionPage() {
-  const validaciones = useAyni((s) => s.validaciones);
-  const agregar = useAyni((s) => s.agregarValidacion);
-  const eliminar = useAyni((s) => s.eliminarValidacion);
-  const [f, setF] = useState(VACIO);
-
-  const guardar = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!f.mype.trim()) return toast("Falta el nombre de la MYPE", undefined, "info");
-    agregar({ ...f, id: crypto.randomUUID(), fecha: new Date().toISOString().slice(0, 16).replace("T", " ") });
-    setF(VACIO);
-    toast("Validación registrada", f.mype);
-  };
-
-  return (
-    <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
-      <div className="no-print">
-        <PageHeader
-          vista="validacion"
-          contexto="Fase 3 · Prototipa y valida"
-          titulo="Registro de validación con las MYPE"
-          descripcion="Llénelo con las 2 MYPE de la mesa. Se guarda solo en este navegador; exporte a CSV o PDF como evidencia para el jurado."
-        />
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-[400px_1fr]">
-        <form data-guia="formulario" onSubmit={guardar} className="no-print space-y-3 rounded-2xl border border-linea bg-white p-5 shadow-panel">
-          <div className="grid gap-1">
-            <Label htmlFor="v-mype">MYPE (nombre o código)</Label>
-            <Input id="v-mype" value={f.mype} onChange={(e) => setF({ ...f, mype: e.target.value })} placeholder="Ej.: MYPE 1 de la mesa" />
-          </div>
-          <div className="grid gap-1">
-            <Label htmlFor="v-sector">Sector</Label>
-            <Select id="v-sector" value={f.sector} onChange={(e) => setF({ ...f, sector: e.target.value })}>
-              {SECTORES.map((s) => (
-                <option key={s}>{SECTOR_LABEL[s]}</option>
-              ))}
-            </Select>
-          </div>
-          <SiNo label="¿Confirmó el problema (la cuota no espera a la lluvia)?" valor={f.problemaConfirmado} onChange={(v) => setF({ ...f, problemaConfirmado: v })} />
-          <div className="grid gap-1">
-            <Label>¿Entendió el resultado? (1 = nada, 5 = todo)</Label>
-            <div className="flex gap-1">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  type="button"
-                  key={n}
-                  onClick={() => setF({ ...f, entendioResultado: n })}
-                  className={`h-11 flex-1 rounded-lg border font-bold ${f.entendioResultado === n ? "border-andino bg-andino text-white" : "border-linea bg-white"}`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-          </div>
-          <SiNo label="¿Usaría la alerta por WhatsApp?" valor={f.usariaAlerta} onChange={(v) => setF({ ...f, usariaAlerta: v })} />
-          <div className="grid gap-1">
-            <Label htmlFor="v-cred">¿Pediría el crédito sugerido?</Label>
-            <Select id="v-cred" value={f.pediriaCredito} onChange={(e) => setF({ ...f, pediriaCredito: e.target.value as Validacion["pediriaCredito"] })}>
-              <option value="si">Sí</option>
-              <option value="no">No</option>
-              <option value="con_cambios">Con cambios</option>
-            </Select>
-          </div>
-          <div className="grid gap-1">
-            <Label htmlFor="v-com">Comentarios textuales</Label>
-            <Textarea id="v-com" value={f.comentarios} onChange={(e) => setF({ ...f, comentarios: e.target.value })} placeholder="Lo que dijo la MYPE, con sus palabras" />
-          </div>
-          <div className="grid gap-1">
-            <Label htmlFor="v-cam">Cambios aplicados al prototipo</Label>
-            <Textarea id="v-cam" value={f.cambiosAplicados} onChange={(e) => setF({ ...f, cambiosAplicados: e.target.value })} />
-          </div>
-          <Button type="submit" className="w-full" size="lg">
-            <ClipboardCheck /> Registrar validación
-          </Button>
-        </form>
-
-        <section className="space-y-3">
-          <Resumen validaciones={validaciones} />
-          <div data-guia="exportar" className="no-print flex flex-wrap gap-2">
-            <Button variant="outline" disabled={!validaciones.length} onClick={() => descargarArchivo("validacion-ayni-qullqi.csv", csv(validaciones), "text/csv;charset=utf-8")}>
-              <FileDown /> Exportar CSV
-            </Button>
-            <Button variant="outline" disabled={!validaciones.length} onClick={() => window.print()}>
-              <Printer /> Exportar PDF
-            </Button>
-          </div>
-          <div data-guia="registros" className="rounded-2xl border border-linea bg-white p-4 shadow-panel print:border-0 print:shadow-none">
-            <div className="mb-3 hidden print:block">
-              <div className="text-xl font-bold">Ayni Qullqi · Registro de validación con las MYPE</div>
-              <div className="text-sm">Hackathon COREMYPE Cusco 2026 · {fechaLarga()} · Información reservada de las MYPE</div>
-            </div>
-            {validaciones.length === 0 ? (
-              <p className="py-10 text-center text-tinta-tenue">Aún no hay validaciones. Fase B: registrar aquí a las 2 MYPE de la mesa.</p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] text-sm">
-                  <thead className="bg-andino-wash text-left text-xs text-tinta-suave">
-                    <tr>
-                      <th className="p-2">MYPE</th>
-                      <th className="p-2">Sector</th>
-                      <th className="p-2">Problema</th>
-                      <th className="p-2">Entendió</th>
-                      <th className="p-2">Alerta WA</th>
-                      <th className="p-2">Crédito</th>
-                      <th className="p-2">Comentarios / cambios</th>
-                      <th className="no-print" />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {validaciones.map((v) => (
-                      <tr key={v.id} className="border-t border-linea align-top">
-                        <td className="p-2 font-medium">
-                          {v.mype}
-                          <div className="text-xs text-tinta-tenue">{v.fecha}</div>
-                        </td>
-                        <td className="p-2">{v.sector}</td>
-                        <td className="p-2">{v.problemaConfirmado ? "Sí" : "No"}</td>
-                        <td className="p-2">{v.entendioResultado}/5</td>
-                        <td className="p-2">{v.usariaAlerta ? "Sí" : "No"}</td>
-                        <td className="p-2">{CREDITO_LABEL[v.pediriaCredito]}</td>
-                        <td className="p-2">
-                          <div>{v.comentarios || "—"}</div>
-                          {v.cambiosAplicados && <div className="mt-1 text-xs text-andino-dark">Cambio: {v.cambiosAplicados}</div>}
-                        </td>
-                        <td className="no-print p-2">
-                          <button onClick={() => eliminar(v.id)} aria-label="Eliminar" className="text-tinta-tenue hover:text-semaforo-rojo">
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </section>
-      </div>
-    </main>
-  );
-}
-
-function SiNo({ label, valor, onChange }: { label: string; valor: boolean; onChange: (v: boolean) => void }) {
+function Escala({ id, label, valor, onChange }: { id: string; label: string; valor: number; onChange: (v: number) => void }) {
   return (
     <div className="grid gap-1">
-      <Label>{label}</Label>
-      <div className="flex gap-2">
-        {[true, false].map((b) => (
+      <Label id={id}>{label}</Label>
+      <div className="flex gap-1" role="radiogroup" aria-labelledby={id}>
+        {[1, 2, 3, 4, 5].map((n) => (
           <button
+            key={n}
             type="button"
-            key={String(b)}
-            onClick={() => onChange(b)}
-            className={`h-11 flex-1 rounded-lg border font-semibold ${valor === b ? "border-andino bg-andino text-white" : "border-linea bg-white"}`}
+            role="radio"
+            aria-checked={valor === n}
+            onClick={() => onChange(n)}
+            className={`h-10 w-10 rounded-lg border text-sm font-semibold ${valor === n ? "border-andino bg-andino text-white" : "border-linea bg-white"}`}
           >
-            {b ? "Sí" : "No"}
+            {n}
           </button>
         ))}
       </div>
@@ -197,35 +50,200 @@ function SiNo({ label, valor, onChange }: { label: string; valor: boolean; onCha
   );
 }
 
-function Resumen({ validaciones: v }: { validaciones: Validacion[] }) {
-  const n = v.length;
-  const pct = (f: (x: Validacion) => boolean) => (n ? Math.round((v.filter(f).length / n) * 100) : 0);
-  const prom = n ? v.reduce((a, x) => a + x.entendioResultado, 0) / n : 0;
-  const datos: Array<[string, string, number]> = [
-    ["Confirmaron el problema", `${pct((x) => x.problemaConfirmado)} %`, pct((x) => x.problemaConfirmado) / 100],
-    ["Comprensión del resultado", n ? `${prom.toFixed(1)} / 5` : "—", prom / 5],
-    ["Usarían la alerta por WhatsApp", `${pct((x) => x.usariaAlerta)} %`, pct((x) => x.usariaAlerta) / 100],
-    ["Pedirían el crédito (sí o con cambios)", `${pct((x) => x.pediriaCredito !== "no")} %`, pct((x) => x.pediriaCredito !== "no") / 100],
-  ];
+export default function ValidacionPage() {
+  const registros = useValidacion((s) => s.registros);
+  const agregar = useValidacion((s) => s.agregar);
+  const eliminar = useValidacion((s) => s.eliminar);
+  const borrarTodo = useValidacion((s) => s.borrarTodo);
+  const [f, setF] = useState<Borrador>(VACIO);
+  const [confirmar, setConfirmar] = useState<string | null>(null);
+
+  const completo = f.mype.trim() && f.sector && f.problemaConfirmado && f.comprension && f.utilidadChat && f.utilidadSimulador && f.utilidadPdf && f.intencionUso;
+
+  const guardar = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!completo) return toast("Complete las preguntas", "Las escalas y respuestas son obligatorias; los comentarios no.", "info");
+    agregar({ ...f, id: crypto.randomUUID(), fecha: new Date().toISOString(), mype: f.mype.trim().slice(0, 40) });
+    setF(VACIO);
+    toast("Registro guardado", "Solo en este navegador.");
+  };
+
+  const csv = () =>
+    descargarArchivo(
+      `validacion-ayni-qullqi-${new Date().toISOString().slice(0, 10)}.csv`,
+      aCsv(registros as unknown as Array<Record<string, unknown>>, [
+        "fecha",
+        "mype",
+        "sector",
+        "problemaConfirmado",
+        "problemaDetalle",
+        "comprension",
+        "utilidadChat",
+        "utilidadSimulador",
+        "utilidadPdf",
+        "intencionUso",
+        "comentarios",
+        "cambios",
+      ]),
+      "text/csv;charset=utf-8",
+    );
+
+  const prom = (k: "comprension" | "utilidadChat" | "utilidadSimulador" | "utilidadPdf") =>
+    registros.length ? (registros.reduce((a, r) => a + r[k], 0) / registros.length).toFixed(1) : "—";
+
   return (
-    <div data-guia="resumen" className="no-print rounded-2xl border border-linea bg-white p-5 shadow-panel">
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-display text-lg font-bold text-tinta">Resumen de la validación</h2>
-        <span className="text-sm text-tinta-tenue">{n} {n === 1 ? "MYPE" : "MYPE"} registradas</span>
+    <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
+      <PageHeader
+        vista="validacion"
+        titulo="Registro de validación"
+        descripcion="Evidencia de la prueba con las MYPE de la mesa. Use un alias (sin nombres ni datos personales). Se guarda solo en este navegador y se exporta a CSV o PDF."
+        acciones={
+          <>
+            <Button variant="outline" onClick={csv} disabled={!registros.length}>
+              <FileDown /> CSV
+            </Button>
+            <Button variant="outline" onClick={() => window.print()} disabled={!registros.length}>
+              <Printer /> PDF (imprimir)
+            </Button>
+          </>
+        }
+      />
+      <div className="grid gap-5 lg:grid-cols-[420px_1fr]">
+        <Card className="print:hidden">
+          <CardHeader>
+            <CardTitle>Nueva validación</CardTitle>
+            <CardDescription>Registre lo que la MYPE respondió. No se precargan respuestas.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form className="grid gap-3" onSubmit={guardar} data-guia="formulario">
+              <div className="grid gap-1">
+                <Label htmlFor="v-mype">Alias de la MYPE</Label>
+                <Input id="v-mype" maxLength={40} placeholder="Ej.: MYPE 1 (mesa 3)" value={f.mype} onChange={(e) => setF({ ...f, mype: e.target.value })} />
+              </div>
+              <div className="grid gap-1">
+                <Label htmlFor="v-sector">Sector</Label>
+                <Select id="v-sector" value={f.sector} onChange={(e) => setF({ ...f, sector: e.target.value })}>
+                  <option value="">Elegir…</option>
+                  {SECTORES.map((s) => (
+                    <option key={s} value={SECTOR_LABEL[s]}>
+                      {SECTOR_LABEL[s]}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+              <div className="grid gap-1">
+                <Label htmlFor="v-prob">¿Confirmó el problema?</Label>
+                <Select id="v-prob" value={f.problemaConfirmado} onChange={(e) => setF({ ...f, problemaConfirmado: e.target.value as Borrador["problemaConfirmado"] })}>
+                  <option value="">Elegir…</option>
+                  <option value="si">Sí</option>
+                  <option value="parcial">En parte</option>
+                  <option value="no">No</option>
+                </Select>
+                <Input placeholder="¿Qué problema describió? (opcional)" maxLength={200} value={f.problemaDetalle} onChange={(e) => setF({ ...f, problemaDetalle: e.target.value })} />
+              </div>
+              <Escala id="e1" label="Comprensión del resultado (1–5)" valor={f.comprension} onChange={(v) => setF({ ...f, comprension: v })} />
+              <Escala id="e2" label="Utilidad del chat (1–5)" valor={f.utilidadChat} onChange={(v) => setF({ ...f, utilidadChat: v })} />
+              <Escala id="e3" label="Utilidad del simulador (1–5)" valor={f.utilidadSimulador} onChange={(v) => setF({ ...f, utilidadSimulador: v })} />
+              <Escala id="e4" label="Utilidad del PDF (1–5)" valor={f.utilidadPdf} onChange={(v) => setF({ ...f, utilidadPdf: v })} />
+              <div className="grid gap-1">
+                <Label htmlFor="v-uso">¿Lo usaría?</Label>
+                <Select id="v-uso" value={f.intencionUso} onChange={(e) => setF({ ...f, intencionUso: e.target.value as Borrador["intencionUso"] })}>
+                  <option value="">Elegir…</option>
+                  <option value="si">Sí</option>
+                  <option value="tal_vez">Tal vez</option>
+                  <option value="no">No</option>
+                </Select>
+              </div>
+              <div className="grid gap-1">
+                <Label htmlFor="v-com">Comentarios (textuales)</Label>
+                <Textarea id="v-com" maxLength={600} value={f.comentarios} onChange={(e) => setF({ ...f, comentarios: e.target.value })} />
+              </div>
+              <div className="grid gap-1">
+                <Label htmlFor="v-cam">Cambios aplicados al prototipo</Label>
+                <Textarea id="v-cam" maxLength={600} value={f.cambios} onChange={(e) => setF({ ...f, cambios: e.target.value })} />
+              </div>
+              <Button type="submit" disabled={!completo}>
+                <ClipboardCheck /> Guardar registro
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+        <div className="grid content-start gap-4">
+          <div className="hidden print:block">
+            <h1 className="text-xl font-bold">Ayni Qullqi · Registro de validación</h1>
+            <p className="text-sm">Generado el {fechaLarga()}.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+            {[
+              ["Registros", String(registros.length)],
+              ["Comprensión", prom("comprension")],
+              ["Chat", prom("utilidadChat")],
+              ["Simulador", prom("utilidadSimulador")],
+              ["PDF", prom("utilidadPdf")],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-xl border border-linea bg-white p-3">
+                <div className="text-xs text-tinta-suave">{k}</div>
+                <div className="tabular font-display text-2xl font-bold">{v}</div>
+              </div>
+            ))}
+          </div>
+          {registros.length === 0 ? (
+            <p className="rounded-xl bg-arena p-4 text-sm text-tinta-suave">Aún no hay registros. Complete el formulario con cada MYPE de la mesa.</p>
+          ) : (
+            registros.map((r) => (
+              <Card key={r.id}>
+                <CardHeader className="flex-row items-start justify-between gap-2">
+                  <div>
+                    <CardTitle>{r.mype}</CardTitle>
+                    <CardDescription>
+                      {r.sector} · {new Date(r.fecha).toLocaleString("es-PE", { timeZone: "America/Lima" })}
+                    </CardDescription>
+                  </div>
+                  {confirmar === r.id ? (
+                    <span className="print:hidden">
+                      <Button size="sm" variant="destructive" onClick={() => (eliminar(r.id), setConfirmar(null))}>
+                        Eliminar
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => setConfirmar(null)}>
+                        No
+                      </Button>
+                    </span>
+                  ) : (
+                    <Button size="icon" variant="ghost" aria-label="Eliminar" className="print:hidden" onClick={() => setConfirmar(r.id)}>
+                      <Trash2 />
+                    </Button>
+                  )}
+                </CardHeader>
+                <CardContent className="grid gap-1 text-sm">
+                  <div>
+                    Problema confirmado: <b>{r.problemaConfirmado}</b> {r.problemaDetalle && `— ${r.problemaDetalle}`}
+                  </div>
+                  <div>
+                    Comprensión {r.comprension}/5 · chat {r.utilidadChat}/5 · simulador {r.utilidadSimulador}/5 · PDF {r.utilidadPdf}/5 · uso: <b>{r.intencionUso}</b>
+                  </div>
+                  {r.comentarios && <div>Comentarios: «{r.comentarios}»</div>}
+                  {r.cambios && <div>Cambios: {r.cambios}</div>}
+                </CardContent>
+              </Card>
+            ))
+          )}
+          {registros.length > 0 &&
+            (confirmar === "todo" ? (
+              <div className="flex gap-2 print:hidden">
+                <Button variant="destructive" onClick={() => (borrarTodo(), setConfirmar(null))}>
+                  Confirmar: borrar todos
+                </Button>
+                <Button variant="ghost" onClick={() => setConfirmar(null)}>
+                  Cancelar
+                </Button>
+              </div>
+            ) : (
+              <Button variant="outline" className="w-fit print:hidden" onClick={() => setConfirmar("todo")}>
+                <Trash2 /> Borrar todos los registros
+              </Button>
+            ))}
+        </div>
       </div>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-        {datos.map(([t, val, f]) => (
-          <li key={t}>
-            <div className="flex justify-between text-sm">
-              <span className="text-tinta-suave">{t}</span>
-              <b className="tabular font-semibold text-tinta">{val}</b>
-            </div>
-            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-linea">
-              <div className="h-full rounded-full bg-andino transition-all duration-700" style={{ width: `${f * 100}%` }} />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+    </main>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, BadgeCheck, Mic, MoreVertical, Paperclip, Phone, Video } from "lucide-react";
+import { ArrowLeft, Mic, MoreVertical, Paperclip, Phone, Video } from "lucide-react";
 import { LogoIcon } from "@/components/Logo";
 import { t, type Idioma } from "@/lib/chat/script";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,6 @@ export function PhoneFrame({
         <div className="min-w-0 flex-1 leading-tight">
           <div className="flex items-center gap-1 truncate text-[15px] font-semibold">
             {t("contacto", idioma)}
-            <BadgeCheck className="h-4 w-4 shrink-0 fill-[#25D366] text-wa-header" />
           </div>
           <div className="text-xs opacity-80">{escribiendo ? t("escribiendo", idioma) : t("enLinea", idioma)}</div>
         </div>

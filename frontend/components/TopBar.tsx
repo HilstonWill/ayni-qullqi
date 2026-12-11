@@ -3,9 +3,10 @@ import { Building2, ClipboardCheck, Landmark, MessageCircle, Play, SlidersHorizo
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
-import { API_URL } from "@/lib/api";
+import { API_URL } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
-import { useDatos } from "@/store/useDatos";
+import { useConexion } from "@/store/useConexion";
+import { useModo } from "@/store/useModo";
 
 const VISTAS = [
   { href: "/mype", label: "MYPE", icono: MessageCircle },
@@ -18,13 +19,24 @@ const VISTAS = [
 
 export function TopBar() {
   const path = usePathname();
-  const origen = useDatos((s) => s.origen);
+  const estado = useConexion((s) => s.estado);
+  const verificar = useConexion((s) => s.verificar);
+  const modo = useModo((s) => s.modo);
+  const TXT = { conectado: "API conectada", verificando: "Conectando…", local: "Respaldo local", sin_api: "Modo local" } as const;
   return (
     <header className="sticky top-0 z-[900] print:hidden">
       <div className="bg-andino-deep px-3 py-1.5 text-center text-xs font-medium text-white/90">
         <span className="mr-1.5 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-oro align-middle" />
-        Datos de demostración · No son decisiones crediticias reales.
+        Demostración · Datos ficticios u orientativos · No son decisiones crediticias reales ni ofertas.
       </div>
+      {estado === "local" && (
+        <div className="bg-oro-light px-3 py-1 text-center text-xs font-medium text-semaforo-ambarTexto">
+          La API no responde: se usa el motor local (mismos cálculos). Sus datos no se reenvían al reconectar.{" "}
+          <button className="underline" onClick={() => void verificar()}>
+            Reintentar
+          </button>
+        </div>
+      )}
       <div className="aguayo h-1" />
       <div className="border-b border-linea bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-3 py-2.5 sm:px-6">
@@ -56,18 +68,19 @@ export function TopBar() {
             })}
           </nav>
           <span
-            title={
-              origen === "api" ? `Conectado al backend: ${API_URL}` : origen === "cargando" ? "Conectando con el backend…" : "Modo local: datos de /data"
-            }
+            title={estado === "conectado" ? `Conectado a ${API_URL}` : estado === "sin_api" ? "Sin API configurada: todo se calcula en el navegador" : TXT[estado]}
             className="hidden shrink-0 items-center gap-1.5 text-xs font-medium text-tinta-tenue lg:inline-flex"
           >
             <span
               className={cn(
                 "h-2 w-2 rounded-full",
-                origen === "api" ? "bg-semaforo-verde" : origen === "cargando" ? "animate-pulse bg-oro" : "bg-tinta-tenue",
+                estado === "conectado" ? "bg-semaforo-verde" : estado === "verificando" ? "animate-pulse bg-oro" : "bg-tinta-tenue",
               )}
             />
-            {origen === "api" ? "API en línea" : origen === "cargando" ? "Conectando…" : "Modo local"}
+            {TXT[estado]}
+            <span className={cn("ml-1 rounded-full px-2 py-0.5 font-semibold", modo === "demo" ? "bg-tinta text-white" : "bg-terracota text-white")}>
+              {modo === "demo" ? "Modo demo" : "Modo privado"}
+            </span>
           </span>
           <Link
             href="/demo"

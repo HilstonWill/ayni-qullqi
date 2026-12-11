@@ -1,0 +1,87 @@
+[
+  {
+    "id": "agrario",
+    "nombre": "Seguro agrario",
+    "riesgos": ["el_nino", "sequia", "helada", "inundacion"],
+    "sectores": ["agricola", "ganaderia", "alpaca_fibra"],
+    "finalidad": "Proteger cultivos o crianzas ante eventos climáticos.",
+    "exclusionesComunes": ["Pérdidas por mal manejo", "Eventos ocurridos antes de contratar", "Daños no declarados a tiempo"],
+    "preguntasAseguradora": [
+      "¿Qué eventos climáticos cubre exactamente (sequía, helada, granizo)?",
+      "¿Cómo se determina la pérdida: por parcela, por zona o por índice?",
+      "¿Cuál es el plazo para avisar el siniestro?",
+      "¿Hay programas públicos que subsidien la prima en mi zona?"
+    ],
+    "fuente": "Orientación general; productos y subsidios vigentes pendientes de verificación",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "multirriesgo",
+    "nombre": "Seguro multirriesgo para negocio",
+    "riesgos": ["inundacion", "deslizamiento", "robo", "cierre_temporal"],
+    "sectores": ["comercio", "manufactura", "gastronomia", "turismo", "servicios", "textil", "artesania", "agroindustria", "transporte", "otros"],
+    "finalidad": "Cubrir local, equipos e instalaciones ante varios riesgos en una sola póliza.",
+    "exclusionesComunes": ["Desgaste normal", "Lucro cesante (salvo cobertura adicional)", "Daños por falta de mantenimiento"],
+    "preguntasAseguradora": [
+      "¿Incluye lucro cesante (ingresos perdidos por cierre)?",
+      "¿Cuál es el deducible por evento?",
+      "¿Qué documentos necesito para reclamar?"
+    ],
+    "fuente": "Orientación general",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "mercaderia",
+    "nombre": "Seguro de mercadería e inventario",
+    "riesgos": ["perdida_inventario", "inundacion", "robo"],
+    "sectores": ["comercio", "agroindustria", "textil", "artesania", "manufactura"],
+    "finalidad": "Reponer mercadería dañada o perdida.",
+    "exclusionesComunes": ["Mercadería sin inventario actualizado", "Faltantes sin explicación"],
+    "preguntasAseguradora": ["¿Necesito inventario valorizado?", "¿Cubre mercadería en tránsito?"],
+    "fuente": "Orientación general",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "incendio",
+    "nombre": "Seguro contra incendio",
+    "riesgos": ["cierre_temporal"],
+    "sectores": ["comercio", "manufactura", "gastronomia", "turismo", "textil", "artesania", "agroindustria", "otros"],
+    "finalidad": "Cubrir daños por fuego al local y sus contenidos.",
+    "exclusionesComunes": ["Instalaciones eléctricas fuera de norma", "Negligencia grave"],
+    "preguntasAseguradora": ["¿Cubre daños a terceros?", "¿Exige extintores o inspección?"],
+    "fuente": "Orientación general",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "robo",
+    "nombre": "Seguro contra robo",
+    "riesgos": ["robo"],
+    "sectores": ["comercio", "gastronomia", "turismo", "servicios", "transporte", "otros"],
+    "finalidad": "Reponer bienes robados con violencia o fractura.",
+    "exclusionesComunes": [
+      "Hurto sin violencia",
+      "Robo sin denuncia policial",
+      "La extorsión normalmente NO está cubierta: no se garantiza cobertura"
+    ],
+    "preguntasAseguradora": ["¿Qué se considera robo y qué hurto?", "¿Cubre dinero en efectivo y hasta qué monto?"],
+    "fuente": "Orientación general",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "desastres",
+    "nombre": "Cobertura ante desastres naturales",
+    "riesgos": ["el_nino", "inundacion", "deslizamiento", "helada"],
+    "sectores": ["alpaca_fibra", "agricola", "ganaderia", "agroindustria", "textil", "comercio", "manufactura", "turismo", "gastronomia", "servicios", "transporte", "artesania", "otros"],
+    "finalidad": "Ampliar una póliza para incluir terremoto, huaico, inundación u otros eventos naturales.",
+    "exclusionesComunes": ["Zonas declaradas de alto riesgo pueden tener restricciones", "Periodos de carencia"],
+    "preguntasAseguradora": ["¿Mi zona tiene restricciones?", "¿Hay periodo de carencia desde la contratación?"],
+    "fuente": "Orientación general",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  }
+]

@@ -1,15 +1,15 @@
 "use client";
 import { AlertTriangle, CheckCircle2, OctagonAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { soles } from "@/lib/engine/format";
-import type { Nivel } from "@/lib/engine/types";
+import { soles, type Nivel } from "@ayni/financial-engine";
 import { useNumeroAnimado } from "@/lib/hooks";
 import { NIVEL_LABEL } from "@/lib/labels";
 
 const ICONO = { verde: CheckCircle2, ambar: AlertTriangle, rojo: OctagonAlert };
 
 /** Estado del semáforo: siempre color + ícono + texto (nunca solo color). */
-export function NivelBadge({ nivel, texto }: { nivel: Nivel; texto?: string }) {
+export function NivelBadge({ nivel, texto }: { nivel: Nivel | null; texto?: string }) {
+  if (!nivel) return <Badge variant="outline">{texto ?? "Incompleto"}</Badge>;
   const Icono = ICONO[nivel];
   return (
     <Badge variant={nivel}>
@@ -35,7 +35,7 @@ export function Numero({ valor, className, sufijo = "" }: { valor: number; class
   const v = useNumeroAnimado(valor);
   return (
     <span className={`tabular whitespace-nowrap ${className ?? ""}`}>
-      {Math.round(v).toLocaleString("en-US")}
+      {Math.round(v).toLocaleString("es-PE")}
       {sufijo}
     </span>
   );

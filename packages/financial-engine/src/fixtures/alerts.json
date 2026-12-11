@@ -1,0 +1,1406 @@
+[
+ {
+  "ubigeo": "080101",
+  "distrito": "Cusco",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080102",
+  "distrito": "Ccorca",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080103",
+  "distrito": "Poroy",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080104",
+  "distrito": "San Jerónimo",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080105",
+  "distrito": "San Sebastián",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080106",
+  "distrito": "Santiago",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080107",
+  "distrito": "Saylla",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080108",
+  "distrito": "Wanchaq",
+  "provincia": "Cusco",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080201",
+  "distrito": "Acomayo",
+  "provincia": "Acomayo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080202",
+  "distrito": "Acopia",
+  "provincia": "Acomayo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080203",
+  "distrito": "Acos",
+  "provincia": "Acomayo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080204",
+  "distrito": "Mosoc Llacta",
+  "provincia": "Acomayo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080205",
+  "distrito": "Pomacanchi",
+  "provincia": "Acomayo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080206",
+  "distrito": "Rondocan",
+  "provincia": "Acomayo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080207",
+  "distrito": "Sangarara",
+  "provincia": "Acomayo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080301",
+  "distrito": "Anta",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080302",
+  "distrito": "Ancahuasi",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080303",
+  "distrito": "Cachimayo",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080304",
+  "distrito": "Chinchaypujio",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080305",
+  "distrito": "Huarocondo",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080306",
+  "distrito": "Limatambo",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080307",
+  "distrito": "Mollepata",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080308",
+  "distrito": "Pucyura",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080309",
+  "distrito": "Zurite",
+  "provincia": "Anta",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080401",
+  "distrito": "Calca",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080402",
+  "distrito": "Coya",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080403",
+  "distrito": "Lamay",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080404",
+  "distrito": "Lares",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080405",
+  "distrito": "Písac",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080406",
+  "distrito": "San Salvador",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080407",
+  "distrito": "Taray",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080408",
+  "distrito": "Yanatile",
+  "provincia": "Calca",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080501",
+  "distrito": "Yanaoca",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080502",
+  "distrito": "Checca",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080503",
+  "distrito": "Kunturkanki",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080504",
+  "distrito": "Langui",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080505",
+  "distrito": "Layo",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080506",
+  "distrito": "Pampamarca",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080507",
+  "distrito": "Quehue",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080508",
+  "distrito": "Túpac Amaru",
+  "provincia": "Canas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080601",
+  "distrito": "Sicuani",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080602",
+  "distrito": "Checacupe",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080603",
+  "distrito": "Combapata",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080604",
+  "distrito": "Marangani",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080605",
+  "distrito": "Pitumarca",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080606",
+  "distrito": "San Pablo",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080607",
+  "distrito": "San Pedro",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080608",
+  "distrito": "Tinta",
+  "provincia": "Canchis",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080701",
+  "distrito": "Santo Tomás",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080702",
+  "distrito": "Capacmarca",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080703",
+  "distrito": "Chamaca",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080704",
+  "distrito": "Colquemarca",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080705",
+  "distrito": "Livitaca",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080706",
+  "distrito": "Llusco",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080707",
+  "distrito": "Quiñota",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080708",
+  "distrito": "Velille",
+  "provincia": "Chumbivilcas",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080801",
+  "distrito": "Espinar",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080802",
+  "distrito": "Condoroma",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080803",
+  "distrito": "Coporaque",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080804",
+  "distrito": "Ocoruro",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080805",
+  "distrito": "Pallpata",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080806",
+  "distrito": "Pichigua",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080807",
+  "distrito": "Suyckutambo",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080808",
+  "distrito": "Alto Pichigua",
+  "provincia": "Espinar",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080901",
+  "distrito": "Santa Ana",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080902",
+  "distrito": "Echarati",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080903",
+  "distrito": "Huayopata",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080904",
+  "distrito": "Maranura",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080905",
+  "distrito": "Ocobamba",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080906",
+  "distrito": "Quellouno",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080907",
+  "distrito": "Kimbiri",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080908",
+  "distrito": "Santa Teresa",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080909",
+  "distrito": "Vilcabamba",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "080910",
+  "distrito": "Pichari",
+  "provincia": "La Convención",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081001",
+  "distrito": "Paruro",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081002",
+  "distrito": "Accha",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081003",
+  "distrito": "Ccapi",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081004",
+  "distrito": "Colcha",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081005",
+  "distrito": "Huanoquite",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081006",
+  "distrito": "Omacha",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081007",
+  "distrito": "Paccaritambo",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081008",
+  "distrito": "Pillpinto",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081009",
+  "distrito": "Yaurisque",
+  "provincia": "Paruro",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081101",
+  "distrito": "Paucartambo",
+  "provincia": "Paucartambo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081102",
+  "distrito": "Caicay",
+  "provincia": "Paucartambo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081103",
+  "distrito": "Challabamba",
+  "provincia": "Paucartambo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081104",
+  "distrito": "Colquepata",
+  "provincia": "Paucartambo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081105",
+  "distrito": "Huancarani",
+  "provincia": "Paucartambo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081106",
+  "distrito": "Kosñipata",
+  "provincia": "Paucartambo",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081201",
+  "distrito": "Urcos",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081202",
+  "distrito": "Andahuaylillas",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081203",
+  "distrito": "Camanti",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081204",
+  "distrito": "Ccarhuayo",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081205",
+  "distrito": "Ccatca",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081206",
+  "distrito": "Cusipata",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081207",
+  "distrito": "Huaro",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081208",
+  "distrito": "Lucre",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081209",
+  "distrito": "Marcapata",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081210",
+  "distrito": "Ocongate",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081211",
+  "distrito": "Oropesa",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081212",
+  "distrito": "Quiquijana",
+  "provincia": "Quispicanchi",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "ambar",
+   "2026-12": "rojo",
+   "2027-01": "rojo"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081301",
+  "distrito": "Urubamba",
+  "provincia": "Urubamba",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081302",
+  "distrito": "Chinchero",
+  "provincia": "Urubamba",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081303",
+  "distrito": "Huayllabamba",
+  "provincia": "Urubamba",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081304",
+  "distrito": "Machu Picchu",
+  "provincia": "Urubamba",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "ambar",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081305",
+  "distrito": "Maras",
+  "provincia": "Urubamba",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081306",
+  "distrito": "Ollantaytambo",
+  "provincia": "Urubamba",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "verde"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ },
+ {
+  "ubigeo": "081307",
+  "distrito": "Yucay",
+  "provincia": "Urubamba",
+  "riesgo": "el_nino",
+  "niveles": {
+   "2026-11": "verde",
+   "2026-12": "verde",
+   "2027-01": "ambar"
+  },
+  "fuente": "DEMO: niveles ficticios generados con semilla fija; no provienen de SENAMHI, ENFEN ni CENEPRED",
+  "esDemo": true
+ }
+]

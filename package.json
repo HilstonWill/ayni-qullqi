@@ -1,14 +1,26 @@
 {
   "name": "ayni-qullqi",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Ayni Qullqi — alerta, prueba de estrés y respaldo financiero para MYPE frente a El Niño (demo, Hackathon COREMYPE Cusco 2026).",
+  "description": "Ayni Qullqi 2.0 — diagnóstico, prueba de estrés y ruta de financiamiento responsable para MYPE (demo, Hackathon COREMYPE Cusco 2026).",
+  "workspaces": [
+    "packages/financial-engine",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12 <23"
+  },
   "scripts": {
-    "sync": "node scripts/sync-shared.mjs",
-    "install:all": "npm --prefix backend install && npm --prefix frontend install",
-    "test": "npm --prefix backend test",
-    "build": "npm run sync && npm --prefix backend run build && npm --prefix frontend run build",
-    "dev:api": "npm --prefix backend run dev",
-    "dev:web": "npm --prefix frontend run dev"
+    "build:engine": "npm run build --workspace @ayni/financial-engine",
+    "build:backend": "npm run build --workspace @ayni/backend",
+    "build:frontend": "npm run build --workspace @ayni/frontend",
+    "build": "npm run build:engine && npm run build:backend && npm run build:frontend",
+    "test": "npm run build:engine && npm run test --workspace @ayni/financial-engine && npm run test --workspace @ayni/backend && npm run test --workspace @ayni/frontend",
+    "typecheck": "npm run build:engine && npm run typecheck --workspaces --if-present",
+    "dev:api": "npm run dev --workspace @ayni/backend",
+    "dev:web": "npm run dev --workspace @ayni/frontend",
+    "start:api": "npm run start --workspace @ayni/backend",
+    "start:web": "npm run start --workspace @ayni/frontend"
   }
 }

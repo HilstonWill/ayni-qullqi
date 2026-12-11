@@ -1,18 +1,23 @@
-# Blueprint de Render para el backend de Ayni Qullqi (API de demostración).
-# Render → New → Blueprint → seleccionar este repositorio.
+# Blueprint de Render para el backend de Ayni Qullqi 2.0 (API de demostración).
+# Render → New → Blueprint → este repositorio. Usa la raíz del repo para acceder a los workspaces.
+# Plan gratuito: no aprovisiona recursos pagos. El servicio puede dormir; el frontend tiene respaldo local.
 services:
   - type: web
     name: ayni-qullqi-api
     runtime: node
     plan: free
-    rootDir: backend
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
-    healthCheckPath: /health
+    buildCommand: npm ci --include=dev && npm run build:engine && npm run build:backend
+    startCommand: npm run start --workspace @ayni/backend
+    healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_VERSION
-        value: "20"
-      # Orígenes permitidos para CORS (separados por comas). Admite comodín *.vercel.app.
-      # Ejemplo: https://ayni-qullqi.vercel.app,*.vercel.app,http://localhost:3000
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: METHODOLOGY_VERSION
+        value: "2.0.0"
+      # Origen exacto del frontend en Vercel (sin barra final). Completar tras desplegar el frontend.
       - key: ALLOWED_ORIGINS
-        value: "*"
+        sync: false

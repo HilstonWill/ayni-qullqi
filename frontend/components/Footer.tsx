@@ -9,26 +9,26 @@ export function Footer() {
         <div>
           <Logo claro />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            Cuando el Estado declara la alerta, la MYPE ya sabe cuánto puede pedir, cuánto puede pagar y a quién vender.
+            Prueba de estrés, ruta de financiamiento y pasaporte financiero para la MYPE frente a El Niño y otros riesgos. Prototipo de demostración.
           </p>
           <p className="mt-4 text-xs text-white/55">
-            Hackathon «Soluciones MYPE frente al Fenómeno El Niño – Cusco 2026» · Eje 3, Financiamiento.
+            Hackathon MYPE El Niño · Cusco 2026 · Eje 3, Financiamiento.
           </p>
         </div>
         <nav className="grid content-start gap-2 text-sm">
           <span className="mb-1 font-semibold text-white">Vistas</span>
-          <Link className="hover:text-white" href="/mype">MYPE · chat y prueba de estrés</Link>
-          <Link className="hover:text-white" href="/caja">Caja · cartera y preaprobación</Link>
+          <Link className="hover:text-white" href="/mype">MYPE · asistente y prueba de estrés</Link>
+          <Link className="hover:text-white" href="/caja">Entidad financiera · cartera ficticia</Link>
           <Link className="hover:text-white" href="/estado">Estado · mapa y cobertura</Link>
-          <Link className="hover:text-white" href="/demo">Modo presentación</Link>
+          <Link className="hover:text-white" href="/demo">Demostración guiada</Link>
         </nav>
         <div className="grid content-start gap-2 text-sm">
           <span className="mb-1 font-semibold text-white">Transparencia</span>
           <Link className="hover:text-white" href="/supuestos">Supuestos y fuentes</Link>
           <Link className="hover:text-white" href="/validacion">Registro de validación</Link>
           <span className="text-xs text-white/55">
-            Datos de demostración. Las preaprobaciones son simuladas y no constituyen una oferta de crédito. Los datos de la MYPE se quedan en su
-            navegador (Ley 29733).
+            Datos de demostración. Las preaprobaciones son simuladas y no constituyen una oferta de crédito. Los datos de la MYPE se calculan y
+            guardan solo en su navegador.
           </span>
         </div>
       </div>

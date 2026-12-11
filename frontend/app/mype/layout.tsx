@@ -1,0 +1,14 @@
+import { ModoBar } from "@/components/mype/ModoBar";
+import { MypeNav } from "@/components/mype/MypeNav";
+
+export default function MypeLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="mx-auto max-w-7xl px-3 pb-10 pt-4 sm:px-6">
+      <div className="mb-4 grid gap-2">
+        <ModoBar />
+        <MypeNav />
+      </div>
+      {children}
+    </main>
+  );
+}

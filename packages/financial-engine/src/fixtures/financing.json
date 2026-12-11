@@ -1,0 +1,94 @@
+[
+  {
+    "id": "preparacion",
+    "nombre": "Ruta de preparación (sin deuda)",
+    "finalidad": "Ordenar registros, separar finanzas y formar una reserva antes de solicitar crédito.",
+    "requisitosReferenciales": ["Registro de ventas y gastos de al menos 3 meses", "Documento de identidad"],
+    "advertencias": ["No implica crédito. Es el paso recomendado cuando la capacidad de pago es insuficiente."],
+    "fuente": "Orientación general de educación financiera (Ayni Qullqi)",
+    "estadoVerificacion": "no_aplica",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "capital_trabajo",
+    "nombre": "Crédito de capital de trabajo",
+    "finalidad": "Financiar insumos, mercadería o gastos operativos de corto plazo.",
+    "requisitosReferenciales": ["Documento de identidad", "Sustento de ventas (registros, comprobantes)", "Evaluación de la entidad"],
+    "advertencias": ["Compare la TCEA (costo total), no solo la TEA.", "No use capital de trabajo para gastos familiares."],
+    "fuente": "Referencial: requisitos varían según la entidad",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "activo_fijo",
+    "nombre": "Crédito para activos",
+    "finalidad": "Comprar maquinaria, equipos, cobertizos o mejoras productivas.",
+    "requisitosReferenciales": ["Proforma del activo", "Sustento de ventas", "Posible garantía"],
+    "advertencias": ["El plazo debe coincidir con la vida útil del activo."],
+    "fuente": "Referencial: requisitos varían según la entidad",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "agrario",
+    "nombre": "Crédito agropecuario",
+    "finalidad": "Campaña agrícola, crianza o sanidad animal, con cuotas ajustables a la cosecha.",
+    "requisitosReferenciales": ["Documento de la parcela o constancia de posesión", "Plan de campaña"],
+    "advertencias": ["Verifique si existen programas públicos vigentes; esta demo no los confirma."],
+    "fuente": "Referencial: verificar con la entidad y programas públicos vigentes",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "emergencia",
+    "nombre": "Crédito de emergencia",
+    "finalidad": "Cubrir liquidez tras un evento (clima, cierre temporal) cuando el negocio puede pagar en el escenario severo.",
+    "requisitosReferenciales": ["Evaluación de la entidad", "Sustento del daño o la caída de ventas"],
+    "advertencias": ["Solo si el escenario severo tiene flujo positivo. Si no, priorice reprogramación y recuperación."],
+    "fuente": "Referencial",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "reprogramacion",
+    "nombre": "Reprogramación",
+    "finalidad": "Cambiar fechas o montos de cuotas de un crédito vigente cuando cae la capacidad de pago.",
+    "requisitosReferenciales": ["Solicitud a la entidad antes de atrasarse", "Sustento de la afectación"],
+    "advertencias": ["Puede aumentar los intereses totales.", "Las condiciones dependen de la entidad y la normativa vigente."],
+    "fuente": "Referencial: normativa SBS y políticas de cada entidad (no verificado en esta demo)",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "refinanciamiento",
+    "nombre": "Refinanciamiento",
+    "finalidad": "Reestructurar una deuda con nuevas condiciones cuando la reprogramación no basta.",
+    "requisitosReferenciales": ["Evaluación de la entidad"],
+    "advertencias": ["Puede afectar su calificación crediticia. Consulte antes de decidir."],
+    "fuente": "Referencial (no verificado en esta demo)",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "gracia",
+    "nombre": "Periodo de gracia",
+    "finalidad": "Postergar el inicio de pagos durante el shock.",
+    "requisitosReferenciales": ["Negociación con la entidad"],
+    "advertencias": ["En gracia total los intereses se capitalizan y la cuota posterior sube."],
+    "fuente": "Fórmula del simulador de Ayni Qullqi",
+    "estadoVerificacion": "no_aplica",
+    "fechaVerificacion": null
+  },
+  {
+    "id": "garantias",
+    "nombre": "Garantías y programas públicos",
+    "finalidad": "Programas estatales que pueden respaldar créditos a MYPE afectadas.",
+    "requisitosReferenciales": ["Según el programa vigente"],
+    "advertencias": [
+      "La demo NO afirma porcentajes ni vigencia de ningún decreto (incluido el DU 015-2026). Verifique en la fuente oficial (MEF, COFIDE, El Peruano)."
+    ],
+    "fuente": "Pendiente de verificación en fuente oficial",
+    "estadoVerificacion": "pendiente",
+    "fechaVerificacion": null
+  }
+]

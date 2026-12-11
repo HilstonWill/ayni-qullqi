@@ -1,43 +1,52 @@
-# Decisiones de implementación
+# Decisiones de implementación (v2.0)
 
-Lo que la especificación no definía, o donde hubo que elegir. Se tomó la opción más simple.
+Registro de lo que el prompt maestro no definía, o donde hubo que elegir. Se tomó la opción más simple y prudente. Las decisiones de la v1 que ya no aplican se reemplazaron.
 
 ## Arquitectura
-1. **Frontend y backend separados** (pedido del equipo): `frontend/` en Vercel y `backend/` en Render. La especificación pedía una sola app Next.js; se mantuvo Next.js para el frontend y se movió la API a Express.
-2. **El motor corre en los dos lados.** La fuente de verdad es `backend/src/engine`. `scripts/sync-shared.mjs` lo copia a `frontend/lib/engine` (y los JSON a `frontend/data`). Así, el cálculo de la MYPE ocurre en el navegador (privacidad, recálculo < 100 ms y modo sin internet), y el backend lo ofrece como servicio (`POST /api/stress`) para el relato de integración con la Caja.
-3. **Los datos de la MYPE nunca van al backend.** El frontend solo hace `GET` de datos de referencia. Las validaciones, las preaprobaciones y los supuestos editados se guardan en localStorage.
-4. **Si el backend falla**, el frontend usa sus copias locales sin mostrar errores (indicador API/Local).
-5. `/api/alerts` también existe en el frontend como fachada: reenvía al backend o responde con el JSON local.
+1. **npm workspaces con un solo lockfile.** Hay tres paquetes: `packages/financial-engine`, `backend` y `frontend`. Se eliminaron los lockfiles por paquete y `scripts/sync-shared.mjs`, que copiaba el motor.
+2. **Motor compartido compilado a CommonJS** (`dist/` con `.d.ts`). Next lo consume como dependencia normal, sin `transpilePackages`. Los fixtures JSON viven en el motor (`src/fixtures`) y se copian a `dist/fixtures`. Hay una sola fuente de verdad para API y web.
+3. **El cálculo de la MYPE ocurre siempre en el navegador.** La API no recibe datos de la MYPE. Los endpoints `/financial/*` aceptan solo `clienteId` de fixtures (esquemas estrictos; los campos extra dan 422).
+4. **Sesiones demo en memoria** con token aleatorio (`X-Session-Token`), TTL y un número máximo de sesiones (se expulsa la más antigua). Con un token inválido, las peticiones GET dan 401, para no mezclar estados. Sin base de datos: el reinicio de Render borra las decisiones simuladas, y es aceptable para una demo.
+5. **Modo local de respaldo.** Si `/health` no responde en 20 s, el frontend calcula la cartera con el motor local. Las acciones simuladas hechas sin conexión quedan como pendientes. Al reconectar se reenvían **solo** decisiones de fixtures (`C###`), nunca datos privados. Un 409 descarta la decisión local.
+6. **Si hay supuestos editados**, la Caja y el Estado se calculan en local (la API usa los supuestos base), y se muestra el origen en pantalla.
 
 ## Motor financiero
-6. **Contradicción en la especificación sobre el ámbar.** La 7.3 dice que en ámbar se ofrece un "crédito menor o a mayor plazo", pero el test de la 7.4 y el criterio 13 dicen que una MYPE con flujo fuerte negativo **no** recibe crédito. Solución: en ámbar, `tipo = "venta_anticipada"` (recomendación principal) y además se calcula un `creditoAlternativo` (crédito puente) con la cuota máxima del escenario moderado y a `plazoMesesAmbar` = 18 meses. La Caja puede preaprobarlo, rotulado como "puente".
-7. **Verde** exige que el monto sea ≥ `montoMinimo` (S/ 500) y que el flujo fuerte después de la cuota nueva siga ≥ 0 (se verifica de forma explícita).
-8. **Rojo:** `tipo = "reprogramacion"` si la MYPE ya paga una cuota y `"venta_anticipada"` si no. Monto 0.
-9. **Nivel por escenario** (no estaba definido): verde si el flujo libre ≥ 0; ámbar si es negativo, pero la caja aguanta ≥ 6 meses (`mesesAlertaCaja`); rojo si se agota antes.
-10. **Tope sin historial:** si `ultimoCreditoMonto` es 0 o falta, el tope es `topeSinHistorial` = S/ 3,000 (supuesto).
-11. **Gracia > plazo:** la gracia se limita a `plazo − 1`.
-12. Los costos variables ajustados (`cv × (1 + alza)`) no se limitan a 100 %: si pasan de 100 %, el margen sale negativo, que es lo correcto.
-13. **Mora evitada estimada** = Σ (último crédito de cada cliente respaldado × 12 %). Es un supuesto editable con referencia al BCRP (El Niño 1997-98). Hay que reemplazarlo con datos de la Caja.
-14. **Garantía DU 015-2026:** 95 % para los sectores agro (alpaca_fibra, agrícola, agroindustria), según la especificación. Para otros sectores se usó 80 % como **supuesto a verificar** en el texto del decreto.
+7. **Aritmética con Decimal.js** (clon propio, precisión 40). La API serializa los montos como texto con 2 decimales (`importe()`); los valores no finitos se serializan como `null`.
+8. **Escenarios:** `normal`, `moderado` y `severo`. Se aceptan los alias `moderada` y `fuerte`. factorOperación = max(0, (30 − días)/30). El shock dura `duracionMeses` y después vuelve el flujo normal. La pérdida extraordinaria se aplica una sola vez, en `mesPerdida` (0 = inmediata).
+9. **Brecha** = max(0, −saldo mínimo), incluyendo el saldo justo después de una pérdida inmediata. **Autonomía** = meses hasta que la caja (tras la pérdida inmediata) se agota; es `null` si no se agota.
+10. **Nivel por escenario:** verde si flujo ≥ 0 y brecha = 0; rojo si flujo < 0 y brecha > 0; ámbar en los demás casos.
+11. **Diagnóstico:** rojo si algún factor es crítico, ámbar si alguno está en alerta, verde en otro caso, e «incompleto» si falta un dato esencial. La informalidad no penaliza; «desconocido» no penaliza. Un «No» explícito en registros o preparación da ámbar.
+12. **Financiamiento:**
+    - Flujo severo negativo → `no_recomendado`, con alternativa de reprogramación (si hay cuota) o de recuperación.
+    - Flujo nulo o capacidad insuficiente → `fortalecimiento`.
+    - Sin historial crediticio → `evaluacion_adicional`, con monto `null` (no se inventa un tope).
+    - En los demás casos: principal = VP(capacidad) / (1+i)^gracia, con tope = min(50 % del último crédito, S/ 10 000), redondeado a la centena hacia abajo.
+    - `credito_sugerido` exige tres verificaciones: cuota ≤ objetivo; flujo severo − cuota ≥ 0; caja proyectada con la cuota nueva nunca < 0.
+13. **El desembolso no se suma** a la caja en esa última verificación (criterio conservador).
+14. **Gracia demo por nivel de alerta ficticio:** 0, 1 o 2 meses. Durante la gracia total los intereses se capitalizan. La última cuota del cronograma se ajusta para que el saldo final sea 0.
+15. **Riesgos:** El Niño y sequía usan las caídas por sector de la v1. Los otros 11 riesgos tienen presets rotulados como supuestos. Extorsión y robo son «sensibles»: no se incluyen en el PDF sin consentimiento, y las reglas derivan a canales oficiales (Policía, línea 105) sin prometer cobertura.
 
 ## Datos
-15. **GeoJSON:** se usó `peru_distrital_simple.geojson` de [juaneladio/peru-geojson](https://github.com/juaneladio/peru-geojson) (INEI), filtrado a Cusco y redondeado a 4 decimales (49 KB). Tiene **108 distritos**: la delimitación es anterior a la creación de los distritos más recientes (Cusco tiene hoy 116). La cifra "95 de 116" del pitch viene de CENEPRED y se muestra aparte, rotulada.
-16. `alerts.json` se generó con `scripts/generar_datos_demo.py` (semilla fija 2026). Hay mayoría de rojos en Canchis, Espinar, Chumbivilcas, Canas y Quispicanchi, y menos exposición en La Convención (selva alta). En enero, 99 de 108 distritos están en ámbar o rojo.
-17. La cartera tiene 36 clientes con nombres evidentemente ficticios ("Alpacas Ejemplo Sicuani 01"…). Al evaluarla con los supuestos base quedan 9 verdes, 15 ámbar y 12 rojos.
-18. En `sources.json` no se inventaron fechas ni URL exactas: se pusieron los portales institucionales y la nota "verificar antes del pitch".
+16. **Cartera:** 36 clientes ficticios. Se diversificaron sectores y campos (formalización, registros, seguro, plan de continuidad, riesgo principal) con `scripts/diversificar_cartera.py` (semilla 2026). Resultado con supuestos base: 14 créditos sugeridos, 21 no recomendados y 1 fortalecimiento.
+17. **Alertas:** se reestructuraron a `niveles` por período (2026-11, 2026-12, 2027-01), con `esDemo: true` y la fuente «DEMO: niveles ficticios». No se atribuyen a SENAMHI, ENFEN ni CENEPRED.
+18. **Compradores:** se eliminaron los teléfonos ficticios; el campo `contacto` dice «Sin contacto: comprador ficticio».
+19. **Fuentes:** todas figuran con `estadoVerificacion: "pendiente"` y `fechaVerificacion: null`. No se afirman porcentajes ni la vigencia del DU 015-2026, ni cifras de CENEPRED, sin comprobarlos en una fuente oficial.
+20. **GeoJSON:** 108 distritos de Cusco, del repositorio juaneladio/peru-geojson (licencia MPL-2.0, confirmada con la API de GitHub). La delimitación es anterior a los distritos más recientes. El mapa no usa mosaicos externos: fondo liso que funciona sin internet.
 
 ## Interfaz
-19. **shadcn/ui:** los componentes (`components/ui`) se escribieron a mano con el mismo patrón (cva + tailwind-merge), sin la CLI ni Radix, para reducir dependencias y que funcione sin internet. Se pueden reemplazar por los oficiales sin cambiar las vistas.
-20. **Quechua:** no se inventó. Todos los textos en runasimi muestran el español entre corchetes y llevan la marca `// QU: revisar con el líder del equipo` en `lib/chat/script.ts`.
-21. **Audio:** si faltan `public/audio/alerta-*.mp3`, la burbuja muestra el aviso "Audio pendiente de grabar".
-22. **PDF:** `@react-pdf/renderer` con `import()` dinámico al hacer clic. Si falla, se usa `window.print()`. El PDF de `/validacion` usa `window.print()` con CSS de impresión.
-23. **Hidratación:** el estado persistido se rehidrata en el cliente (`skipHydration` + `rehydrate()` en `Providers`) para evitar diferencias con el HTML del servidor.
-24. La preaprobación desde el chat de la MYPE ("Activar mi preaprobación") registra directamente el estado "preaprobado" (simulado), que se ve en el tablero de la Caja como NUEVA. La Caja también puede preaprobar desde el panel lateral.
-25. Fuentes: Inter (texto) y Baloo 2 (títulos), con `next/font`. Requieren internet **al compilar**, no al usar la app.
+21. **Dos modos.** En «demostración», la MYPE es ficticia y se persiste. En «privado», los datos quedan en memoria y solo se guardan en localStorage si el usuario marca «Guardar en este dispositivo». Se pueden borrar todos con confirmación.
+22. **Validación:** registros en localStorage, sin respuestas precargadas, alias en lugar de nombres. Se exporta a CSV con protección contra inyección de fórmulas, y a PDF con `window.print()`.
+23. **Pasaporte:** PDF con `@react-pdf/renderer`, cargado bajo demanda. Usa un código local aleatorio (`AQ-XXXX-XXXX`), sin URL pública ni QR. Si falla, se usa `window.print()`. Se quitó el sello de verificación del marco de teléfono para no sugerir un aval real.
+24. **Quechua:** no se inventaron traducciones. Se muestra el español entre corchetes y la etiqueta «traducción pendiente».
+25. **Seguridad del frontend:** cabeceras `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` y `Permissions-Policy`, y `fetch` con `credentials: "omit"`. No hay claves en variables `NEXT_PUBLIC_`. Se eliminó la ruta `app/api/alerts` del frontend.
 
-## Rediseño visual (v2)
-26. **Identidad:** franja de aguayo (textil andino) como firma, en la barra superior, la portada y el pie de página. Fondo blanco, verde andino profundo en las bandas, terracota como acento y tipografías Sora (títulos) e Inter (texto). El ícono (gota con moneda) está en `app/icon.svg`, `app/favicon.ico` y `app/apple-icon.png`.
-27. **Semáforo validado** con el script de la skill dataviz (`validate_palette.js`). El original (#16A34A / #D97706 / #DC2626) fallaba la separación rojo-ámbar (ΔE 14.4 < 15). El nuevo, #15803D / #E39B0B / #B42318, pasa todas las pruebas. El ámbar tiene poco contraste sobre blanco, así que siempre va con etiqueta directa, ícono y texto (nunca solo color).
-28. **Gráficos** según las reglas de dataviz: líneas de 2 px, cuadrícula fina y sólida, etiquetas directas al final de cada línea, leyenda, tooltip con cruz y un solo eje.
-29. **Guía (?) en cada vista** (`components/guia/Guia.tsx`, contenido en `lib/guias.ts`): un panel que explica cada componente y un recorrido guiado que resalta en pantalla los elementos marcados con `data-guia`.
-30. **Interactividad:** simulador en la portada; deslizadores en los 5 datos; tarjetas de escenario que resaltan su línea en el gráfico; interruptor con o sin crédito; simulador de plazo; en la Caja, barra de distribución que filtra, búsqueda, columnas ordenables y preaprobación masiva; en el Estado, línea de tiempo con reproducción, ficha de distrito al hacer clic y ranking de provincias que resalta el mapa; resumen automático en Validación.
+## Dependencias
+26. Se actualizó a **Next 16, React 19.3, Express 5, Zod 4 y Vitest 5** porque `npm audit` reportaba vulnerabilidades críticas en Next 14, Vitest 2 y Zod 3. Tras la actualización, el resultado es 0 vulnerabilidades.
+27. **recharts 2.15, tailwind 3.4 y lucide-react 0.468 se mantienen** en esas versiones a propósito: sus versiones mayores cambian las API sin aportar valor al MVP.
+28. `@types/node` está fijado en ^22 por requisito de pares de Vitest 5 y para coincidir con Node 22.
+
+## Pendiente o fuera de alcance
+- No hay despliegue verificado (ni Render ni Vercel): falta configurar las cuentas, las variables y hacer la prueba de humo con URL real.
+- Sin pruebas E2E en navegador real; las pruebas de UI cubren cliente API, privacidad, CSV y rendimiento.
+- Traducción al quechua y audios de alerta pendientes de validación con hablantes.
+- Verificación de fuentes oficiales (DU 015-2026, CENEPRED, SBS) antes del pitch.

@@ -1,76 +1,50 @@
 "use client";
+import {
+  ALERTAS,
+  SUPUESTOS_BASE,
+  evaluar,
+  nivelAlerta,
+  type Nivel,
+  type ResultadoEvaluacion,
+  type Supuestos,
+} from "@ayni/financial-engine";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { nivelDistrito } from "@/lib/alerts/rules";
-import { recomendar } from "@/lib/engine/recommend";
-import type { Nivel, ResultadoPrueba, Supuestos } from "@/lib/engine/types";
-import { useAyni } from "@/store/useAyni";
-import { useDatos, type Cliente } from "@/store/useDatos";
+import { useMype } from "@/store/mype";
+import { useDemo } from "@/store/useDemo";
+import { useSupuestosEditados } from "@/store/useSupuestos";
 
 export function useSupuestos(): Supuestos {
-  const propios = useAyni((s) => s.supuestos);
-  const base = useDatos((s) => s.supuestosBase);
-  return propios ?? base;
+  return useSupuestosEditados((s) => s.editados) ?? SUPUESTOS_BASE;
 }
 
-export interface ResultadoMype extends ResultadoPrueba {
-  nivelDistrito: Nivel;
+export interface AlertaMype {
+  nivel: Nivel;
   distrito: string;
   provincia: string;
 }
 
-/** Prueba de estrés de la MYPE cargada en /mype (se recalcula en vivo, en el navegador). */
-export function useResultadoMype(): ResultadoMype {
-  const entrada = useAyni((s) => s.entrada);
-  const ubigeo = useAyni((s) => s.ubigeoMype);
-  const mes = useAyni((s) => s.mes);
-  const alertas = useDatos((s) => s.alertas);
-  const supuestos = useSupuestos();
+export function useAlertaMype(): AlertaMype {
+  const ubigeo = useMype((s) => s.perfil.ubigeo);
+  const periodo = useDemo((s) => s.periodo);
   return useMemo(() => {
-    const nivel = nivelDistrito(alertas, ubigeo, mes);
-    const a = alertas.find((x) => x.ubigeo === ubigeo);
-    return { ...recomendar(entrada, nivel, supuestos), nivelDistrito: nivel, distrito: a?.distrito ?? "—", provincia: a?.provincia ?? "—" };
-  }, [entrada, ubigeo, mes, alertas, supuestos]);
+    const a = ALERTAS.find((x) => x.ubigeo === ubigeo);
+    return { nivel: nivelAlerta(ubigeo, periodo), distrito: a?.distrito ?? "—", provincia: a?.provincia ?? "—" };
+  }, [ubigeo, periodo]);
 }
 
-export interface ClienteEvaluado extends Cliente, ResultadoPrueba {
-  nivelDistrito: Nivel;
-  nuevo?: boolean;
-}
-
-/** Cartera de la Caja evaluada con los supuestos y el mes de alerta actuales. Incluye la MYPE "NUEVA". */
-export function useCartera(): ClienteEvaluado[] {
-  const cartera = useDatos((s) => s.cartera);
-  const alertas = useDatos((s) => s.alertas);
-  const mes = useAyni((s) => s.mes);
+/** Evaluación de la MYPE activa: SIEMPRE en el navegador (motor compartido). Nunca se envía a la API. */
+export function useEvaluacionMype(): ResultadoEvaluacion & { alerta: AlertaMype; ms: number } {
+  const entrada = useMype((s) => s.entrada);
+  const riesgo = useMype((s) => s.riesgo);
+  const ajustes = useMype((s) => s.ajustes);
   const supuestos = useSupuestos();
-  const mypeCargada = useAyni((s) => s.mypeCargada);
-  const consentimiento = useAyni((s) => s.consentimiento);
-  const entrada = useAyni((s) => s.entrada);
-  const ubigeo = useAyni((s) => s.ubigeoMype);
-  const nombre = useAyni((s) => s.nombreMype);
-
+  const alerta = useAlertaMype();
   return useMemo(() => {
-    const lista: ClienteEvaluado[] = cartera.map((c) => {
-      const n = nivelDistrito(alertas, c.ubigeo, mes);
-      return { ...c, ...recomendar(c, n, supuestos), nivelDistrito: n };
-    });
-    if (mypeCargada && consentimiento && entrada.ventasMensuales > 0) {
-      const a = alertas.find((x) => x.ubigeo === ubigeo);
-      const n = nivelDistrito(alertas, ubigeo, mes);
-      lista.unshift({
-        ...entrada,
-        id: "NUEVA",
-        nombre: nombre || "MYPE de la mesa",
-        ubigeo,
-        distrito: a?.distrito ?? "—",
-        provincia: a?.provincia ?? "—",
-        ...recomendar(entrada, n, supuestos),
-        nivelDistrito: n,
-        nuevo: true,
-      });
-    }
-    return lista;
-  }, [cartera, alertas, mes, supuestos, mypeCargada, consentimiento, entrada, ubigeo, nombre]);
+    const t0 = typeof performance !== "undefined" ? performance.now() : 0;
+    const r = evaluar({ entrada, riesgo, nivelAlerta: alerta.nivel, supuestos, ajustes });
+    const ms = typeof performance !== "undefined" ? performance.now() - t0 : 0;
+    return { ...r, alerta, ms };
+  }, [entrada, riesgo, ajustes, supuestos, alerta]);
 }
 
 /** Número que "sube" suavemente hasta su nuevo valor (microinteracción al recalcular). */
