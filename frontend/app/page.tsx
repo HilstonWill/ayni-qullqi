@@ -119,7 +119,7 @@ export default function Inicio() {
             <Inclinacion className="relative mx-auto aspect-[5/4] w-full max-w-[560px]" maximo={9}>
               <div className="absolute inset-4 rounded-[1.5rem] bg-black/40 blur-2xl" style={{ transform: "translateZ(-80px)" }} />
               <Mosaico escena="andes" columnas={5} filas={4} className="h-full w-full" retraso={200} />
-              <div className="absolute -left-3 top-8 sm:-left-10" style={{ transform: "translateZ(90px)" }}>
+              <div className="absolute left-2 top-8 sm:-left-10" style={{ transform: "translateZ(90px)" }}>
                 <Aparecer retraso={1900}>
                   <Tarjeta>
                     <div className="text-xs text-tinta-suave">Taller de telares</div>
@@ -127,7 +127,7 @@ export default function Inicio() {
                   </Tarjeta>
                 </Aparecer>
               </div>
-              <div className="absolute -right-3 top-[42%] sm:-right-8" style={{ transform: "translateZ(130px)" }}>
+              <div className="absolute right-2 top-[42%] sm:-right-8" style={{ transform: "translateZ(130px)" }}>
                 <Aparecer retraso={2150}>
                   <Tarjeta>
                     <div className="text-xs text-tinta-suave">Cuota fija + El Niño</div>

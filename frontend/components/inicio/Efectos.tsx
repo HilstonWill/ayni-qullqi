@@ -8,6 +8,25 @@ import { EscenaAlpaca, EscenaAndes, EscenaCacao, EscenaTelar, type Escena } from
 const ESCENAS: Record<NombreEscena, Escena> = { andes: EscenaAndes, cacao: EscenaCacao, telar: EscenaTelar, alpaca: EscenaAlpaca };
 export type NombreEscena = "andes" | "cacao" | "telar" | "alpaca";
 
+/** Fotos de cada escena (public/fotos). Si una falta, se usa el dibujo SVG. `pos`: qué parte de la foto se prioriza al recortar. */
+const FOTOS: Partial<Record<NombreEscena, { src: string; alt: string; pos: string }>> = {
+  andes: { src: "/fotos/paisaje.jpg", alt: "Machu Picchu y los Andes de Cusco", pos: "center 60%" },
+  cacao: { src: "/fotos/cacao.webp", alt: "Mazorcas, granos de cacao y chocolate", pos: "center" },
+  telar: { src: "/fotos/telar.jpg", alt: "Manos tejiendo en un telar de madera", pos: "center 55%" },
+  alpaca: { src: "/fotos/alpaca.webp", alt: "Prendas y ovillos de fibra de alpaca junto a un telar", pos: "center 65%" },
+};
+
+/** Contenido de la escena: la foto si existe, si no el dibujo. */
+function Contenido({ escena, uid, decorativa }: { escena: NombreEscena; uid: string; decorativa: boolean }) {
+  const foto = FOTOS[escena];
+  if (foto) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={foto.src} alt={decorativa ? "" : foto.alt} draggable={false} className="h-full w-full select-none object-cover" style={{ objectPosition: foto.pos }} />;
+  }
+  const E = ESCENAS[escena];
+  return <E uid={uid} />;
+}
+
 function useMovimientoReducido() {
   const [reducido, setReducido] = useState(false);
   useEffect(() => {
@@ -44,7 +63,6 @@ export function Mosaico({
   className?: string;
   redondeo?: string;
 }) {
-  const E = ESCENAS[escena];
   const uid = useId().replace(/:/g, "");
   const ref = useRef<HTMLDivElement>(null);
   const reducido = useMovimientoReducido();
@@ -125,14 +143,14 @@ export function Mosaico({
             }}
           >
             <div className="absolute" style={{ width: `${columnas * 100}%`, height: `${filas * 100}%`, left: `${-c * 100}%`, top: `${-f * 100}%` }}>
-              <E uid={`${uid}-${i}`} />
+              <Contenido escena={escena} uid={`${uid}-${i}`} decorativa />
             </div>
           </div>
         );
       })}
       {/* Imagen entera, encima, cuando el mosaico ya se unió (evita costuras entre fragmentos). */}
       <div className="absolute inset-0 overflow-hidden" style={{ borderRadius: redondeo, opacity: completo ? 1 : 0, transition: "opacity 300ms ease" }}>
-        <E uid={`${uid}-entera`} />
+        <Contenido escena={escena} uid={`${uid}-entera`} decorativa={false} />
       </div>
     </div>
   );
