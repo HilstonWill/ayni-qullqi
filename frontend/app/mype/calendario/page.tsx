@@ -37,7 +37,7 @@ export default function CalendarioPage() {
       <PageHeader
         vista="calendario"
         titulo="Calendario de pagos"
-        descripcion="Si vende más en unos meses que en otros, vea mes a mes si le alcanza para la cuota y cuánto guardar en los meses buenos."
+        descripcion="¿Le alcanza cada mes para la cuota?"
       />
       {!completos ? (
         <Card>

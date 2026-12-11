@@ -34,7 +34,7 @@ export default function PasaportePage() {
       <PageHeader
         vista="pasaporte"
         titulo="Mi carpeta para la entidad"
-        descripcion="Un PDF ordenado con su negocio, sus números y cuánto puede pagar. Se crea en su equipo; no se sube a internet."
+        descripcion="Un PDF para llevar a la caja o al banco."
         acciones={
           <>
             <Button size="lg" onClick={descargar} disabled={generando} data-guia="descargar">

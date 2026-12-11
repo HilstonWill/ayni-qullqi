@@ -5,29 +5,29 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const PASOS = [
-  { icono: NotebookPen, titulo: "Cuente sus números", texto: "Cuánto vende, cuánto gasta y cuánto tiene guardado. 5 preguntas, sin papeles." },
-  { icono: Zap, titulo: "Vea qué pasaría", texto: "Si llega una sequía, sube el combustible, falta un proveedor o baja el turismo." },
-  { icono: HandCoins, titulo: "Sepa cuánto puede pedir", texto: "Un monto y una cuota que pueda pagar incluso si le va mal, y en qué meses le conviene." },
-  { icono: FileText, titulo: "Lleve su carpeta", texto: "Un PDF ordenado para conversar con la caja, banco o cooperativa." },
+  { icono: NotebookPen, titulo: "Cuente sus números", texto: "5 preguntas, sin papeles." },
+  { icono: Zap, titulo: "Vea qué pasaría", texto: "Sequía, helada, mala temporada…" },
+  { icono: HandCoins, titulo: "Sepa cuánto puede pedir", texto: "Una cuota que sí pueda pagar." },
+  { icono: FileText, titulo: "Lleve su carpeta", texto: "Un PDF para la caja o el banco." },
 ];
 
 const NEGOCIOS = [
   {
     escena: "cacao" as const,
     titulo: "Cacao y chocolate",
-    texto: "Sequías más largas, riego de emergencia y depender de un solo proveedor de cacao.",
+    texto: "Sequía, riego y un solo proveedor.",
     velocidad: 0.05,
   },
   {
     escena: "telar" as const,
     titulo: "Textiles y telares",
-    texto: "El turismo como cliente principal y una temporada alta que dura pocos meses.",
+    texto: "Turismo y pocos meses buenos.",
     velocidad: -0.03,
   },
   {
     escena: "alpaca" as const,
     titulo: "Alpaca, comercio y servicios",
-    texto: "Heladas, caída de ventas, robo o extorsión, y cuotas que no esperan.",
+    texto: "Helada, robo y ventas que bajan.",
     velocidad: 0.07,
   },
 ];
@@ -84,8 +84,7 @@ export default function Inicio() {
             </Aparecer>
             <Aparecer retraso={240}>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
-                Ordene sus números, vea qué pasaría con una sequía, una helada o una mala temporada, y sepa cuánto financiamiento puede pagar. Gratis, simple y
-                sin enviar sus datos a nadie.
+                Sepa en 5 minutos cuánto aguanta, cuánto puede pedir y qué hacer. Gratis.
               </p>
             </Aparecer>
             <Aparecer retraso={360}>
@@ -164,7 +163,7 @@ export default function Inicio() {
           <Aparecer className="mx-auto max-w-2xl text-center">
             <div className="text-sm font-semibold uppercase tracking-wider text-terracota">Pensado para negocios como el suyo</div>
             <h2 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-tight">Cada negocio tiene sus propios golpes</h2>
-            <p className="mt-3 text-lg text-tinta-suave">Elija el problema que le preocupa y vea, en palabras simples, cómo quedaría su dinero.</p>
+            <p className="mt-3 text-lg text-tinta-suave">Vea cómo quedaría su dinero.</p>
           </Aparecer>
           <div className="mt-14 grid gap-8 md:grid-cols-3">
             {NEGOCIOS.map(({ escena, titulo, texto, velocidad }, i) => (
@@ -191,7 +190,7 @@ export default function Inicio() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <Aparecer className="text-center">
             <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold">Cómo funciona</h2>
-            <p className="mt-2 text-lg text-tinta-suave">Cuatro pasos, desde su celular.</p>
+            <p className="mt-2 text-lg text-tinta-suave">4 pasos, desde su celular.</p>
           </Aparecer>
           <div className="relative mt-14">
             <div className="absolute left-[12%] right-[12%] top-7 hidden h-0.5 bg-gradient-to-r from-andino/0 via-andino/40 to-andino/0 lg:block" aria-hidden />
@@ -232,8 +231,7 @@ export default function Inicio() {
           <Aparecer retraso={120}>
             <h2 className="font-display text-3xl font-bold">Sus datos son suyos</h2>
             <p className="mt-2 max-w-2xl text-lg text-white/75">
-              Los cálculos se hacen en su celular o computadora; no se envían a ningún servidor. Sirve para negocios formales e informales. Es una versión de
-              demostración: no otorga créditos ni vende seguros.
+              Todo se calcula en su celular. Nada se envía. Versión de prueba: no da créditos.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/mype" className={cn(buttonVariants({ size: "lg" }), "bg-white text-andino-deep hover:bg-white/90")}>

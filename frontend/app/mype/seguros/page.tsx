@@ -15,7 +15,7 @@ export default function SegurosPage() {
       <PageHeader
         vista="seguros"
         titulo="Seguros: qué preguntar"
-        descripcion="Antes de contratar, pregunte qué cubre y qué NO cubre. Aquí no se venden seguros."
+        descripcion="Pregunte qué NO cubre. Aquí no se venden seguros."
       />
       <div className="grid gap-4 md:grid-cols-2">
         {orden.map((s) => {

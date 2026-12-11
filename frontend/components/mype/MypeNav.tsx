@@ -100,6 +100,7 @@ export function MypeNav() {
         })}
       </nav>
       <nav
+        id="barra-mype"
         aria-label="Secciones"
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-linea bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur sm:hidden"
       >

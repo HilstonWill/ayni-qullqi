@@ -74,19 +74,24 @@ export default function PerfilPage() {
       <PageHeader
         vista="perfil"
         titulo="Mis datos"
-        descripcion="Solo los 5 datos de arriba son necesarios. Lo demás es opcional y mejora sus resultados. Todo queda en su equipo."
+        descripcion="Solo 5 preguntas. Si no sabe, marque «No sé»."
       />
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="lg:col-span-2 border-andino">
           <CardHeader>
             <CardTitle>Sus 5 datos</CardTitle>
-            <CardDescription>Si no sabe un dato, marque «No sé». No lo inventamos.</CardDescription>
           </CardHeader>
           <CardContent>
             <CincoDatos />
           </CardContent>
         </Card>
 
+        <details className="group lg:col-span-2">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between rounded-2xl border border-linea bg-white px-5 text-lg font-semibold shadow-panel">
+            Más datos (opcional)
+            <span className="text-andino transition group-open:rotate-180">▾</span>
+          </summary>
+          <div className="mt-4 grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Su negocio (opcional)</CardTitle>
@@ -270,6 +275,8 @@ export default function PerfilPage() {
           </CardContent>
         </Card>
         <CopiaDatos />
+          </div>
+        </details>
       </div>
     </>
   );

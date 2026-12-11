@@ -34,7 +34,7 @@ export default function BalancePage() {
       <PageHeader
         vista="balance"
         titulo="Lo que tengo y lo que debo"
-        descripcion="Lo que gana en un mes y lo que vale su negocio. Es una guía: no reemplaza a un contador ni a la SUNAT."
+        descripcion="Lo que gana y lo que vale su negocio."
       />
       <div className="grid gap-5 lg:grid-cols-3">
         <Card>

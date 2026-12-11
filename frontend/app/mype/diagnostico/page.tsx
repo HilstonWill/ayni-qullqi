@@ -13,7 +13,7 @@ export default function DiagnosticoPage() {
       <PageHeader
         vista="diagnostico"
         titulo="Por qué tiene este color"
-        descripcion="Revisamos 5 cosas: su dinero disponible, lo que gana, si puede pagar su deuda, si anota sus cuentas y si está preparado. No es una calificación del banco."
+        descripcion="Así decidimos el color. No es una nota del banco."
       />
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <Card>

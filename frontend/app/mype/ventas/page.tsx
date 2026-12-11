@@ -8,7 +8,7 @@ export default function VentasPage() {
       <PageHeader
         vista="ventas"
         titulo="Entradas (ventas)"
-        descripcion="Su cuaderno de ventas. Anote cada venta; con «Usar promedio» actualiza sus 5 datos."
+        descripcion="Anote cada venta."
       />
       <Movimientos tipo="ventas" />
     </>

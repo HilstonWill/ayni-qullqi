@@ -19,7 +19,7 @@ export default function AsistentePage() {
       <PageHeader
         vista="asistente"
         titulo="Asistente"
-        descripcion="Responda 5 preguntas como en WhatsApp. Puede contestar «no sé»."
+        descripcion="5 preguntas, como en WhatsApp."
         acciones={
           <>
             <span data-guia="idioma">

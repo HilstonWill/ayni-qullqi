@@ -99,7 +99,7 @@ export default function AsesoramientoPage() {
       <PageHeader
         vista="asesoramiento"
         titulo="Consejos para su negocio"
-        descripcion="Consejos prácticos según sus números. Lea primero los de «Para su caso»."
+        descripcion="Primero, los de su caso."
       />
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <Card>

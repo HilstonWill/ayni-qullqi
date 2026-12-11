@@ -8,7 +8,7 @@ export default function GastosPage() {
       <PageHeader
         vista="gastos"
         titulo="Salidas (gastos)"
-        descripcion="Su cuaderno de gastos. Anote cada pago; con «Usar promedio» actualiza sus 5 datos."
+        descripcion="Anote cada pago."
       />
       <Movimientos tipo="gastos" />
     </>

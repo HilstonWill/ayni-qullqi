@@ -118,3 +118,10 @@ details > summary::-webkit-details-marker {
     display: none !important;
   }
 }
+
+/* En celular, la barra inferior del empresario no debe tapar el pie de página. */
+@media (max-width: 639px) {
+  body:has(#barra-mype) footer {
+    padding-bottom: 5rem;
+  }
+}

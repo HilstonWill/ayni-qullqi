@@ -54,7 +54,7 @@ export default function FinanciamientoPage() {
       <PageHeader
         vista="financiamiento"
         titulo="¿Cuánto puedo pedir?"
-        descripcion={`Calculamos un monto que pueda pagar incluso si le va mal (microempresa: de S/ ${s.montoMinimo.toLocaleString("es-PE")} a S/ ${s.topeMaximo.toLocaleString("es-PE")}). Es una simulación, no una oferta.`}
+        descripcion={`Una cuota que pueda pagar aunque le vaya mal (de S/ ${s.montoMinimo.toLocaleString("es-PE")} a S/ ${s.topeMaximo.toLocaleString("es-PE")}). Es una simulación.`}
       />
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <FinanciamientoCard f={f} />
