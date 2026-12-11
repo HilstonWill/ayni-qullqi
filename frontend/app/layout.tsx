@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
+import { Asistente } from "@/components/asistente/Asistente";
 import { Footer } from "@/components/Footer";
 import { Providers } from "@/components/Providers";
 import { Transicion } from "@/components/Transicion";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Providers>
         </div>
         <Footer />
+        <Asistente />
       </body>
     </html>
   );

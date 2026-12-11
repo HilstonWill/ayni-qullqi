@@ -64,6 +64,7 @@ Registro de lo que el prompt maestro no definía, o donde hubo que elegir. Se to
 41. **Guía «?» en el menú**: recorrido corto con bienvenida, barra de progreso y resaltado de cada parte; se abre sola la primera vez en la portada y en el resumen. Se quitó el panel lateral con texto.
 42. **«No sé» que ayuda**: cada pregunta dice por qué se pregunta y trae un ejemplo real; «No sé» ofrece una cuenta sencilla (cantidad × precio, suma de gastos) u opciones aproximadas. Si se deja vacío, el dato sigue sin reemplazarse por cero.
 43. **Menos texto**: consejos con título y primer paso (el resto en «Ver pasos»), préstamo con una frase grande y el porqué plegado, seguros y criterios del color plegados.
+44. **Ayudante «Masi» en todas las pantallas**: burbuja flotante abajo a la derecha con el icono de la marca (gota y moneda dentro de un globo de chat). Responde dudas con 25 respuestas escritas a partir de la plataforma, sugiere primero las de la pantalla actual, enlaza a la sección y puede abrir la guía «?». Sin IA ni red: la búsqueda es local por palabras clave, para cumplir la regla de no enviar datos a servicios externos. Si no encuentra la respuesta, lo dice y ofrece preguntas, en vez de inventar.
 
 ## Pendiente o fuera de alcance
 - No hay despliegue verificado (ni Render ni Vercel): falta configurar las cuentas, las variables y hacer la prueba de humo con URL real.

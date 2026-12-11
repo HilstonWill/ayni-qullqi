@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 
 const clave = (v: string) => `qm-guia-vista-${v}`;
 
+/** Evento para abrir la guía de la pantalla actual desde otro componente. */
+export const EVENTO_ABRIR_GUIA = "qm-abrir-guia";
+
 function buscar(id: string): HTMLElement | null {
   const els = Array.from(document.querySelectorAll<HTMLElement>(`[data-guia="${id}"]`));
   return els.find((e) => e.offsetParent !== null || e.getClientRects().length > 0) ?? null;
@@ -46,6 +49,13 @@ export function GuiaBoton({ className }: { className?: string }) {
       return () => window.clearTimeout(t);
     }
   }, [vista]);
+
+  // El asistente «Masi» puede pedir que se abra la guía de esta pantalla.
+  useEffect(() => {
+    const abrir = () => setAbierta(true);
+    window.addEventListener(EVENTO_ABRIR_GUIA, abrir);
+    return () => window.removeEventListener(EVENTO_ABRIR_GUIA, abrir);
+  }, []);
 
   if (!vista) return null;
   const guia = GUIAS[vista];

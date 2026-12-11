@@ -108,7 +108,7 @@ Qué **no** hizo la IA:
 
 - **Los datos de los casos** (taller de telares, cacao y chocolate) vienen de las conversaciones del equipo con los empresarios. Los montos que ellos no dieron están marcados en la plataforma como «estimado».
 - **Las decisiones del producto** las tomó el equipo: qué problema resolver, las reglas (no recomendar crédito si el escenario severo no alcanza) y qué datos pedir.
-- **La plataforma no usa IA al funcionar.** El chat del empresario sigue un guion fijo y todos los cálculos son fórmulas del motor financiero, verificadas con pruebas. Ningún dato del usuario se envía a un servicio de IA.
+- **La plataforma no usa IA al funcionar.** El chat del empresario sigue un guion fijo y todos los cálculos son fórmulas del motor financiero, verificadas con pruebas. Ningún dato del usuario se envía a un servicio de IA. El ayudante flotante «Masi» (abajo a la derecha) tampoco es IA: busca la pregunta entre respuestas escritas a partir de la propia plataforma (`frontend/lib/asistente.ts`), en el navegador y sin enviar nada.
 
 Todo lo generado con IA fue revisado y probado por el equipo, que es responsable del resultado. Las fotos de la portada son de terceros y su licencia está pendiente de confirmar.
 
