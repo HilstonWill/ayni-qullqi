@@ -81,7 +81,7 @@ export default function DashboardPage() {
             <Kpi
               label="Autonomía sin ventas"
               valor={ind.autonomiaSinVentasMeses ?? 0}
-              sufijo=" meses"
+              sufijo={Math.round(ind.autonomiaSinVentasMeses ?? 0) === 1 ? " mes" : " meses"}
               icono={<CalendarClock />}
               pie={ind.autonomiaSinVentasMeses === null ? "Sin gastos inevitables" : textoMeses(ind.autonomiaSinVentasMeses)}
             />
