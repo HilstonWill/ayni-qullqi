@@ -1,11 +1,8 @@
-/* VOICE   trabajo: herramienta financiera que ven la MYPE, la Caja y el Estado; sobria y precisa
-   IDEA    el aguayo andino (franjas tejidas) llevado a la mesa de riesgos de una Caja
-   PICTURE el resultado vivo: semáforo de 3 escenarios, la caja que se agota y el mapa de Cusco
-   COLOUR  fondo blanco, tinta #14201A, verde andino dominante, terracota de acento, oro puntual;
-           semáforo validado con dataviz (#15803D · #E39B0B · #B42318)
-   TYPE    Sora (títulos) + Inter (texto)
-   LAYOUT  escritorio: encabezado de vista con guía (?) y acciones, contenido en columnas;
-           móvil: título, resultado, controles */
+/* VOICE   herramienta financiera sobria y precisa para la MYPE, la entidad financiera y el Estado
+   COLOUR  azul financiero: marino #172554 / #1E3A8A, azul #1D4ED8, acento turquesa #0D9488,
+           neutros pizarra (#0F172A texto, #F1F5F9 fondos suaves);
+           semáforo validado con dataviz (#15803D · #E39B0B · #B42318), solo para riesgo
+   TYPE    Sora (títulos) + Inter (texto) */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -30,20 +27,6 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-/* Franja de aguayo: firma visual de la marca */
-.aguayo {
-  background: repeating-linear-gradient(
-    90deg,
-    #0e3b26 0 18px,
-    #1f7a4d 18px 30px,
-    #e3a92b 30px 34px,
-    #c2562d 34px 46px,
-    #f6f1e7 46px 49px,
-    #c2562d 49px 52px,
-    #1f7a4d 52px 64px
-  );
-}
-
 /* Controles deslizantes con el estilo de la marca */
 input[type="range"].rango {
   -webkit-appearance: none;
@@ -56,17 +39,17 @@ input[type="range"].rango {
 input[type="range"].rango::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1f7a4d var(--p, 50%), #e3e6e1 var(--p, 50%));
+  background: linear-gradient(90deg, #1d4ed8 var(--p, 50%), #e2e8f0 var(--p, 50%));
 }
 input[type="range"].rango::-moz-range-track {
   height: 6px;
   border-radius: 999px;
-  background: #e3e6e1;
+  background: #e2e8f0;
 }
 input[type="range"].rango::-moz-range-progress {
   height: 6px;
   border-radius: 999px;
-  background: #1f7a4d;
+  background: #1d4ed8;
 }
 input[type="range"].rango::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -75,7 +58,7 @@ input[type="range"].rango::-webkit-slider-thumb {
   width: 22px;
   border-radius: 50%;
   background: #fff;
-  border: 2px solid #1f7a4d;
+  border: 2px solid #1d4ed8;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   transition: transform 0.15s;
 }
@@ -84,7 +67,7 @@ input[type="range"].rango::-moz-range-thumb {
   width: 18px;
   border-radius: 50%;
   background: #fff;
-  border: 2px solid #1f7a4d;
+  border: 2px solid #1d4ed8;
 }
 input[type="range"].rango:active::-webkit-slider-thumb {
   transform: scale(1.15);
@@ -103,7 +86,7 @@ input[type="range"].rango:focus-visible::-webkit-slider-thumb {
 .leaflet-tooltip {
   border-radius: 10px;
   padding: 8px 10px;
-  border: 1px solid #e3e6e1;
+  border: 1px solid #e2e8f0;
   box-shadow: 0 8px 24px rgba(20, 32, 26, 0.14);
 }
 .leaflet-container {

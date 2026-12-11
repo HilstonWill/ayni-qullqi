@@ -173,7 +173,7 @@ function Recorrido({ pasos, inicio, onCerrar }: { pasos: PasoGuia[]; inicio: num
             left: rect.left - pad,
             width: rect.width + pad * 2,
             height: rect.height + pad * 2,
-            boxShadow: "0 0 0 9999px rgba(14,59,38,0.55)",
+            boxShadow: "0 0 0 9999px rgba(23,37,84,0.55)",
           }}
         />
       ) : (

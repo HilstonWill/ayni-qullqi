@@ -2,11 +2,11 @@
 export function LogoIcon({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#0E3B26" />
-      <path d="M32 9 C 23 22, 15 30, 15 39 a17 17 0 0 0 34 0 C 49 30, 41 22, 32 9 Z" fill="#1F7A4D" />
-      <path d="M32 9 C 27 17, 22 23, 19 29" stroke="#4FB37F" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      <circle cx="32" cy="40" r="10" fill="#E3A92B" stroke="#C2562D" strokeWidth="2.5" />
-      <path d="M27.5 40 h9 M32 35.5 v9" stroke="#9E4220" strokeWidth="2.4" strokeLinecap="round" />
+      <rect width="64" height="64" rx="14" fill="#172554" />
+      <path d="M32 9 C 23 22, 15 30, 15 39 a17 17 0 0 0 34 0 C 49 30, 41 22, 32 9 Z" fill="#1D4ED8" />
+      <path d="M32 9 C 27 17, 22 23, 19 29" stroke="#60A5FA" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <circle cx="32" cy="40" r="10" fill="#F59E0B" stroke="#0D9488" strokeWidth="2.5" />
+      <path d="M27.5 40 h9 M32 35.5 v9" stroke="#0F766E" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }

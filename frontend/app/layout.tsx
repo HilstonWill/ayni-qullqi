@@ -9,19 +9,19 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const display = Sora({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Ayni Qullqi · El respaldo llega antes que la sequía", template: "%s · Ayni Qullqi" },
+  title: { default: "Ayni Qullqi 2.0 · Prueba de estrés y financiamiento para la MYPE", template: "%s · Ayni Qullqi" },
   description:
-    "Alerta de sequía por distrito, prueba de estrés El Niño y crédito de emergencia preaprobado para MYPE de Cusco. Demo con datos ficticios.",
+    "Prueba de estrés frente a El Niño y otros riesgos, ruta de financiamiento pagable y pasaporte financiero para MYPE de Cusco. Demostración con datos ficticios.",
   applicationName: "Ayni Qullqi",
   openGraph: {
-    title: "Ayni Qullqi · El respaldo llega antes que la sequía",
-    description: "Alerta, prueba de estrés y respaldo financiero para MYPE de Cusco frente a El Niño (demo).",
+    title: "Ayni Qullqi 2.0 · Prueba de estrés y financiamiento para la MYPE",
+    description: "Cuánto aguanta su negocio y qué financiamiento puede pagar (demostración).",
     type: "website",
     locale: "es_PE",
   },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0E3B26" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#172554" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

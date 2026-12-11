@@ -153,14 +153,14 @@ export default function RiesgosPage() {
               <CardContent style={{ height: 290 }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={flujoMensual}>
-                    <CartesianGrid stroke="#EEF0EC" vertical={false} />
+                    <CartesianGrid stroke="#EEF2F7" vertical={false} />
                     <XAxis dataKey="mes" tickLine={false} interval="preserveStartEnd" />
                     <YAxis width={56} axisLine={false} tickLine={false} />
                     <Tooltip formatter={(v) => soles(Number(v))} />
-                    <ReferenceLine y={0} stroke="#14201A" strokeOpacity={0.4} />
+                    <ReferenceLine y={0} stroke="#0F172A" strokeOpacity={0.4} />
                     <Bar dataKey="flujo" name="Flujo (incluye pérdida)">
                       {flujoMensual.map((f) => (
-                        <Cell key={f.mes} fill={f.flujo < 0 ? "#B42318" : "#1F7A4D"} />
+                        <Cell key={f.mes} fill={f.flujo < 0 ? "#B42318" : "#1D4ED8"} />
                       ))}
                     </Bar>
                   </BarChart>

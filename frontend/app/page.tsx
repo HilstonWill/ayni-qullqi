@@ -41,7 +41,6 @@ export default function Inicio() {
             </Link>
           </div>
         </div>
-        <div className="aguayo h-2" />
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">

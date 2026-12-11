@@ -28,7 +28,7 @@ export function Sheet({
   return (
     <div className="fixed inset-0 z-[1000] flex justify-end" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-black/40 animate-aparecer" onClick={onClose} />
-      <div className={cn("relative flex h-full w-full max-w-xl flex-col bg-[#FAFBF9] shadow-2xl animate-aparecer", className)}>
+      <div className={cn("relative flex h-full w-full max-w-xl flex-col bg-[#F8FAFC] shadow-2xl animate-aparecer", className)}>
         <div className="flex items-center justify-between border-b border-linea bg-white px-5 py-4">
           <div className="font-display text-lg font-bold">{title}</div>
           <button onClick={onClose} className="rounded-md p-1 hover:bg-andino-wash" aria-label="Cerrar">

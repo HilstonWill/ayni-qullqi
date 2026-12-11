@@ -95,13 +95,13 @@ export default function DashboardPage() {
               <CardContent style={{ height: 280 }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={barras}>
-                    <CartesianGrid stroke="#EEF0EC" vertical={false} />
+                    <CartesianGrid stroke="#EEF2F7" vertical={false} />
                     <XAxis dataKey="escenario" tickLine={false} />
                     <YAxis width={56} tickFormatter={(v: number) => v.toLocaleString("es-PE")} axisLine={false} tickLine={false} />
                     <Tooltip formatter={(v) => soles(Number(v))} />
                     <Legend />
-                    <Bar dataKey="Ingresos" fill="#1F7A4D" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="Egresos" fill="#C2562D" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Ingresos" fill="#1D4ED8" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Egresos" fill="#0D9488" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -125,13 +125,13 @@ export default function DashboardPage() {
               {registrado.length ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={registrado}>
-                    <CartesianGrid stroke="#EEF0EC" vertical={false} />
+                    <CartesianGrid stroke="#EEF2F7" vertical={false} />
                     <XAxis dataKey="mes" tickLine={false} />
                     <YAxis width={56} axisLine={false} tickLine={false} />
                     <Tooltip formatter={(v) => soles(Number(v))} />
                     <Legend />
-                    <Bar dataKey="Ventas" fill="#1F7A4D" />
-                    <Bar dataKey="Gastos" fill="#C2562D" />
+                    <Bar dataKey="Ventas" fill="#1D4ED8" />
+                    <Bar dataKey="Gastos" fill="#0D9488" />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (

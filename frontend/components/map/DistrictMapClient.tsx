@@ -51,7 +51,7 @@ export default function DistrictMapClient({ colorDe, tooltipDe, alto = 520, conM
     return {
       fillColor: actual.current.colorDe(ub),
       fillOpacity: fuera ? 0.15 : elegido ? 0.95 : 0.8,
-      color: elegido ? "#14201A" : "#ffffff",
+      color: elegido ? "#0F172A" : "#ffffff",
       weight: elegido ? 3 : 0.8,
     };
   };
@@ -64,7 +64,7 @@ export default function DistrictMapClient({ colorDe, tooltipDe, alto = 520, conM
   const alEntrar = (f: Feature<Geometry, Props>, layer: L.Layer) => {
     (layer as L.Path).bindTooltip(() => actual.current.tooltipDe(f.properties), { sticky: true, direction: "top", opacity: 0.97 });
     layer.on({
-      mouseover: (e) => (e.target as L.Path).setStyle({ weight: 2.5, color: "#14201A" }),
+      mouseover: (e) => (e.target as L.Path).setStyle({ weight: 2.5, color: "#0F172A" }),
       mouseout: (e) => (e.target as L.Path).setStyle(estilo(f)),
       click: () => actual.current.onSeleccionar?.(f.properties.ubigeo),
     });
@@ -80,7 +80,7 @@ export default function DistrictMapClient({ colorDe, tooltipDe, alto = 520, conM
 
   return (
     <div data-guia="mapa" className="overflow-hidden rounded-xl border border-linea" style={{ height: alto }}>
-      <MapContainer center={[-13.8, -72.0]} zoom={7} scrollWheelZoom={false} style={{ height: "100%", width: "100%", background: "#EEF2EE" }} attributionControl={conMosaicos}>
+      <MapContainer center={[-13.8, -72.0]} zoom={7} scrollWheelZoom={false} style={{ height: "100%", width: "100%", background: "#EEF2F7" }} attributionControl={conMosaicos}>
         {conMosaicos && (
           <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" opacity={0.45} />
         )}

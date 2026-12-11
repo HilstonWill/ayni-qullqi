@@ -9,20 +9,20 @@ const tx = (s: string) => s.replace(/−/g, "-").replace(/≥/g, ">=").replace(/
 const COLOR: Record<Nivel, string> = { verde: "#15803D", ambar: "#B45309", rojo: "#B42318" };
 
 const st = StyleSheet.create({
-  page: { padding: 34, paddingBottom: 54, fontSize: 9.5, fontFamily: "Helvetica", color: "#14201A" },
-  aviso: { backgroundColor: "#14201A", color: "#FBF1DA", padding: 6, fontSize: 8, textAlign: "center", marginBottom: 10 },
-  cab: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", borderBottomWidth: 2, borderBottomColor: "#1F7A4D", paddingBottom: 6 },
-  titulo: { fontSize: 18, fontFamily: "Helvetica-Bold", color: "#1F7A4D" },
-  meta: { fontSize: 8, color: "#4A5650", textAlign: "right" },
-  h2: { fontSize: 11, fontFamily: "Helvetica-Bold", marginTop: 12, marginBottom: 5, color: "#C2562D" },
-  fila: { flexDirection: "row", borderBottomWidth: 0.5, borderBottomColor: "#E3E6E1", paddingVertical: 2.5 },
-  l: { width: "55%", color: "#4A5650" },
+  page: { padding: 34, paddingBottom: 54, fontSize: 9.5, fontFamily: "Helvetica", color: "#0F172A" },
+  aviso: { backgroundColor: "#0F172A", color: "#FEF3C7", padding: 6, fontSize: 8, textAlign: "center", marginBottom: 10 },
+  cab: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", borderBottomWidth: 2, borderBottomColor: "#1D4ED8", paddingBottom: 6 },
+  titulo: { fontSize: 18, fontFamily: "Helvetica-Bold", color: "#1D4ED8" },
+  meta: { fontSize: 8, color: "#475569", textAlign: "right" },
+  h2: { fontSize: 11, fontFamily: "Helvetica-Bold", marginTop: 12, marginBottom: 5, color: "#0D9488" },
+  fila: { flexDirection: "row", borderBottomWidth: 0.5, borderBottomColor: "#E2E8F0", paddingVertical: 2.5 },
+  l: { width: "55%", color: "#475569" },
   r: { width: "45%", textAlign: "right", fontFamily: "Helvetica-Bold" },
-  th: { flex: 1, padding: 3, fontFamily: "Helvetica-Bold", backgroundColor: "#F6F1E7", fontSize: 8 },
+  th: { flex: 1, padding: 3, fontFamily: "Helvetica-Bold", backgroundColor: "#F1F5F9", fontSize: 8 },
   td: { flex: 1, padding: 3, fontSize: 8 },
   caja: { borderWidth: 1, borderRadius: 4, padding: 8 },
-  li: { marginBottom: 2, color: "#30403A" },
-  pie: { position: "absolute", bottom: 20, left: 34, right: 34, fontSize: 7, color: "#7B857F", textAlign: "center" },
+  li: { marginBottom: 2, color: "#334155" },
+  pie: { position: "absolute", bottom: 20, left: 34, right: 34, fontSize: 7, color: "#64748B", textAlign: "center" },
 });
 
 export interface DatosPasaporte {
@@ -60,7 +60,7 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
         <View style={st.cab}>
           <View>
             <Text style={st.titulo}>Pasaporte financiero MYPE</Text>
-            <Text style={{ color: "#4A5650" }}>{tx(`${m.perfil.nombreComercial || "MYPE (nombre no declarado)"} · ${d.distrito} (${d.provincia})`)}</Text>
+            <Text style={{ color: "#475569" }}>{tx(`${m.perfil.nombreComercial || "MYPE (nombre no declarado)"} · ${d.distrito} (${d.provincia})`)}</Text>
           </View>
           <View>
             <Text style={st.meta}>Código local: {d.codigo}</Text>
@@ -95,7 +95,7 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
         {ev.escenarios && (
           <>
             <Text style={st.h2}>3. Tres escenarios</Text>
-            <View style={{ borderWidth: 0.5, borderColor: "#E3E6E1" }}>
+            <View style={{ borderWidth: 0.5, borderColor: "#E2E8F0" }}>
               <View style={{ flexDirection: "row" }}>
                 {["Escenario", "Supuestos", "Ventas", "Flujo/mes", "Caja alcanza", "Brecha", "Nivel"].map((h) => (
                   <Text key={h} style={st.th}>
@@ -106,7 +106,7 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
               {ESCENARIOS.map((id) => {
                 const x = ev.escenarios![id];
                 return (
-                  <View key={id} style={{ flexDirection: "row", borderTopWidth: 0.5, borderTopColor: "#E3E6E1" }}>
+                  <View key={id} style={{ flexDirection: "row", borderTopWidth: 0.5, borderTopColor: "#E2E8F0" }}>
                     <Text style={st.td}>{ESCENARIO_LABEL[id]}</Text>
                     <Text style={st.td}>{tx(`-${pct(x.parametros.caidaVentas)} ventas, +${pct(x.parametros.alzaCostos)} costos, ${x.parametros.diasInterrupcion} días`)}</Text>
                     <Text style={st.td}>{tx(soles(x.ventas))}</Text>
@@ -118,14 +118,14 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
                 );
               })}
             </View>
-            <Text style={{ fontSize: 8, color: "#4A5650", marginTop: 3 }}>
+            <Text style={{ fontSize: 8, color: "#475569", marginTop: 3 }}>
               {tx(`Brecha de caja en el escenario severo: ${soles(ev.escenarios.severo.brecha)}. La brecha no es capacidad de endeudamiento.`)}
             </Text>
           </>
         )}
 
         <Text style={st.h2}>4. Ruta de financiamiento</Text>
-        <View style={[st.caja, { borderColor: f.nivel ? COLOR[f.nivel] : "#7B857F" }]}>
+        <View style={[st.caja, { borderColor: f.nivel ? COLOR[f.nivel] : "#64748B" }]}>
           <Text style={{ fontFamily: "Helvetica-Bold", marginBottom: 3 }}>{DECISION_LABEL[f.decision]}</Text>
           <Text>{tx(f.textoSimple)}</Text>
         </View>

@@ -93,14 +93,14 @@ export function CajaChart({ escenarios, alto = 260 }: { escenarios: Record<Escen
       <div style={{ height: alto }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={datos} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-            <CartesianGrid stroke="#EEF0EC" vertical={false} />
-            <XAxis dataKey="mes" tickFormatter={(m: number) => (m === 0 ? "Hoy" : `M${m}`)} tick={{ fontSize: 12, fill: "#4A5650" }} tickLine={false} axisLine={{ stroke: "#E3E6E1" }} />
-            <YAxis tickFormatter={ejeSoles} tick={{ fontSize: 12, fill: "#4A5650" }} width={52} axisLine={false} tickLine={false} />
+            <CartesianGrid stroke="#EEF2F7" vertical={false} />
+            <XAxis dataKey="mes" tickFormatter={(m: number) => (m === 0 ? "Hoy" : `M${m}`)} tick={{ fontSize: 12, fill: "#475569" }} tickLine={false} axisLine={{ stroke: "#E2E8F0" }} />
+            <YAxis tickFormatter={ejeSoles} tick={{ fontSize: 12, fill: "#475569" }} width={52} axisLine={false} tickLine={false} />
             <Tooltip
               formatter={(v, k) => [soles(Number(v)), ESCENARIO_LABEL[k as EscenarioId]]}
               labelFormatter={(m) => (Number(m) === 0 ? "Hoy (tras pérdida inicial)" : `Mes ${m}`)}
             />
-            <ReferenceLine y={0} stroke="#14201A" strokeOpacity={0.45} />
+            <ReferenceLine y={0} stroke="#0F172A" strokeOpacity={0.45} />
             {cruce !== null && (!foco || foco === "severo") && (
               <ReferenceLine x={cruce} stroke={NIVEL_COLOR.rojo} strokeDasharray="4 3" label={{ value: `Caja en cero: mes ${cruce}`, position: "insideTopLeft", fontSize: 11, fill: "#B42318" }} />
             )}

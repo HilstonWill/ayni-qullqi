@@ -18,9 +18,9 @@ const CAPAS: Record<Capa, { titulo: string; nota: string }> = {
   brecha: { titulo: "Brecha de caja", nota: "Suma de brechas del escenario severo de las MYPE ficticias del distrito." },
   cobertura: { titulo: "Cobertura simulada", nota: "% de MYPE ficticias del distrito con preaprobación o reprogramación simulada." },
 };
-// Escala secuencial de un solo tono (verde → terracota) y gris para «sin MYPE».
-const ESCALA = ["#F6F1E7", "#F1C9A8", "#E39062", "#C2562D", "#8A3417"];
-const SIN_DATOS = "#D9DDD8";
+// Escala secuencial de un solo tono (azul claro → azul oscuro) y gris para «sin MYPE».
+const ESCALA = ["#EFF6FF", "#BFDBFE", "#60A5FA", "#2563EB", "#1E3A8A"];
+const SIN_DATOS = "#CBD5E1";
 
 function colorEscala(v: number | null, max: number) {
   if (v === null) return SIN_DATOS;
@@ -53,7 +53,7 @@ export function EstadoView({ altoMapa = 540, compacto = false }: { altoMapa?: nu
     const d = porUbigeo.get(p.ubigeo);
     if (!d) return `<b>${p.distrito}</b><br/><span style="font-size:12px">Sin datos</span>`;
     return `<div style="min-width:180px"><div style="font-weight:700">${d.distrito}</div>
-      <div style="font-size:12px;color:#4A5650">${d.provincia} · UBIGEO ${d.ubigeo}</div>
+      <div style="font-size:12px;color:#475569">${d.provincia} · UBIGEO ${d.ubigeo}</div>
       <div style="font-size:12px;margin-top:4px">Alerta (ficticia): <b style="color:${NIVEL_COLOR[d.nivelAlerta]}">${NIVEL_LABEL[d.nivelAlerta]}</b></div>
       <div style="font-size:12px">MYPE ficticias: <b>${d.mypes}</b> · con déficit severo: <b>${d.conDeficitSevero}</b></div>
       <div style="font-size:12px">Brecha agregada: <b>${soles(d.brecha)}</b> · respaldo simulado: <b>${d.respaldadas}</b></div></div>`;

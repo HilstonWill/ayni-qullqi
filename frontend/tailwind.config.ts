@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Paleta de la especificación, llevada a tonos más firmes
-        andino: { DEFAULT: "#1F7A4D", dark: "#145C39", deep: "#0E3B26", light: "#E6F2EB", wash: "#F2F8F4" },
-        terracota: { DEFAULT: "#C2562D", dark: "#9E4220", light: "#F8E7DF" },
-        oro: { DEFAULT: "#E3A92B", light: "#FBF1DA" },
-        arena: { DEFAULT: "#F6F1E7", dark: "#EAE1CF" },
-        tinta: { DEFAULT: "#14201A", suave: "#4A5650", tenue: "#7B857F" },
-        linea: "#E3E6E1",
+        // Paleta azul financiero (v2). Los nombres de los tokens se conservan: andino = azul primario, terracota = acento turquesa, arena = neutros.
+        andino: { DEFAULT: "#1D4ED8", dark: "#1E3A8A", deep: "#172554", light: "#DBEAFE", wash: "#EFF6FF" },
+        terracota: { DEFAULT: "#0F766E", dark: "#115E59", light: "#CCFBF1" },
+        oro: { DEFAULT: "#F59E0B", light: "#FEF3C7" },
+        arena: { DEFAULT: "#F1F5F9", dark: "#E2E8F0" },
+        tinta: { DEFAULT: "#0F172A", suave: "#475569", tenue: "#64748B" },
+        linea: "#E2E8F0",
         // Semáforo validado con dataviz/validate_palette (normal y daltonismo ΔE ≥ 15)
         semaforo: { verde: "#15803D", ambar: "#E39B0B", rojo: "#B42318", ambarTexto: "#8A5300" },
         wa: { header: "#075E54", bg: "#ECE5DD", out: "#DCF8C6", check: "#34B7F1" },
@@ -21,13 +21,13 @@ const config: Config = {
         display: ["var(--font-display)", "var(--font-inter)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        panel: "0 1px 2px rgba(20,32,26,0.04), 0 1px 1px rgba(20,32,26,0.03)",
-        alza: "0 10px 30px -12px rgba(14,59,38,0.25)",
+        panel: "0 1px 2px rgba(15,23,42,0.04), 0 1px 1px rgba(15,23,42,0.03)",
+        alza: "0 10px 30px -12px rgba(23,37,84,0.25)",
       },
       keyframes: {
         aparecer: { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "translateY(0)" } },
         punto: { "0%, 80%, 100%": { opacity: "0.3" }, "40%": { opacity: "1" } },
-        latido: { "0%": { boxShadow: "0 0 0 0 rgba(194,86,45,0.55)" }, "100%": { boxShadow: "0 0 0 10px rgba(194,86,45,0)" } },
+        latido: { "0%": { boxShadow: "0 0 0 0 rgba(13,148,136,0.55)" }, "100%": { boxShadow: "0 0 0 10px rgba(13,148,136,0)" } },
       },
       animation: {
         aparecer: "aparecer 0.3s ease-out both",
