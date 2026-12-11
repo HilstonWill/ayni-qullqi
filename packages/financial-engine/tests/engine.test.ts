@@ -220,10 +220,10 @@ describe("recomendación de financiamiento", () => {
   });
 
   it("tope = min(50 % del último crédito, S/ 10,000)", () => {
-    expect(calcularTope({ ...base, ultimoCreditoMonto: 30000 }, S)).toBe(10000);
+    expect(calcularTope({ ...base, ultimoCreditoMonto: 60000 }, S)).toBe(20000);
     expect(calcularTope({ ...base, ultimoCreditoMonto: 6000 }, S)).toBe(3000);
-    const r = evaluar({ entrada: { ...base, ventasMensuales: 50000, ultimoCreditoMonto: 30000 }, supuestos: S }).financiamiento;
-    expect(r.monto).toBe(10000);
+    const r = evaluar({ entrada: { ...base, ventasMensuales: 100000, ultimoCreditoMonto: 60000 }, supuestos: S }).financiamiento;
+    expect(r.monto).toBe(20000);
   });
 
   it("sin historial: evaluación adicional, sin inventar monto", () => {
@@ -243,7 +243,7 @@ describe("recomendación de financiamiento", () => {
     for (const c of CARTERA) {
       const ev = evaluar({ entrada: c, riesgo: c.riesgoPrincipal, supuestos: S });
       if (ev.escenarios!.severo.flujoLibre < 0) expect(ev.financiamiento.preaprobable).toBe(false);
-      if (ev.financiamiento.monto !== null) expect(ev.financiamiento.monto).toBeLessThanOrEqual(10000);
+      if (ev.financiamiento.monto !== null) expect(ev.financiamiento.monto).toBeLessThanOrEqual(20000);
     }
   });
 

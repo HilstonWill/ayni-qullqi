@@ -256,7 +256,7 @@ export function reglasRecomendacion(
     });
   }
 
-  if (RIESGOS_SENSIBLES.includes(riesgo)) {
+  if (riesgo === "extorsion" || riesgo === "robo") {
     reglas.push({
       id: "inseguridad",
       categoria: "seguridad",
@@ -267,6 +267,66 @@ export function reglasRecomendacion(
         "Comuníquese con la Policía Nacional (línea 105) o acuda a la comisaría más cercana.",
         "Guarde comprobantes de pérdidas para su entidad y su aseguradora.",
         "No comparta detalles sensibles en esta aplicación.",
+      ],
+    });
+  }
+
+  if (riesgo === "falta_proveedor") {
+    reglas.push({
+      id: "proveedor",
+      categoria: "preparacion",
+      prioridad: 2,
+      titulo: "No dependa de un solo proveedor",
+      justificacion: "Si su proveedor principal falla, puede quedarse sin materia prima e incumplir pedidos.",
+      pasos: [
+        "Identifique al menos un proveedor alterno y pruebe su calidad antes de necesitarlo.",
+        "Guarde un stock mínimo de materia prima para las semanas de mayor riesgo.",
+        "Si un pedido se puede retrasar, avise al cliente antes de la fecha comprometida.",
+      ],
+    });
+  }
+
+  if (riesgo === "alza_combustible") {
+    reglas.push({
+      id: "combustible",
+      categoria: "costos",
+      prioridad: 2,
+      titulo: "Controle el costo del transporte y la energía",
+      justificacion: "El alza del combustible sube sus costos aunque venda lo mismo.",
+      pasos: [
+        "Junte compras y envíos para hacer menos viajes.",
+        "Revise sus precios: incluya el nuevo costo de transporte.",
+        "Compare proveedores más cercanos.",
+      ],
+    });
+  }
+
+  if (riesgo === "caida_turismo") {
+    reglas.push({
+      id: "temporada",
+      categoria: "ventas",
+      prioridad: 2,
+      titulo: "Prepárese para la temporada baja",
+      justificacion: "Si su principal cliente es el turismo, sus ventas bajan fuera de la temporada alta.",
+      pasos: [
+        "En temporada alta, separe una parte de las ganancias para los meses bajos.",
+        "Busque clientes en otras ciudades: venta por redes, pedidos personalizados y envíos.",
+        "Si tiene un crédito, pida que las cuotas se ajusten a su temporada.",
+      ],
+    });
+  }
+
+  if (riesgo === "problema_familiar") {
+    reglas.push({
+      id: "familiar",
+      categoria: "deuda",
+      prioridad: 1,
+      titulo: "Hable con su entidad antes de atrasarse",
+      justificacion: "Un problema familiar o de salud puede afectar sus pagos. La reprogramación se pide antes del atraso, no después.",
+      pasos: [
+        "Comuníquese con su entidad financiera apenas vea que no podrá pagar la cuota completa.",
+        "Pregunte por reprogramación o periodo de gracia y por su costo total.",
+        "Separe el dinero del negocio del dinero de la casa.",
       ],
     });
   }
@@ -304,7 +364,7 @@ export function reglasRecomendacion(
       prioridad: 2,
       titulo: "Lleve un control diario de ventas y gastos",
       justificacion: "Con registros, sus cifras dejan de ser estimaciones y puede sustentar mejor una solicitud.",
-      pasos: ["Anote cada venta y gasto del día (cuaderno o la sección Ventas/Gastos de la app).", "Separe el dinero del negocio del dinero familiar."],
+      pasos: ["Anote cada venta y gasto del día (cuaderno o la sección «Mis cuentas» de la app).", "Separe el dinero del negocio del dinero familiar."],
     });
   }
 

@@ -7,8 +7,8 @@ export default function GastosPage() {
     <>
       <PageHeader
         vista="gastos"
-        titulo="Gastos"
-        descripcion="Registro diario local con filtros y exportación CSV. Los movimientos no se suman a sus datos declarados: puede usar su promedio para reemplazarlos."
+        titulo="Salidas (gastos)"
+        descripcion="Su cuaderno de gastos. Anote cada pago; con «Usar promedio» actualiza sus 5 datos."
       />
       <Movimientos tipo="gastos" />
     </>

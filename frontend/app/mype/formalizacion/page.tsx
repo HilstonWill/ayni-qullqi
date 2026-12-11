@@ -20,8 +20,8 @@ export default function FormalizacionPage() {
     <>
       <PageHeader
         vista="formalizacion"
-        titulo="Formalización progresiva"
-        descripcion="Lista de avance a su ritmo. Esta app no realiza trámites reales y no excluye a negocios informales."
+        titulo="Formalizarme paso a paso"
+        descripcion="A su ritmo. Puede usar Ayni Qullqi aunque sea informal."
       />
       <Card>
         <CardHeader>

@@ -7,8 +7,8 @@ export default function VentasPage() {
     <>
       <PageHeader
         vista="ventas"
-        titulo="Ventas"
-        descripcion="Registro diario local con filtros y exportación CSV. Los movimientos no se suman a sus datos declarados: puede usar su promedio para reemplazarlos."
+        titulo="Entradas (ventas)"
+        descripcion="Su cuaderno de ventas. Anote cada venta; con «Usar promedio» actualiza sus 5 datos."
       />
       <Movimientos tipo="ventas" />
     </>

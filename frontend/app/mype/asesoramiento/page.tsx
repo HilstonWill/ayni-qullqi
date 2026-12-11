@@ -6,14 +6,63 @@ import { useEvaluacionMype } from "@/lib/hooks";
 
 const TEMAS = [
   {
-    t: "Educación financiera",
-    p: ["Separe una cuenta o cajita para el negocio.", "Págate un sueldo fijo en vez de sacar dinero cuando falta.", "Compare la TCEA (costo total) entre entidades, no solo la cuota."],
+    t: "Ordenar mis cuentas",
+    p: [
+      "Anote cada día lo que entra y lo que sale: en cuaderno o en «Mis cuentas».",
+      "Separe una cajita o cuenta solo para el negocio.",
+      "Págate un sueldo fijo en vez de sacar dinero cuando falta.",
+      "Una vez al mes, arme su balance: lo que tiene (mercadería, equipos) y lo que debe.",
+    ],
   },
-  { t: "Costos", p: ["Calcule el costo de cada producto: insumos + mano de obra + parte de los gastos fijos.", "Revise cada mes los 3 gastos más grandes."] },
-  { t: "Ventas y precios", p: ["Ponga precio con base en su costo real más un margen.", "Ofrezca combos o tamaños pequeños cuando la gente gasta menos."] },
-  { t: "Marketing y publicidad", p: ["Use WhatsApp Business y redes con fotos claras y precios.", "Pida a sus clientes que lo recomienden; ofrezca un detalle por referido.", "Participe en ferias locales y programas de compras públicas."] },
-  { t: "Continuidad del negocio", p: ["Tenga un proveedor alterno para sus insumos clave.", "Guarde copia de documentos importantes fuera del local.", "Defina qué hacer si debe cerrar 1 semana: quién avisa a clientes y qué gastos se postergan."] },
-  { t: "Formalización", p: ["Avance por pasos: RUC, comprobantes, registros y cuenta empresarial.", "La formalización no es requisito para usar Ayni Qullqi."] },
+  {
+    t: "Vender más y marketing digital",
+    p: [
+      "Use WhatsApp Business con catálogo, fotos claras y precios.",
+      "Publique en Facebook o Instagram sus productos y trabajos a pedido.",
+      "Venda a otras ciudades con envíos: no dependa solo del cliente local o del turista.",
+      "Pida a sus clientes que lo recomienden; ofrezca un detalle por referido.",
+    ],
+  },
+  {
+    t: "Temporada alta y temporada baja",
+    p: [
+      "Anote en qué meses vende más y en cuáles menos.",
+      "En temporada alta, guarde una parte para pagar cuotas y gastos de los meses bajos.",
+      "Si pide un crédito, pida que las cuotas se ajusten a su temporada.",
+    ],
+  },
+  {
+    t: "Proveedores y materia prima",
+    p: [
+      "No dependa de un solo proveedor: tenga al menos uno alterno y pruebe su calidad.",
+      "Guarde un stock mínimo de materia prima antes de los meses de riesgo.",
+      "Si un pedido se puede atrasar, avise al cliente antes; así no pierde la confianza.",
+    ],
+  },
+  {
+    t: "Prepararse para la sequía y El Niño",
+    p: [
+      "Calcule cuánto le costaría un riego de emergencia o un transporte más caro.",
+      "Pregunte por seguros (agrario, multirriesgo) y lea qué NO cubren.",
+      "Arme un plan simple: quién avisa a los clientes, qué gastos se postergan, de dónde sale el dinero.",
+    ],
+  },
+  {
+    t: "Costos y precios",
+    p: [
+      "Calcule el costo de cada producto: insumos + mano de obra + parte de los gastos fijos.",
+      "Si sube el combustible o la materia prima, revise sus precios.",
+      "Revise cada mes sus 3 gastos más grandes.",
+    ],
+  },
+  {
+    t: "Créditos y deudas",
+    p: [
+      "Pida solo lo que puede pagar incluso si le va mal.",
+      "Compare la TCEA (costo total), no solo la cuota.",
+      "Si no puede pagar, hable con su entidad ANTES de atrasarse.",
+    ],
+  },
 ];
 
 export default function AsesoramientoPage() {
@@ -23,7 +72,7 @@ export default function AsesoramientoPage() {
       <PageHeader
         vista="asesoramiento"
         titulo="Consejos para su negocio"
-        descripcion="Recomendaciones con reglas fijas y transparentes a partir de sus datos. No se usa inteligencia artificial externa."
+        descripcion="Consejos prácticos según sus números. Lea primero los de «Para su caso»."
       />
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <Card>
@@ -36,9 +85,9 @@ export default function AsesoramientoPage() {
         </Card>
         <div className="grid content-start gap-3">
           {TEMAS.map((x) => (
-            <details key={x.t} className="rounded-xl border border-linea bg-white p-3">
-              <summary className="cursor-pointer font-semibold">{x.t}</summary>
-              <ul className="mt-2 list-disc pl-5 text-sm">
+            <details key={x.t} className="rounded-xl border border-linea bg-white p-4">
+              <summary className="cursor-pointer text-[17px] font-semibold">{x.t}</summary>
+              <ul className="mt-2 list-disc pl-5 text-[15px]">
                 {x.p.map((p) => (
                   <li key={p}>{p}</li>
                 ))}

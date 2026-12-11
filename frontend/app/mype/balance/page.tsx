@@ -33,8 +33,8 @@ export default function BalancePage() {
     <>
       <PageHeader
         vista="balance"
-        titulo="Balance estimado"
-        descripcion="Separa el flujo de caja del mes de la situación patrimonial estimada. Es una herramienta orientativa: no es un libro contable ni un registro electrónico SUNAT."
+        titulo="Lo que tengo y lo que debo"
+        descripcion="Lo que gana en un mes y lo que vale su negocio. Es una guía: no reemplaza a un contador ni a la SUNAT."
       />
       <div className="grid gap-5 lg:grid-cols-3">
         <Card>

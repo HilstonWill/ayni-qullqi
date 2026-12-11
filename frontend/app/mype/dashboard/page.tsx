@@ -52,7 +52,7 @@ export default function DashboardPage() {
     <>
       <PageHeader
         vista="dashboard"
-        titulo="Resumen del negocio"
+        titulo="Mis números en gráficos"
         descripcion={`Fuente: datos declarados (${modo === "demo" ? "MYPE ficticia" : "su dispositivo"}) · Período de referencia: mes normal · Alerta: ${PERIODO_LABEL[periodo]}.`}
       />
       {!ind ? (

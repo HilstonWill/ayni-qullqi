@@ -6,19 +6,19 @@ Herramienta para que la micro y pequeña empresa (MYPE) mida cuánto aguanta su 
 
 ## Qué incluye
 
-| Ruta | Para quién | Qué hace |
+La plataforma está pensada **para el empresario**: pocas secciones, lenguaje simple y resultados en palabras.
+
+| Sección (menú del empresario) | Rutas | Qué hace |
 | --- | --- | --- |
-| `/` | Todos | Propuesta, tres perfiles, privacidad y acceso a la demo |
-| `/mype` | MYPE | Asistente tipo chat (5 datos, «no sé» permitido) |
-| `/mype/perfil`, `dashboard`, `ventas`, `gastos`, `balance` | MYPE | Perfil, resumen, registros con CSV y balance estimado (no es libro SUNAT) |
-| `/mype/diagnostico`, `riesgos` | MYPE | Semáforo explicable y prueba de estrés con 13 riesgos y controles editables |
-| `/mype/financiamiento`, `seguros` | MYPE | Ruta según capacidad de pago, simulador con cronograma, orientación de seguros |
-| `/mype/pasaporte`, `asesoramiento`, `formalizacion` | MYPE | PDF local, consejos con reglas fijas, formalización progresiva |
-| `/caja` | Entidad financiera (simulada) | 36 clientes ficticios, filtros, detalle, preaprobación y reprogramación simuladas |
-| `/estado` | Estado (simulado) | Mapa de distritos de Cusco con capas de alerta, vulnerabilidad, brecha y cobertura |
-| `/validacion` | Equipo | Registro de validación con MYPE (sin respuestas precargadas), CSV y PDF |
-| `/supuestos` | Jurado | Supuestos editables por sesión, metodología y fuentes |
-| `/demo` | Quien presenta | 6 pasos en menos de 4 minutos, navegación con ← → |
+| Mi negocio | `/mype`, `/mype/dashboard`, `/mype/diagnostico` | Resumen: cómo está el negocio, cuánto aguanta si pasa algo, cuánto puede pedir y qué hacer ahora |
+| Mis datos | `/mype/perfil`, `/mype/asistente` | Los 5 datos (con «no sé»), garante, socios, temporada alta; asistente tipo chat |
+| Mis cuentas | `/mype/ventas`, `/mype/gastos`, `/mype/balance` | Cuaderno de entradas y salidas, CSV, lo que tengo y lo que debo |
+| ¿Y si pasa algo? | `/mype/riesgos` | 17 riesgos (sequía, combustible, proveedor, turismo, problema familiar, robo, extorsión…) explicados en palabras; ajustes avanzados plegados |
+| Financiamiento | `/mype/financiamiento`, `/mype/seguros` | Cuánto puede pedir (S/ 300 a S/ 20 000), qué hacer si no puede pagar la cuota, simulador y opciones |
+| Mi carpeta | `/mype/pasaporte` | Lista de lo que pide el analista y PDF local |
+| Consejos | `/mype/asesoramiento`, `/mype/formalizacion` | Cuentas, marketing digital, temporada, proveedores, sequía, costos, créditos; formalización paso a paso |
+
+Vistas **para aliados** (`/aliados`): entidad financiera simulada (`/caja`), Estado (`/estado`), validación (`/validacion`), supuestos (`/supuestos`) y demostración (`/demo`).
 
 ## Arquitectura
 

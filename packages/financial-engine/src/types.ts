@@ -49,13 +49,17 @@ export const RIESGOS = [
   "perdida_inventario",
   "cierre_temporal",
   "crisis_economica",
+  "alza_combustible",
+  "falta_proveedor",
+  "caida_turismo",
+  "problema_familiar",
 ] as const;
 export type Riesgo = (typeof RIESGOS)[number];
 
 /** Riesgos que usan la tabla de caídas por sector (supuestos de sequía del proyecto previo). */
 export const RIESGOS_CLIMA_SECTOR: Riesgo[] = ["el_nino", "sequia"];
 /** Riesgos sensibles: opcionales y excluidos del pasaporte salvo consentimiento. */
-export const RIESGOS_SENSIBLES: Riesgo[] = ["extorsion", "robo"];
+export const RIESGOS_SENSIBLES: Riesgo[] = ["extorsion", "robo", "problema_familiar"];
 
 export type Formalizacion = "informal" | "en_proceso" | "formal";
 

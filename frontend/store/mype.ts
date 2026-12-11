@@ -32,6 +32,12 @@ export interface Perfil {
   trabajadores: number | null;
   ruc: string;
   objetivos: string[];
+  /** ¿Cuenta con garante o aval? (null = no sabe / no responde) */
+  garante?: boolean | null;
+  /** Número de socios (además del titular). */
+  socios?: number | null;
+  /** Meses de temporada alta, texto libre corto local (p. ej. «abril a setiembre»). */
+  temporadaAlta?: string;
 }
 
 export interface Balance {
@@ -87,7 +93,7 @@ export const ENTRADA_VACIA: EntradaMype = {
 };
 
 const VACIO: MypeDatos = {
-  perfil: { nombreComercial: "", ubigeo: "080101", antiguedadAnios: null, trabajadores: null, ruc: "", objetivos: [] },
+  perfil: { nombreComercial: "", ubigeo: "080101", antiguedadAnios: null, trabajadores: null, ruc: "", objetivos: [], garante: null, socios: null, temporadaAlta: "" },
   entrada: ENTRADA_VACIA,
   riesgo: "el_nino",
   riesgosSensibles: [],
@@ -106,7 +112,7 @@ const VACIO: MypeDatos = {
 /** MYPE FICTICIA del modo demo (Sicuani, Canchis). No corresponde a ningún negocio real. */
 export const MYPE_DEMO: MypeDatos = {
   ...VACIO,
-  perfil: { nombreComercial: "Alpacas Ejemplo Sicuani (ficticio)", ubigeo: "080601", antiguedadAnios: 6, trabajadores: 2, ruc: "", objetivos: ["capital_trabajo"] },
+  perfil: { nombreComercial: "Alpacas Ejemplo Sicuani (ficticio)", ubigeo: "080601", antiguedadAnios: 6, trabajadores: 2, ruc: "", objetivos: ["capital_trabajo"], garante: false, socios: 0, temporadaAlta: "abril a setiembre" },
   entrada: {
     sector: "alpaca_fibra",
     ventasMensuales: 5000,

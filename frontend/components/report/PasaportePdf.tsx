@@ -1,6 +1,6 @@
 // Pasaporte financiero (@react-pdf/renderer). Se genera en el navegador; no hay URL pública ni QR.
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import { ESCENARIOS, METHODOLOGY_VERSION, pct, puntos, soles, textoMeses, type Nivel, type ResultadoEvaluacion } from "@ayni/financial-engine";
+import { ESCENARIOS, METHODOLOGY_VERSION, RIESGOS_SENSIBLES, pct, puntos, soles, textoMeses, type Nivel, type ResultadoEvaluacion } from "@ayni/financial-engine";
 import { DECISION_LABEL, ESCENARIO_LABEL, FORMALIZACION_LABEL, NIVEL_LABEL, RIESGO_LABEL, SECTOR_LABEL } from "@/lib/labels";
 import type { MypeDatos } from "@/store/mype";
 
@@ -50,7 +50,7 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
   const ind = ev.diagnostico.indicadores;
   const f = ev.financiamiento;
   const sensibles = m.riesgosSensibles.length > 0 && m.incluirSensiblesEnPdf;
-  const riesgoTexto = ["extorsion", "robo"].includes(ev.riesgo) && !m.incluirSensiblesEnPdf ? "Riesgo declarado (no incluido por privacidad)" : RIESGO_LABEL[ev.riesgo];
+  const riesgoTexto = RIESGOS_SENSIBLES.includes(ev.riesgo) && !m.incluirSensiblesEnPdf ? "Riesgo declarado (no incluido por privacidad)" : RIESGO_LABEL[ev.riesgo];
   return (
     <Document title={`Pasaporte financiero ${d.codigo}`} author="Ayni Qullqi (demo)" creator="Ayni Qullqi" producer="Ayni Qullqi">
       <Page size="A4" style={st.page}>
@@ -73,6 +73,11 @@ export function PasaportePdf({ d }: { d: DatosPasaporte }) {
         <Fila k="Actividad" v={SECTOR_LABEL[e.sector]} />
         <Fila k="Formalización" v={e.formalizacion ? FORMALIZACION_LABEL[e.formalizacion] : "No declarada"} />
         <Fila k="Antigüedad / trabajadores" v={`${m.perfil.antiguedadAnios ?? "—"} años / ${m.perfil.trabajadores ?? "—"}`} />
+        <Fila
+          k="Garante / socios"
+          v={`${m.perfil.garante === true ? "Sí" : m.perfil.garante === false ? "No" : "No declarado"} / ${m.perfil.socios ?? "No declarado"}`}
+        />
+        {m.perfil.temporadaAlta ? <Fila k="Temporada alta" v={m.perfil.temporadaAlta} /> : null}
         <Fila k="Riesgo evaluado" v={riesgoTexto} />
         <Fila k="Alerta del distrito (ficticia)" v={NIVEL_LABEL[ev.nivelAlerta]} />
 

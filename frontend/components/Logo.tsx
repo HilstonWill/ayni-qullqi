@@ -18,7 +18,7 @@ export function Logo({ compacto = false, claro = false }: { compacto?: boolean; 
       {!compacto && (
         <span className="flex flex-col leading-none">
           <span className={`font-display text-[19px] font-bold tracking-tight ${claro ? "text-white" : "text-tinta"}`}>Ayni Qullqi</span>
-          <span className={`mt-1 text-[11px] font-medium ${claro ? "text-white/70" : "text-tinta-tenue"}`}>Respaldo MYPE ante El Niño</span>
+          <span className={`mt-1 text-[11px] font-medium ${claro ? "text-white/70" : "text-tinta-tenue"}`}>Finanzas simples para su negocio</span>
         </span>
       )}
     </span>

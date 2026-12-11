@@ -3,33 +3,17 @@ import { Logo } from "@/components/Logo";
 
 export function Footer() {
   return (
-    <footer className="mt-16 bg-andino-deep text-white/80 print:hidden">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <Logo claro />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            Prueba de estrés, ruta de financiamiento y pasaporte financiero para la MYPE frente a El Niño y otros riesgos. Prototipo de demostración.
-          </p>
-          <p className="mt-4 text-xs text-white/55">
-            Hackathon MYPE El Niño · Cusco 2026 · Eje 3, Financiamiento.
-          </p>
-        </div>
-        <nav className="grid content-start gap-2 text-sm">
-          <span className="mb-1 font-semibold text-white">Vistas</span>
-          <Link className="hover:text-white" href="/mype">MYPE · asistente y prueba de estrés</Link>
-          <Link className="hover:text-white" href="/caja">Entidad financiera · cartera ficticia</Link>
-          <Link className="hover:text-white" href="/estado">Estado · mapa y cobertura</Link>
-          <Link className="hover:text-white" href="/demo">Demostración guiada</Link>
+    <footer className="mt-16 bg-andino-deep text-white/75 print:hidden">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm sm:px-6">
+        <Logo claro />
+        <nav className="flex flex-wrap gap-x-5 gap-y-1">
+          <Link className="hover:text-white" href="/mype">Mi negocio</Link>
+          <Link className="hover:text-white" href="/aliados">Para aliados</Link>
+          <Link className="hover:text-white" href="/supuestos">Cómo calculamos</Link>
         </nav>
-        <div className="grid content-start gap-2 text-sm">
-          <span className="mb-1 font-semibold text-white">Transparencia</span>
-          <Link className="hover:text-white" href="/supuestos">Supuestos y fuentes</Link>
-          <Link className="hover:text-white" href="/validacion">Registro de validación</Link>
-          <span className="text-xs text-white/55">
-            Datos de demostración. Las preaprobaciones son simuladas y no constituyen una oferta de crédito. Los datos de la MYPE se calculan y
-            guardan solo en su navegador.
-          </span>
-        </div>
+        <p className="w-full text-xs text-white/55">
+          Hackathon MYPE El Niño · Cusco 2026 · Eje 3, Financiamiento. Demostración: no otorga créditos ni vende seguros. Sus datos se quedan en su equipo.
+        </p>
       </div>
     </footer>
   );

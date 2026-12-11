@@ -4,7 +4,7 @@ export const SECTOR_LABEL: Record<Sector, string> = {
   alpaca_fibra: "Alpaca y fibra",
   agricola: "Agrícola",
   ganaderia: "Ganadería",
-  agroindustria: "Agroindustria (lácteos, quesos)",
+  agroindustria: "Agroindustria (lácteos, cacao, chocolate)",
   textil: "Textil",
   comercio: "Comercio (bodega, tienda)",
   manufactura: "Manufactura",
@@ -30,6 +30,10 @@ export const RIESGO_LABEL: Record<Riesgo, string> = {
   perdida_inventario: "Pérdida de inventario",
   cierre_temporal: "Cierre temporal",
   crisis_economica: "Crisis económica",
+  alza_combustible: "Subida del combustible",
+  falta_proveedor: "Falta de proveedor o materia prima",
+  caida_turismo: "Baja del turismo",
+  problema_familiar: "Problema familiar o de salud",
 };
 
 export const ESCENARIO_LABEL: Record<EscenarioId, string> = { normal: "Normal", moderado: "Moderado", severo: "Severo" };

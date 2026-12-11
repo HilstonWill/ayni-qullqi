@@ -14,8 +14,8 @@ export default function SegurosPage() {
     <>
       <PageHeader
         vista="seguros"
-        titulo="Orientación sobre seguros"
-        descripcion="Qué preguntar antes de contratar. Ayni Qullqi no vende ni contrata seguros, y no garantiza ninguna cobertura (tampoco ante extorsión)."
+        titulo="Seguros: qué preguntar"
+        descripcion="Antes de contratar, pregunte qué cubre y qué NO cubre. Aquí no se venden seguros."
       />
       <div className="grid gap-4 md:grid-cols-2">
         {orden.map((s) => {

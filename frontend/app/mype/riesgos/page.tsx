@@ -1,19 +1,54 @@
 "use client";
-import { RIESGOS, soles, textoMeses, type Riesgo } from "@ayni/financial-engine";
-import { RotateCcw } from "lucide-react";
+import { soles, textoMeses, type Riesgo } from "@ayni/financial-engine";
+import {
+  CloudRain,
+  Fuel,
+  HeartPulse,
+  Mountain,
+  PackageX,
+  Plane,
+  RotateCcw,
+  ShieldAlert,
+  Snowflake,
+  Store,
+  Sun,
+  TrendingDown,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { NivelBadge } from "@/components/Nivel";
 import { CampoNumero } from "@/components/mype/CampoNumero";
 import { CajaChart, ReglasList, ScenarioCards } from "@/components/mype/Resultados";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label, Select } from "@/components/ui/form";
+import { Card, CardContent } from "@/components/ui/card";
 import { useEvaluacionMype } from "@/lib/hooks";
 import { ESCENARIO_COLOR, ESCENARIO_LABEL, RIESGO_LABEL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { useMype } from "@/store/mype";
+
+/** Riesgos frecuentes primero, con íconos; el resto en «Otros riesgos». */
+const FRECUENTES: Array<[Riesgo, LucideIcon]> = [
+  ["el_nino", Sun],
+  ["sequia", Sun],
+  ["alza_combustible", Fuel],
+  ["falta_proveedor", PackageX],
+  ["caida_turismo", Plane],
+  ["caida_ventas", TrendingDown],
+  ["helada", Snowflake],
+  ["problema_familiar", HeartPulse],
+  ["robo", ShieldAlert],
+  ["extorsion", ShieldAlert],
+];
+const OTROS: Array<[Riesgo, LucideIcon]> = [
+  ["inundacion", CloudRain],
+  ["deslizamiento", Mountain],
+  ["incremento_costos", Wallet],
+  ["perdida_inventario", PackageX],
+  ["cierre_temporal", Store],
+  ["sobreendeudamiento", Wallet],
+  ["crisis_economica", TrendingDown],
+];
 
 function Deslizador({ label, valor, min, max, paso, formato, onChange }: { label: string; valor: number; min: number; max: number; paso: number; formato: (v: number) => string; onChange: (v: number) => void }) {
   return (
@@ -36,59 +71,104 @@ function Deslizador({ label, valor, min, max, paso, formato, onChange }: { label
   );
 }
 
+function BotonRiesgo({ r, I, activo, onClick }: { r: Riesgo; I: LucideIcon; activo: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={activo}
+      className={cn(
+        "flex min-h-16 items-center gap-2 rounded-xl border-2 px-3 py-2 text-left text-sm font-semibold transition",
+        activo ? "border-andino bg-andino-light text-andino-dark" : "border-linea bg-white hover:border-andino/50",
+      )}
+    >
+      <I className="h-6 w-6 shrink-0" />
+      {RIESGO_LABEL[r]}
+    </button>
+  );
+}
+
 export default function RiesgosPage() {
   const ev = useEvaluacionMype();
   const riesgo = useMype((s) => s.riesgo);
   const setRiesgo = useMype((s) => s.setRiesgo);
   const setAjuste = useMype((s) => s.setAjuste);
   const limpiar = useMype((s) => s.limpiarAjustes);
+  const ajustes = useMype((s) => s.ajustes);
   const caja = useMype((s) => s.entrada.cajaDisponible);
   const setEntrada = useMype((s) => s.setEntrada);
   const [esc, setEsc] = useState<"moderado" | "severo">("severo");
+  const [verOtros, setVerOtros] = useState(OTROS.some(([r]) => r === riesgo));
 
   if (!ev.escenarios) {
     return (
       <>
-        <PageHeader vista="riesgos" titulo="Prueba de estrés" />
+        <PageHeader vista="riesgos" titulo="¿Y si pasa algo?" />
         <Card>
-          <CardContent className="p-6 text-sm">Complete los cinco datos en «Mi perfil» para simular escenarios.</CardContent>
+          <CardContent className="p-6">Primero complete sus 5 datos en «Mis datos».</CardContent>
         </Card>
       </>
     );
   }
   const x = ev.escenarios[esc];
   const p = x.parametros;
-  const flujoMensual = x.proyeccion.slice(1).map((pt) => ({ mes: `M${pt.mes}`, flujo: Math.round(pt.flujo - pt.perdida) }));
+  const sev = ev.escenarios.severo;
+  const mod = ev.escenarios.moderado;
+  const editado = Object.keys(ajustes).length > 0;
+  const frase = (e: typeof sev) =>
+    e.brecha > 0
+      ? `le faltarían ${soles(e.brecha)}; su dinero alcanza para ${textoMeses(e.autonomiaMeses)}.`
+      : e.flujoLibre >= 0
+        ? `aguanta; cada mes le quedarían ${soles(e.flujoLibre)}.`
+        : `pierde ${soles(-e.flujoLibre)} al mes, pero su ahorro cubre el periodo.`;
 
   return (
     <>
-      <PageHeader
-        vista="riesgos"
-        titulo="Prueba de estrés"
-        descripcion="Tres escenarios para el riesgo elegido. Mueva los controles: todo se recalcula al instante en este dispositivo. Los valores por defecto son supuestos editables, no pronósticos."
-        acciones={
-          <Button variant="outline" onClick={limpiar}>
-            <RotateCcw /> Restaurar supuestos
-          </Button>
-        }
-      />
-      <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
-        <Card data-guia="controles">
-          <CardHeader>
-            <CardTitle>Parámetros</CardTitle>
-            <CardDescription>El escenario normal no tiene shock.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4">
-            <div className="grid gap-1">
-              <Label htmlFor="riesgo">Riesgo</Label>
-              <Select id="riesgo" value={riesgo} onChange={(e) => setRiesgo(e.target.value as Riesgo)}>
-                {RIESGOS.map((r) => (
-                  <option key={r} value={r}>
-                    {RIESGO_LABEL[r]}
-                  </option>
-                ))}
-              </Select>
-            </div>
+      <PageHeader vista="riesgos" titulo="¿Y si pasa algo?" descripcion="Elija qué le preocupa. Le mostramos cómo quedaría su dinero si pasa un poco o si pasa fuerte." />
+
+      <section className="grid gap-3" data-guia="riesgos">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {FRECUENTES.map(([r, I]) => (
+            <BotonRiesgo key={r} r={r} I={I} activo={riesgo === r} onClick={() => setRiesgo(r)} />
+          ))}
+          {verOtros && OTROS.map(([r, I]) => <BotonRiesgo key={r} r={r} I={I} activo={riesgo === r} onClick={() => setRiesgo(r)} />)}
+        </div>
+        {!verOtros && (
+          <button className="w-fit text-sm font-semibold text-andino underline" onClick={() => setVerOtros(true)}>
+            Ver otros riesgos
+          </button>
+        )}
+      </section>
+
+      <section className="mt-6 grid gap-4 rounded-2xl border border-linea bg-white p-5 shadow-panel">
+        <h2 className="font-display text-2xl font-bold">{RIESGO_LABEL[riesgo]}: así quedaría su negocio</h2>
+        <ul className="grid gap-2 text-[17px]">
+          <li>
+            <b style={{ color: ESCENARIO_COLOR.moderado }}>Si pasa un poco:</b> {frase(mod)}
+          </li>
+          <li>
+            <b style={{ color: ESCENARIO_COLOR.severo }}>Si pasa fuerte:</b> {frase(sev)}
+          </li>
+        </ul>
+        <ScenarioCards escenarios={ev.escenarios} />
+        <details className="rounded-xl bg-arena p-3">
+          <summary className="cursor-pointer font-semibold">Ver el gráfico de mi caja mes a mes</summary>
+          <div className="mt-3">
+            <CajaChart escenarios={ev.escenarios} />
+          </div>
+        </details>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="mb-3 font-display text-xl font-bold">Qué puede hacer</h2>
+        <ReglasList reglas={ev.reglas} max={4} />
+      </section>
+
+      <details className="mt-6 rounded-2xl border border-linea bg-white p-5" data-guia="controles" open={editado}>
+        <summary className="cursor-pointer font-display text-lg font-bold">Ajustar los números (avanzado)</summary>
+        <p className="mt-1 text-sm text-tinta-suave">Los valores por defecto son supuestos de ejemplo, no pronósticos. Cámbielos si conoce mejor su caso.</p>
+        <div className="mt-4 grid gap-5 md:grid-cols-2">
+          <div className="grid content-start gap-4">
             <div className="inline-flex rounded-lg bg-arena p-0.5" role="group" aria-label="Escenario a editar">
               {(["moderado", "severo"] as const).map((id) => (
                 <button
@@ -97,17 +177,18 @@ export default function RiesgosPage() {
                   aria-pressed={esc === id}
                   className={cn("flex-1 rounded-md px-3 py-2 text-sm font-semibold", esc === id ? "bg-white shadow-panel" : "text-tinta-suave")}
                 >
-                  <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: ESCENARIO_COLOR[id] }} />
-                  {ESCENARIO_LABEL[id]}
+                  {id === "moderado" ? "Si pasa un poco" : "Si pasa fuerte"}
                 </button>
               ))}
             </div>
-            <Deslizador label="Caída de ventas" valor={Math.round(p.caidaVentas * 100)} min={0} max={100} paso={1} formato={(v) => `${v} %`} onChange={(v) => setAjuste(esc, { caidaVentas: v / 100 })} />
-            <Deslizador label="Alza de costos variables" valor={Math.round(p.alzaCostos * 100)} min={0} max={100} paso={1} formato={(v) => `${v} %`} onChange={(v) => setAjuste(esc, { alzaCostos: v / 100 })} />
-            <Deslizador label="Días sin operar (por mes)" valor={p.diasInterrupcion} min={0} max={30} paso={1} formato={(v) => `${v} días`} onChange={(v) => setAjuste(esc, { diasInterrupcion: v })} />
-            <Deslizador label="Duración del shock" valor={p.duracionMeses} min={1} max={24} paso={1} formato={(v) => `${v} meses`} onChange={(v) => setAjuste(esc, { duracionMeses: v })} />
+            <Deslizador label="Cuánto bajan sus ventas" valor={Math.round(p.caidaVentas * 100)} min={0} max={100} paso={1} formato={(v) => `${v} %`} onChange={(v) => setAjuste(esc, { caidaVentas: v / 100 })} />
+            <Deslizador label="Cuánto suben sus costos" valor={Math.round(p.alzaCostos * 100)} min={0} max={100} paso={1} formato={(v) => `${v} %`} onChange={(v) => setAjuste(esc, { alzaCostos: v / 100 })} />
+            <Deslizador label="Días sin trabajar al mes" valor={p.diasInterrupcion} min={0} max={30} paso={1} formato={(v) => `${v} días`} onChange={(v) => setAjuste(esc, { diasInterrupcion: v })} />
+          </div>
+          <div className="grid content-start gap-4">
+            <Deslizador label="Cuántos meses dura" valor={p.duracionMeses} min={1} max={24} paso={1} formato={(v) => `${v} meses`} onChange={(v) => setAjuste(esc, { duracionMeses: v })} />
             <Deslizador
-              label="Pérdida extraordinaria (una vez)"
+              label="Pérdida de una sola vez (mercadería, equipo)"
               valor={p.perdidaExtraordinaria}
               min={0}
               max={Math.max(20000, Math.ceil(p.perdidaExtraordinaria / 1000) * 1000)}
@@ -115,72 +196,16 @@ export default function RiesgosPage() {
               formato={(v) => soles(v)}
               onChange={(v) => setAjuste(esc, { perdidaExtraordinaria: v })}
             />
-            <Deslizador label="Mes de la pérdida" valor={p.mesPerdida} min={0} max={12} paso={1} formato={(v) => (v === 0 ? "inmediata" : `mes ${v}`)} onChange={(v) => setAjuste(esc, { mesPerdida: v })} />
-            <CampoNumero label="Caja disponible" prefijo="S/" valor={caja} onChange={(v) => setEntrada({ cajaDisponible: v })} permitirNoSe={false} deslizador max={50000} paso={100} />
-          </CardContent>
-        </Card>
-        <div className="grid content-start gap-5">
-          <ScenarioCards escenarios={ev.escenarios} />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              ["Flujo mensual", soles(x.flujoLibre)],
-              ["Brecha de caja", soles(x.brecha)],
-              ["Autonomía", x.autonomiaMeses === null ? "no se agota" : textoMeses(x.autonomiaMeses)],
-              ["Caja en cero", x.primerMesAgotamiento === null ? "no ocurre" : x.primerMesAgotamiento === 0 ? "de inmediato" : `mes ${x.primerMesAgotamiento}`],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-xl border border-linea bg-white p-3">
-                <div className="text-xs text-tinta-suave">
-                  {k} · {ESCENARIO_LABEL[esc]}
-                </div>
-                <div className="tabular font-display text-lg font-bold">{v}</div>
-              </div>
-            ))}
+            <CampoNumero label="Dinero que tiene guardado hoy" prefijo="S/" valor={caja} onChange={(v) => setEntrada({ cajaDisponible: v })} permitirNoSe={false} />
+            <Button variant="outline" onClick={limpiar} disabled={!editado} className="w-fit">
+              <RotateCcw /> Volver a los valores de ejemplo
+            </Button>
           </div>
-          <div className="grid gap-5 xl:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Caja mensual</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CajaChart escenarios={ev.escenarios} />
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="flex-row items-center justify-between">
-                <CardTitle>Flujo mes a mes · {ESCENARIO_LABEL[esc]}</CardTitle>
-                <NivelBadge nivel={x.nivel} />
-              </CardHeader>
-              <CardContent style={{ height: 290 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={flujoMensual}>
-                    <CartesianGrid stroke="#EEF2F7" vertical={false} />
-                    <XAxis dataKey="mes" tickLine={false} interval="preserveStartEnd" />
-                    <YAxis width={56} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={(v) => soles(Number(v))} />
-                    <ReferenceLine y={0} stroke="#0F172A" strokeOpacity={0.4} />
-                    <Bar dataKey="flujo" name="Flujo (incluye pérdida)">
-                      {flujoMensual.map((f) => (
-                        <Cell key={f.mes} fill={f.flujo < 0 ? "#B42318" : "#1D4ED8"} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-          </div>
-          <p className="text-xs text-tinta-tenue">
-            La brecha es el dinero que faltaría para que la caja no quede en negativo. No es lo que usted puede pedir prestado. Cálculo en {ev.ms.toFixed(1)} ms.
-          </p>
-          <Card>
-            <CardHeader>
-              <CardTitle>Qué hacer</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ReglasList reglas={ev.reglas} />
-            </CardContent>
-          </Card>
         </div>
-      </div>
+        <p className="mt-3 text-xs text-tinta-tenue">
+          Mostrando «{ESCENARIO_LABEL[esc]}»: flujo {soles(x.flujoLibre)} · brecha {soles(x.brecha)}. Calculado en {ev.ms.toFixed(1)} ms en su equipo.
+        </p>
+      </details>
     </>
   );
 }

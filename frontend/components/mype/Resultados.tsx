@@ -247,7 +247,7 @@ export function ReglasList({ reglas, max }: { reglas: Regla[]; max?: number }) {
                 r.prioridad === 1 ? "bg-[#FBEAE8] text-semaforo-rojo" : r.prioridad === 2 ? "bg-oro-light text-semaforo-ambarTexto" : "bg-andino-light text-andino-dark",
               )}
             >
-              Prioridad {r.prioridad}
+              {r.prioridad === 1 ? "Urgente" : r.prioridad === 2 ? "Importante" : "Recomendado"}
             </span>
             <span className="font-semibold">{r.titulo}</span>
             <InfoTip supuesto={`Regla «${r.id}» · categoría ${r.categoria}. Reglas deterministas, sin IA externa.`} />

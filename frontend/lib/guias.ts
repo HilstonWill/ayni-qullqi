@@ -20,7 +20,9 @@ export type VistaId =
   | "estado"
   | "validacion"
   | "supuestos"
-  | "demo";
+  | "demo"
+  | "asistente"
+  | "aliados";
 
 export interface PasoGuia {
   id: string;
@@ -49,13 +51,14 @@ export const GUIAS: Record<VistaId, Guia> = {
     ],
   },
   mype: {
-    titulo: "Asistente MYPE",
+    titulo: "Mi negocio",
     paraQuien: MYPE,
-    intro: "Chat que pide 5 datos y devuelve el semáforo, la prueba de estrés y la ruta de financiamiento. Todo se calcula en este navegador.",
+    intro: "Resumen en palabras simples: cómo está su negocio, cuánto aguanta si pasa algo y cuánto puede pedir.",
     pasos: [
-      { id: "modo", titulo: "Modo", texto: "Demostración usa una MYPE ficticia. En modo privado sus datos no salen de este dispositivo." },
-      { id: "chat", titulo: "Chat", texto: "Responda los 5 datos. Puede escribir «no sé»: el resultado quedará incompleto, sin inventar valores." },
-      { id: "secciones", titulo: "Secciones", texto: "Use el menú para registrar ventas, ver riesgos, financiamiento o descargar su pasaporte." },
+      { id: "modo", titulo: "Ejemplo o mis datos", texto: "«Negocio de ejemplo» usa datos inventados. «Mi negocio» guarda sus datos solo en su equipo." },
+      { id: "secciones", titulo: "Menú", texto: "Siete secciones: resumen, datos, cuentas, riesgos, financiamiento, carpeta y consejos." },
+      { id: "estado", titulo: "Cómo está", texto: "Verde: bien. Ámbar: necesita atención. Rojo: en riesgo." },
+      { id: "pasos", titulo: "Qué hacer", texto: "Los tres pasos más importantes para su caso." },
     ],
   },
   perfil: {
@@ -149,6 +152,18 @@ export const GUIAS: Record<VistaId, Guia> = {
     titulo: "Supuestos",
     paraQuien: "Jurado y equipos técnicos.",
     intro: "Parámetros editables durante la sesión, metodología y fuentes con su estado de verificación.",
+    pasos: [],
+  },
+  asistente: {
+    titulo: "Asistente",
+    paraQuien: "El empresario.",
+    intro: "Chat tipo WhatsApp que pide 5 datos. Puede responder «no sé».",
+    pasos: [{ id: "chat", titulo: "Chat", texto: "Responda las preguntas; al final verá su resultado." }],
+  },
+  aliados: {
+    titulo: "Para aliados",
+    paraQuien: "Entidades financieras, gobierno, jurado y equipo.",
+    intro: "Accesos a las vistas que no son del empresario.",
     pasos: [],
   },
   demo: {

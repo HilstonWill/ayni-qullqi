@@ -45,6 +45,12 @@ Registro de lo que el prompt maestro no definía, o donde hubo que elegir. Se to
 27. **recharts 2.15, tailwind 3.4 y lucide-react 0.468 se mantienen** en esas versiones a propósito: sus versiones mayores cambian las API sin aportar valor al MVP.
 28. `@types/node` está fijado en ^22 por requisito de pares de Vitest 5 y para coincidir con Node 22.
 
+## Simplificación para el empresario (v2.1)
+29. **El empresario es el usuario principal.** El menú de la MYPE pasó de 13 pestañas a 7 secciones con nombres simples; las sub-páginas solo aparecen dentro de su sección. La barra superior muestra solo «Mi negocio», «Para aliados» y «Demo». Las vistas de entidad financiera, Estado, validación y supuestos se movieron a `/aliados` (no se eliminaron: sirven para el pitch).
+30. **`/mype` es un resumen en palabras** (estado, 3 tarjetas, 3 pasos). El chat pasó a `/mype/asistente`. Los controles avanzados de riesgo, el simulador y el catálogo completo quedan plegados.
+31. **Notas de campo incorporadas:** rango de microempresa S/ 300–20 000 (`montoMinimo`, `topeMaximo`); riesgos nuevos (alza de combustible, falta de proveedor, baja del turismo, problema familiar o de salud, este último tratado como sensible); guía «¿No puede pagar su cuota?» (reprogramación, gracia, refinanciamiento) ; garante, socios y temporada alta en el perfil y el PDF; lista de lo que suele pedir el analista; consejos de marketing digital, temporada y proveedor alterno. Los presets de los riesgos nuevos son supuestos de demostración.
+32. **Paleta azul financiero** (marino, azul, acento turquesa) y retiro de la franja de aguayo, a pedido del usuario. El semáforo verde/ámbar/rojo se mantiene solo para riesgo.
+
 ## Pendiente o fuera de alcance
 - No hay despliegue verificado (ni Render ni Vercel): falta configurar las cuentas, las variables y hacer la prueba de humo con URL real.
 - Sin pruebas E2E en navegador real; las pruebas de UI cubren cliente API, privacidad, CSV y rendimiento.

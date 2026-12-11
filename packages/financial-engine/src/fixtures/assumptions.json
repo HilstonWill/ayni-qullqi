@@ -1,86 +1,319 @@
 {
   "version": "2.0.0",
   "caidasSequia": {
-    "alpaca_fibra": { "normal": 0, "moderado": 0.2, "severo": 0.4 },
-    "agricola": { "normal": 0, "moderado": 0.25, "severo": 0.5 },
-    "ganaderia": { "normal": 0, "moderado": 0.2, "severo": 0.4 },
-    "agroindustria": { "normal": 0, "moderado": 0.15, "severo": 0.3 },
-    "textil": { "normal": 0, "moderado": 0.15, "severo": 0.3 },
-    "comercio": { "normal": 0, "moderado": 0.1, "severo": 0.2 },
-    "manufactura": { "normal": 0, "moderado": 0.1, "severo": 0.2 },
-    "turismo": { "normal": 0, "moderado": 0.15, "severo": 0.3 },
-    "gastronomia": { "normal": 0, "moderado": 0.1, "severo": 0.2 },
-    "servicios": { "normal": 0, "moderado": 0.1, "severo": 0.2 },
-    "transporte": { "normal": 0, "moderado": 0.1, "severo": 0.2 },
-    "artesania": { "normal": 0, "moderado": 0.15, "severo": 0.3 },
-    "otros": { "normal": 0, "moderado": 0.1, "severo": 0.2 }
+    "alpaca_fibra": {
+      "normal": 0,
+      "moderado": 0.2,
+      "severo": 0.4
+    },
+    "agricola": {
+      "normal": 0,
+      "moderado": 0.25,
+      "severo": 0.5
+    },
+    "ganaderia": {
+      "normal": 0,
+      "moderado": 0.2,
+      "severo": 0.4
+    },
+    "agroindustria": {
+      "normal": 0,
+      "moderado": 0.15,
+      "severo": 0.3
+    },
+    "textil": {
+      "normal": 0,
+      "moderado": 0.15,
+      "severo": 0.3
+    },
+    "comercio": {
+      "normal": 0,
+      "moderado": 0.1,
+      "severo": 0.2
+    },
+    "manufactura": {
+      "normal": 0,
+      "moderado": 0.1,
+      "severo": 0.2
+    },
+    "turismo": {
+      "normal": 0,
+      "moderado": 0.15,
+      "severo": 0.3
+    },
+    "gastronomia": {
+      "normal": 0,
+      "moderado": 0.1,
+      "severo": 0.2
+    },
+    "servicios": {
+      "normal": 0,
+      "moderado": 0.1,
+      "severo": 0.2
+    },
+    "transporte": {
+      "normal": 0,
+      "moderado": 0.1,
+      "severo": 0.2
+    },
+    "artesania": {
+      "normal": 0,
+      "moderado": 0.15,
+      "severo": 0.3
+    },
+    "otros": {
+      "normal": 0,
+      "moderado": 0.1,
+      "severo": 0.2
+    }
   },
-  "alzaCostosSequia": { "normal": 0, "moderado": 0.1, "severo": 0.2 },
-  "duracionSequia": { "moderado": 6, "severo": 12 },
+  "alzaCostosSequia": {
+    "normal": 0,
+    "moderado": 0.1,
+    "severo": 0.2
+  },
+  "duracionSequia": {
+    "moderado": 6,
+    "severo": 12
+  },
   "presetsRiesgo": {
     "inundacion": {
       "etiqueta": "Inundación",
-      "moderado": { "caidaVentas": 0.15, "alzaCostos": 0.05, "diasInterrupcion": 5, "duracionMeses": 2 },
-      "severo": { "caidaVentas": 0.3, "alzaCostos": 0.1, "diasInterrupcion": 15, "duracionMeses": 3 }
+      "moderado": {
+        "caidaVentas": 0.15,
+        "alzaCostos": 0.05,
+        "diasInterrupcion": 5,
+        "duracionMeses": 2
+      },
+      "severo": {
+        "caidaVentas": 0.3,
+        "alzaCostos": 0.1,
+        "diasInterrupcion": 15,
+        "duracionMeses": 3
+      }
     },
     "helada": {
       "etiqueta": "Helada",
-      "moderado": { "caidaVentas": 0.1, "alzaCostos": 0.05, "diasInterrupcion": 0, "duracionMeses": 2 },
-      "severo": { "caidaVentas": 0.25, "alzaCostos": 0.1, "diasInterrupcion": 3, "duracionMeses": 3 }
+      "moderado": {
+        "caidaVentas": 0.1,
+        "alzaCostos": 0.05,
+        "diasInterrupcion": 0,
+        "duracionMeses": 2
+      },
+      "severo": {
+        "caidaVentas": 0.25,
+        "alzaCostos": 0.1,
+        "diasInterrupcion": 3,
+        "duracionMeses": 3
+      }
     },
     "deslizamiento": {
       "etiqueta": "Deslizamiento",
-      "moderado": { "caidaVentas": 0.1, "alzaCostos": 0.05, "diasInterrupcion": 7, "duracionMeses": 1 },
-      "severo": { "caidaVentas": 0.2, "alzaCostos": 0.1, "diasInterrupcion": 20, "duracionMeses": 2 }
+      "moderado": {
+        "caidaVentas": 0.1,
+        "alzaCostos": 0.05,
+        "diasInterrupcion": 7,
+        "duracionMeses": 1
+      },
+      "severo": {
+        "caidaVentas": 0.2,
+        "alzaCostos": 0.1,
+        "diasInterrupcion": 20,
+        "duracionMeses": 2
+      }
     },
     "extorsion": {
       "etiqueta": "Extorsión",
-      "moderado": { "caidaVentas": 0.1, "alzaCostos": 0, "diasInterrupcion": 5, "duracionMeses": 3 },
-      "severo": { "caidaVentas": 0.25, "alzaCostos": 0.05, "diasInterrupcion": 15, "duracionMeses": 6 }
+      "moderado": {
+        "caidaVentas": 0.1,
+        "alzaCostos": 0,
+        "diasInterrupcion": 5,
+        "duracionMeses": 3
+      },
+      "severo": {
+        "caidaVentas": 0.25,
+        "alzaCostos": 0.05,
+        "diasInterrupcion": 15,
+        "duracionMeses": 6
+      }
     },
     "robo": {
       "etiqueta": "Robo",
-      "moderado": { "caidaVentas": 0.05, "alzaCostos": 0, "diasInterrupcion": 3, "duracionMeses": 1 },
-      "severo": { "caidaVentas": 0.1, "alzaCostos": 0, "diasInterrupcion": 7, "duracionMeses": 2 }
+      "moderado": {
+        "caidaVentas": 0.05,
+        "alzaCostos": 0,
+        "diasInterrupcion": 3,
+        "duracionMeses": 1
+      },
+      "severo": {
+        "caidaVentas": 0.1,
+        "alzaCostos": 0,
+        "diasInterrupcion": 7,
+        "duracionMeses": 2
+      }
     },
     "caida_ventas": {
       "etiqueta": "Caída de ventas",
-      "moderado": { "caidaVentas": 0.15, "alzaCostos": 0, "diasInterrupcion": 0, "duracionMeses": 3 },
-      "severo": { "caidaVentas": 0.3, "alzaCostos": 0, "diasInterrupcion": 0, "duracionMeses": 6 }
+      "moderado": {
+        "caidaVentas": 0.15,
+        "alzaCostos": 0,
+        "diasInterrupcion": 0,
+        "duracionMeses": 3
+      },
+      "severo": {
+        "caidaVentas": 0.3,
+        "alzaCostos": 0,
+        "diasInterrupcion": 0,
+        "duracionMeses": 6
+      }
     },
     "incremento_costos": {
       "etiqueta": "Incremento de costos",
-      "moderado": { "caidaVentas": 0, "alzaCostos": 0.15, "diasInterrupcion": 0, "duracionMeses": 3 },
-      "severo": { "caidaVentas": 0, "alzaCostos": 0.3, "diasInterrupcion": 0, "duracionMeses": 6 }
+      "moderado": {
+        "caidaVentas": 0,
+        "alzaCostos": 0.15,
+        "diasInterrupcion": 0,
+        "duracionMeses": 3
+      },
+      "severo": {
+        "caidaVentas": 0,
+        "alzaCostos": 0.3,
+        "diasInterrupcion": 0,
+        "duracionMeses": 6
+      }
     },
     "sobreendeudamiento": {
       "etiqueta": "Sobreendeudamiento",
-      "moderado": { "caidaVentas": 0.05, "alzaCostos": 0.05, "diasInterrupcion": 0, "duracionMeses": 3 },
-      "severo": { "caidaVentas": 0.1, "alzaCostos": 0.1, "diasInterrupcion": 0, "duracionMeses": 6 }
+      "moderado": {
+        "caidaVentas": 0.05,
+        "alzaCostos": 0.05,
+        "diasInterrupcion": 0,
+        "duracionMeses": 3
+      },
+      "severo": {
+        "caidaVentas": 0.1,
+        "alzaCostos": 0.1,
+        "diasInterrupcion": 0,
+        "duracionMeses": 6
+      }
     },
     "perdida_inventario": {
       "etiqueta": "Pérdida de inventario",
-      "moderado": { "caidaVentas": 0.1, "alzaCostos": 0, "diasInterrupcion": 3, "duracionMeses": 1 },
-      "severo": { "caidaVentas": 0.2, "alzaCostos": 0, "diasInterrupcion": 7, "duracionMeses": 2 }
+      "moderado": {
+        "caidaVentas": 0.1,
+        "alzaCostos": 0,
+        "diasInterrupcion": 3,
+        "duracionMeses": 1
+      },
+      "severo": {
+        "caidaVentas": 0.2,
+        "alzaCostos": 0,
+        "diasInterrupcion": 7,
+        "duracionMeses": 2
+      }
     },
     "cierre_temporal": {
       "etiqueta": "Cierre temporal",
-      "moderado": { "caidaVentas": 0, "alzaCostos": 0, "diasInterrupcion": 10, "duracionMeses": 1 },
-      "severo": { "caidaVentas": 0, "alzaCostos": 0, "diasInterrupcion": 30, "duracionMeses": 2 }
+      "moderado": {
+        "caidaVentas": 0,
+        "alzaCostos": 0,
+        "diasInterrupcion": 10,
+        "duracionMeses": 1
+      },
+      "severo": {
+        "caidaVentas": 0,
+        "alzaCostos": 0,
+        "diasInterrupcion": 30,
+        "duracionMeses": 2
+      }
     },
     "crisis_economica": {
       "etiqueta": "Crisis económica",
-      "moderado": { "caidaVentas": 0.15, "alzaCostos": 0.1, "diasInterrupcion": 0, "duracionMeses": 6 },
-      "severo": { "caidaVentas": 0.3, "alzaCostos": 0.15, "diasInterrupcion": 0, "duracionMeses": 12 }
+      "moderado": {
+        "caidaVentas": 0.15,
+        "alzaCostos": 0.1,
+        "diasInterrupcion": 0,
+        "duracionMeses": 6
+      },
+      "severo": {
+        "caidaVentas": 0.3,
+        "alzaCostos": 0.15,
+        "diasInterrupcion": 0,
+        "duracionMeses": 12
+      }
+    },
+    "alza_combustible": {
+      "etiqueta": "Alza del combustible (supuesto demo)",
+      "moderado": {
+        "caidaVentas": 0,
+        "alzaCostos": 0.1,
+        "diasInterrupcion": 0,
+        "duracionMeses": 3
+      },
+      "severo": {
+        "caidaVentas": 0.05,
+        "alzaCostos": 0.25,
+        "diasInterrupcion": 0,
+        "duracionMeses": 6
+      }
+    },
+    "falta_proveedor": {
+      "etiqueta": "Falta de proveedor o materia prima (supuesto demo)",
+      "moderado": {
+        "caidaVentas": 0.15,
+        "alzaCostos": 0.15,
+        "diasInterrupcion": 3,
+        "duracionMeses": 2
+      },
+      "severo": {
+        "caidaVentas": 0.35,
+        "alzaCostos": 0.3,
+        "diasInterrupcion": 7,
+        "duracionMeses": 4
+      }
+    },
+    "caida_turismo": {
+      "etiqueta": "Baja del turismo (supuesto demo)",
+      "moderado": {
+        "caidaVentas": 0.25,
+        "alzaCostos": 0,
+        "diasInterrupcion": 0,
+        "duracionMeses": 3
+      },
+      "severo": {
+        "caidaVentas": 0.5,
+        "alzaCostos": 0,
+        "diasInterrupcion": 0,
+        "duracionMeses": 6
+      }
+    },
+    "problema_familiar": {
+      "etiqueta": "Problema familiar o de salud (supuesto demo)",
+      "moderado": {
+        "caidaVentas": 0.1,
+        "alzaCostos": 0,
+        "diasInterrupcion": 4,
+        "duracionMeses": 2
+      },
+      "severo": {
+        "caidaVentas": 0.3,
+        "alzaCostos": 0,
+        "diasInterrupcion": 10,
+        "duracionMeses": 3
+      }
     }
   },
   "tea": 0.3,
   "factorSeguridad": 0.5,
   "plazoMeses": 12,
-  "graciaPorNivel": { "verde": 0, "ambar": 1, "rojo": 2 },
-  "topeMaximo": 10000,
+  "graciaPorNivel": {
+    "verde": 0,
+    "ambar": 1,
+    "rojo": 2
+  },
+  "topeMaximo": 20000,
   "topePctUltimoCredito": 0.5,
-  "montoMinimo": 500,
+  "montoMinimo": 300,
   "umbralReservaMeses": 1,
   "umbralCobertura": 1.5,
   "horizonteMeses": 12

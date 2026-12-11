@@ -71,14 +71,24 @@ export default function PerfilPage() {
     <>
       <PageHeader
         vista="perfil"
-        titulo="Mi perfil"
-        descripcion="Caracterización del negocio. Solo los cinco datos son esenciales; el resto es opcional. Todo queda en este dispositivo."
+        titulo="Mis datos"
+        descripcion="Solo los 5 datos de arriba son necesarios. Lo demás es opcional y mejora sus resultados. Todo queda en su equipo."
       />
       <div className="grid gap-5 lg:grid-cols-2">
+        <Card className="lg:col-span-2 border-andino">
+          <CardHeader>
+            <CardTitle>Sus 5 datos</CardTitle>
+            <CardDescription>Si no sabe un dato, marque «No sé». No lo inventamos.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <CincoDatos />
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
-            <CardTitle>El negocio</CardTitle>
-            <CardDescription>El nombre y el RUC son opcionales y nunca salen de este dispositivo.</CardDescription>
+            <CardTitle>Su negocio (opcional)</CardTitle>
+            <CardDescription>Nombre, lugar, RUC, garante y socios. Nunca salen de su equipo.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1 sm:col-span-2">
@@ -137,23 +147,22 @@ export default function PerfilPage() {
               />
               {!rucValido && <p className="text-xs text-semaforo-rojo">El RUC tiene 11 dígitos y empieza en 10, 15, 17 o 20.</p>}
             </div>
+            <div className="grid gap-1">
+              <Label>¿Tiene garante o aval?</Label>
+              <SiNo valor={perfil.garante} onChange={(v) => setPerfil({ garante: v })} />
+            </div>
+            <CampoNumero label="Socios (además de usted)" valor={perfil.socios ?? null} onChange={(v) => setPerfil({ socios: v })} />
+            <div className="grid gap-1 sm:col-span-2">
+              <Label htmlFor="temporada">Temporada alta (cuándo vende más)</Label>
+              <Input id="temporada" maxLength={40} placeholder="Ej.: abril a setiembre" value={perfil.temporadaAlta ?? ""} onChange={(ev) => setPerfil({ temporadaAlta: ev.target.value })} />
+            </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Los cinco datos esenciales</CardTitle>
-            <CardDescription>Si no conoce un dato, marque «No sé»: el diagnóstico quedará incompleto, nunca se rellena con cero.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <CincoDatos />
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Datos opcionales</CardTitle>
-            <CardDescription>Mejoran el balance estimado y la autonomía.</CardDescription>
+            <CardTitle>Lo que tiene y lo que debe (opcional)</CardTitle>
+            <CardDescription>Ayuda al analista a ver su patrimonio.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             {(
@@ -216,8 +225,8 @@ export default function PerfilPage() {
 
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Riesgo principal</CardTitle>
-            <CardDescription>El Niño es el caso central de la demo; los demás riesgos usan supuestos editables (no pronósticos).</CardDescription>
+            <CardTitle>Qué le preocupa</CardTitle>
+            <CardDescription>También puede elegirlo en «¿Y si pasa algo?».</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 md:grid-cols-2">
             <div className="grid gap-1">
@@ -231,7 +240,7 @@ export default function PerfilPage() {
               </Select>
             </div>
             <div className="rounded-xl border border-dashed border-linea bg-arena p-3 text-sm">
-              <div className="font-semibold">Riesgos sensibles (opcional)</div>
+              <div className="font-semibold">Temas delicados (opcional)</div>
               <p className="text-xs text-tinta-suave">Solo marque si desea recibir orientación. No pedimos ni guardamos detalles.</p>
               <div className="mt-2 flex flex-wrap gap-3">
                 {RIESGOS_SENSIBLES.map((r) => (

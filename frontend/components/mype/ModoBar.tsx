@@ -1,13 +1,12 @@
 "use client";
-import { Lock, PlayCircle, Trash2 } from "lucide-react";
+import { Lock, PlayCircle } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { useMypeDemo, useMypePrivado } from "@/store/mype";
 import { useModo } from "@/store/useModo";
 
-/** Selector de modo demo / privado, consentimiento de guardado local y borrado de datos. */
+/** Selector discreto: negocio de ejemplo o mis datos (privados). */
 export function ModoBar() {
   const modo = useModo((s) => s.modo);
   const setModo = useModo((s) => s.setModo);
@@ -19,56 +18,55 @@ export function ModoBar() {
     if (modo === "privado") useMypePrivado.getState().borrarTodo();
     else useMypeDemo.getState().borrarTodo();
     setConfirmar(false);
-    toast(modo === "privado" ? "Datos de la MYPE borrados" : "MYPE de ejemplo restaurada", "Se eliminaron de este dispositivo.");
+    toast(modo === "privado" ? "Sus datos fueron borrados" : "Ejemplo restaurado");
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-linea bg-white p-2 text-sm shadow-panel print:hidden" data-guia="modo">
-      <div className="inline-flex rounded-lg bg-arena p-0.5" role="group" aria-label="Modo de uso">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm print:hidden" data-guia="modo">
+      <div className="inline-flex rounded-lg bg-arena p-0.5" role="group" aria-label="Qué datos ver">
         {(
           [
-            ["demo", "Modo demo", PlayCircle],
-            ["privado", "Mis datos (privado)", Lock],
+            ["demo", "Negocio de ejemplo", PlayCircle],
+            ["privado", "Mi negocio", Lock],
           ] as const
-        ).map(([m, label, Icono]) => (
+        ).map(([m, label, I]) => (
           <button
             key={m}
             onClick={() => setModo(m)}
             aria-pressed={modo === m}
             className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-md px-3 font-semibold", modo === m ? "bg-white text-tinta shadow-panel" : "text-tinta-suave")}
           >
-            <Icono className="h-4 w-4" />
+            <I className="h-4 w-4" />
             {label}
           </button>
         ))}
       </div>
-      <span className="flex-1 text-xs text-tinta-suave">
-        {modo === "demo"
-          ? "MYPE ficticia de ejemplo. Puede cambiar los números libremente."
-          : persistir
-            ? "Sus datos se guardan solo en este dispositivo (consentimiento dado). Nunca se envían a la API."
-            : "Sus datos viven solo en memoria: se borran al cerrar la pestaña. Nunca se envían a la API."}
+      <span className="text-xs text-tinta-tenue">
+        {modo === "demo" ? "Datos inventados para probar." : "Sus datos no salen de este equipo."}
       </span>
       {modo === "privado" && (
-        <label className="inline-flex items-center gap-1.5 text-xs font-medium">
+        <label className="inline-flex items-center gap-1.5 text-xs">
           <input type="checkbox" className="h-4 w-4 accent-andino" checked={persistir} onChange={(e) => setPersistir(e.target.checked)} />
-          Guardar en este dispositivo
+          Recordar en este equipo
         </label>
       )}
-      {confirmar ? (
-        <span className="inline-flex items-center gap-1">
-          <Button size="sm" variant="destructive" onClick={borrar}>
-            Confirmar borrado
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setConfirmar(false)}>
-            Cancelar
-          </Button>
-        </span>
-      ) : (
-        <Button size="sm" variant="outline" onClick={() => setConfirmar(true)}>
-          <Trash2 /> {modo === "privado" ? "Borrar mis datos" : "Restaurar ejemplo"}
-        </Button>
-      )}
+      <span className="ml-auto text-xs">
+        {confirmar ? (
+          <>
+            <button className="font-semibold text-semaforo-rojo underline" onClick={borrar}>
+              Sí, {modo === "privado" ? "borrar todo" : "restaurar"}
+            </button>{" "}
+            ·{" "}
+            <button className="underline" onClick={() => setConfirmar(false)}>
+              Cancelar
+            </button>
+          </>
+        ) : (
+          <button className="text-tinta-suave underline hover:text-tinta" onClick={() => setConfirmar(true)}>
+            {modo === "privado" ? "Borrar mis datos" : "Restaurar ejemplo"}
+          </button>
+        )}
+      </span>
     </div>
   );
 }
