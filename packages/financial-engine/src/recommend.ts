@@ -281,6 +281,7 @@ export function reglasRecomendacion(
       pasos: [
         "Identifique al menos un proveedor alterno y pruebe su calidad antes de necesitarlo.",
         "Guarde un stock mínimo de materia prima para las semanas de mayor riesgo.",
+        "Antes de cambiar de proveedor, pida una muestra y compare la calidad con su producto de siempre.",
         "Si un pedido se puede retrasar, avise al cliente antes de la fecha comprometida.",
       ],
     });
@@ -311,7 +312,22 @@ export function reglasRecomendacion(
       pasos: [
         "En temporada alta, separe una parte de las ganancias para los meses bajos.",
         "Busque clientes en otras ciudades: venta por redes, pedidos personalizados y envíos.",
-        "Si tiene un crédito, pida que las cuotas se ajusten a su temporada.",
+        "Si tiene un crédito, pida que las cuotas se ajusten a su temporada (vea «Calendario de pagos»).",
+      ],
+    });
+  }
+
+  if (riesgo === "sequia" || (riesgo === "el_nino" && (e.sector === "agricola" || e.sector === "agroindustria"))) {
+    reglas.push({
+      id: "riego",
+      categoria: "preparacion",
+      prioridad: 2,
+      titulo: "Calcule cuánto le costaría proteger su cultivo",
+      justificacion: "Una sequía larga obliga a gastar en riego de emergencia y puede subir el precio de la materia prima.",
+      pasos: [
+        "Anote cuánto le costaría un riego de emergencia (agua, combustible, mano de obra) y compárelo con lo que le queda en un mes normal.",
+        "Consulte en su municipalidad o agencia agraria por proyectos de riego tecnificado o reservorios.",
+        "Si compra materia prima agrícola, compre con anticipación o acuerde precio con su proveedor.",
       ],
     });
   }

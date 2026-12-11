@@ -2,7 +2,7 @@ import type { Decision, EscenarioId, Nivel, Periodo, Riesgo, Sector } from "@ayn
 
 export const SECTOR_LABEL: Record<Sector, string> = {
   alpaca_fibra: "Alpaca y fibra",
-  agricola: "Agrícola",
+  agricola: "Agrícola (cacao, café, cítricos, frutales)",
   ganaderia: "Ganadería",
   agroindustria: "Agroindustria (lácteos, cacao, chocolate)",
   textil: "Textil",

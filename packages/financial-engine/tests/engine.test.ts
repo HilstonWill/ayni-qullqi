@@ -302,3 +302,11 @@ describe("cartera e indicadores del Estado", () => {
     }
   });
 });
+
+describe("reglas por riesgo", () => {
+  it("la sequía sugiere calcular el riego de emergencia; robo no lo hace", () => {
+    const ids = (riesgo: "sequia" | "robo") => evaluar({ entrada: { ...base, sector: "agricola" }, riesgo, supuestos: S }).reglas.map((r) => r.id);
+    expect(ids("sequia")).toContain("riego");
+    expect(ids("robo")).not.toContain("riego");
+  });
+});

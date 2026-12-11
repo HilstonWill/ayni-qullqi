@@ -22,7 +22,8 @@ export type VistaId =
   | "supuestos"
   | "demo"
   | "asistente"
-  | "aliados";
+  | "aliados"
+  | "calendario";
 
 export interface PasoGuia {
   id: string;
@@ -159,6 +160,17 @@ export const GUIAS: Record<VistaId, Guia> = {
     paraQuien: "El empresario.",
     intro: "Chat tipo WhatsApp que pide 5 datos. Puede responder «no sé».",
     pasos: [{ id: "chat", titulo: "Chat", texto: "Responda las preguntas; al final verá su resultado." }],
+  },
+  calendario: {
+    titulo: "Calendario de pagos",
+    paraQuien: "El empresario con temporada alta y baja (turismo, cosecha, textiles).",
+    intro: "Muestra mes a mes si su negocio alcanza para la cuota, según sus meses buenos y malos.",
+    pasos: [
+      { id: "meses", titulo: "Marque sus meses buenos", texto: "Toque los meses en que vende más. Los demás se toman como temporada baja." },
+      { id: "ventas", titulo: "Cuánto vende en cada temporada", texto: "Si no sabe, déjelo vacío: usamos su mes normal." },
+      { id: "meses-calc", titulo: "Mes a mes", texto: "En rojo, los meses en que no alcanzaría para pagar todo." },
+      { id: "plan", titulo: "Qué pedir y cuánto guardar", texto: "Le decimos cuánto guardar en temporada alta y en qué meses pedir gracia o una cuota menor." },
+    ],
   },
   aliados: {
     titulo: "Para aliados",

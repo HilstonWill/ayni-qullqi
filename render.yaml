@@ -3,7 +3,7 @@
 # Plan gratuito: no aprovisiona recursos pagos. El servicio puede dormir; el frontend tiene respaldo local.
 services:
   - type: web
-    name: ayni-qullqi-api
+    name: qullqi-masi
     runtime: node
     plan: free
     buildCommand: npm ci --include=dev && npm run build:engine && npm run build:backend

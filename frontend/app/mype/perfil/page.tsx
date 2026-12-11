@@ -3,6 +3,8 @@ import { ALERTAS, RIESGOS, RIESGOS_SENSIBLES, type Formalizacion, type Riesgo } 
 import { useMemo } from "react";
 import { CampoNumero } from "@/components/mype/CampoNumero";
 import { CincoDatos } from "@/components/mype/CincoDatos";
+import { CopiaDatos } from "@/components/mype/CopiaDatos";
+import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form";
@@ -153,8 +155,13 @@ export default function PerfilPage() {
             </div>
             <CampoNumero label="Socios (además de usted)" valor={perfil.socios ?? null} onChange={(v) => setPerfil({ socios: v })} />
             <div className="grid gap-1 sm:col-span-2">
-              <Label htmlFor="temporada">Temporada alta (cuándo vende más)</Label>
-              <Input id="temporada" maxLength={40} placeholder="Ej.: abril a setiembre" value={perfil.temporadaAlta ?? ""} onChange={(ev) => setPerfil({ temporadaAlta: ev.target.value })} />
+              <Label>Temporada alta (cuándo vende más)</Label>
+              <p className="text-[15px]">
+                {perfil.temporadaAlta || "Sin marcar"} ·{" "}
+                <Link href="/mype/calendario" className="font-semibold text-andino underline">
+                  Marcar mis meses
+                </Link>
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -262,6 +269,7 @@ export default function PerfilPage() {
             </div>
           </CardContent>
         </Card>
+        <CopiaDatos />
       </div>
     </>
   );

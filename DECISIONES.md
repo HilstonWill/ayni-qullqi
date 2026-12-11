@@ -51,6 +51,13 @@ Registro de lo que el prompt maestro no definía, o donde hubo que elegir. Se to
 31. **Notas de campo incorporadas:** rango de microempresa S/ 300–20 000 (`montoMinimo`, `topeMaximo`); riesgos nuevos (alza de combustible, falta de proveedor, baja del turismo, problema familiar o de salud, este último tratado como sensible); guía «¿No puede pagar su cuota?» (reprogramación, gracia, refinanciamiento) ; garante, socios y temporada alta en el perfil y el PDF; lista de lo que suele pedir el analista; consejos de marketing digital, temporada y proveedor alterno. Los presets de los riesgos nuevos son supuestos de demostración.
 32. **Paleta azul financiero** (marino, azul, acento turquesa) y retiro de la franja de aguayo, a pedido del usuario. El semáforo verde/ámbar/rojo se mantiene solo para riesgo.
 
+## Notas de campo, segunda ronda (v2.2)
+33. **Calendario de pagos** (`/mype/calendario`): el empresario marca sus meses de temporada alta y cuánto vende en alta y en baja; se calcula mes a mes lo que le queda con la cuota simulada, cuánto guardar en los meses buenos y en qué meses pedir gracia o cuotas menores. Sin datos por temporada usa el mes normal: no se inventan porcentajes estacionales.
+34. **«Sus datos son suyos»**: exportar e importar una copia JSON local de los datos (base de portabilidad tipo Open Finance). No hay conexión con entidades: Open Finance real queda fuera de alcance.
+35. **Sequía y riego**: regla nueva que pide calcular el costo del riego de emergencia y consultar por riego tecnificado; actividad agrícola rotulada con cacao, café, cítricos y frutales.
+36. **Consejos nuevos**: crecer (comercio → servicio → producción), uso del celular y apoyos (PROCOMPITE, COREMYPE) con aviso de verificar requisitos en la fuente oficial. No se citan montos ni plazos de programas.
+37. **Dominio `qullqi-masi`**: web en `qullqi-masi.vercel.app` y API en `qullqi-masi.onrender.com` (servicio nuevo, porque Render no permite cambiar el subdominio). CORS acepta ambos dominios de la web.
+
 ## Pendiente o fuera de alcance
 - No hay despliegue verificado (ni Render ni Vercel): falta configurar las cuentas, las variables y hacer la prueba de humo con URL real.
 - Sin pruebas E2E en navegador real; las pruebas de UI cubren cliente API, privacidad, CSV y rendimiento.

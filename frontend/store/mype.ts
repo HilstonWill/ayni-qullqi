@@ -38,6 +38,11 @@ export interface Perfil {
   socios?: number | null;
   /** Meses de temporada alta, texto libre corto local (p. ej. «abril a setiembre»). */
   temporadaAlta?: string;
+  /** Meses de temporada alta (1 = enero … 12 = diciembre). */
+  mesesAlta?: number[];
+  /** Ventas de un mes de temporada alta / baja (S/). null = no sabe: se usa el mes normal. */
+  ventasAlta?: number | null;
+  ventasBaja?: number | null;
 }
 
 export interface Balance {
@@ -81,6 +86,8 @@ export interface MypeStore extends MypeDatos {
   setPersistirLocal: (v: boolean) => void;
   toggleFormalizacion: (id: string) => void;
   borrarTodo: () => void;
+  /** Reemplaza los datos con una copia cargada desde un archivo del propio usuario. */
+  cargarDatos: (d: Partial<MypeDatos>) => void;
 }
 
 export const ENTRADA_VACIA: EntradaMype = {
@@ -93,7 +100,7 @@ export const ENTRADA_VACIA: EntradaMype = {
 };
 
 const VACIO: MypeDatos = {
-  perfil: { nombreComercial: "", ubigeo: "080101", antiguedadAnios: null, trabajadores: null, ruc: "", objetivos: [], garante: null, socios: null, temporadaAlta: "" },
+  perfil: { nombreComercial: "", ubigeo: "080101", antiguedadAnios: null, trabajadores: null, ruc: "", objetivos: [], garante: null, socios: null, temporadaAlta: "", mesesAlta: [], ventasAlta: null, ventasBaja: null },
   entrada: ENTRADA_VACIA,
   riesgo: "el_nino",
   riesgosSensibles: [],
@@ -112,7 +119,7 @@ const VACIO: MypeDatos = {
 /** MYPE FICTICIA del modo demo (Sicuani, Canchis). No corresponde a ningún negocio real. */
 export const MYPE_DEMO: MypeDatos = {
   ...VACIO,
-  perfil: { nombreComercial: "Alpacas Ejemplo Sicuani (ficticio)", ubigeo: "080601", antiguedadAnios: 6, trabajadores: 2, ruc: "", objetivos: ["capital_trabajo"], garante: false, socios: 0, temporadaAlta: "abril a setiembre" },
+  perfil: { nombreComercial: "Alpacas Ejemplo Sicuani (ficticio)", ubigeo: "080601", antiguedadAnios: 6, trabajadores: 2, ruc: "", objetivos: ["capital_trabajo"], garante: false, socios: 0, temporadaAlta: "abril a setiembre", mesesAlta: [4, 5, 6, 7, 8, 9], ventasAlta: 6500, ventasBaja: 3500 },
   entrada: {
     sector: "alpaca_fibra",
     ventasMensuales: 5000,
@@ -164,6 +171,7 @@ function crearStore(nombre: string, inicial: MypeDatos, privado: boolean): UseBo
             formalizacionHecha: s.formalizacionHecha.includes(id) ? s.formalizacionHecha.filter((x) => x !== id) : [...s.formalizacionHecha, id],
           })),
         borrarTodo: () => set({ ...inicial, persistirLocal: false }),
+        cargarDatos: (d) => set((s) => ({ ...d, perfil: { ...s.perfil, ...(d.perfil ?? {}) }, entrada: { ...s.entrada, ...(d.entrada ?? {}) } })),
       }),
       {
         name: nombre,

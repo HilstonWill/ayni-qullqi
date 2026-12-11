@@ -28,7 +28,7 @@ const TEMAS = [
     p: [
       "Anote en qué meses vende más y en cuáles menos.",
       "En temporada alta, guarde una parte para pagar cuotas y gastos de los meses bajos.",
-      "Si pide un crédito, pida que las cuotas se ajusten a su temporada.",
+      "Si pide un crédito, pida que las cuotas se ajusten a su temporada: use «Calendario de pagos».",
     ],
   },
   {
@@ -36,6 +36,7 @@ const TEMAS = [
     p: [
       "No dependa de un solo proveedor: tenga al menos uno alterno y pruebe su calidad.",
       "Guarde un stock mínimo de materia prima antes de los meses de riesgo.",
+      "Antes de cambiar de proveedor, pida una muestra: la calidad del producto final (por ejemplo, del chocolate) puede cambiar.",
       "Si un pedido se puede atrasar, avise al cliente antes; así no pierde la confianza.",
     ],
   },
@@ -43,6 +44,7 @@ const TEMAS = [
     t: "Prepararse para la sequía y El Niño",
     p: [
       "Calcule cuánto le costaría un riego de emergencia o un transporte más caro.",
+      "Pregunte en su municipalidad o agencia agraria por proyectos de riego tecnificado o reservorios.",
       "Pregunte por seguros (agrario, multirriesgo) y lea qué NO cubren.",
       "Arme un plan simple: quién avisa a los clientes, qué gastos se postergan, de dónde sale el dinero.",
     ],
@@ -53,6 +55,31 @@ const TEMAS = [
       "Calcule el costo de cada producto: insumos + mano de obra + parte de los gastos fijos.",
       "Si sube el combustible o la materia prima, revise sus precios.",
       "Revise cada mes sus 3 gastos más grandes.",
+    ],
+  },
+  {
+    t: "Crecer: nuevos productos y servicios",
+    p: [
+      "Piense en el siguiente paso: de vender (comercio) a ofrecer un servicio, y de ahí a producir.",
+      "Ofrezca lo que ya sabe hacer como servicio: capacitaciones, mantenimiento, diseños a pedido.",
+      "Una emergencia también cambia lo que la gente necesita: pregunte a sus clientes qué buscan en esos meses.",
+    ],
+  },
+  {
+    t: "Usar el celular para su negocio",
+    p: [
+      "Empiece por una cosa: WhatsApp Business con catálogo, o anotar sus ventas en esta app.",
+      "Pida a un familiar joven o a su municipalidad una capacitación corta en redes sociales.",
+      "Cobre con billetera digital: le deja un historial que ayuda cuando pide un crédito.",
+    ],
+  },
+  {
+    t: "Apoyos y programas",
+    p: [
+      "PROCOMPITE: fondos concursables de gobiernos regionales y municipalidades para productores organizados. Pregunte cuándo abre la convocatoria.",
+      "COREMYPE (Consejo Regional de la MYPE): espacio para llevar los pedidos de las MYPE al Estado.",
+      "Muchos negocios no acceden a un apoyo solo por no enterarse: pregunte en su municipalidad y en su gremio.",
+      "Requisitos y fechas cambian: confírmelos siempre en la fuente oficial.",
     ],
   },
   {

@@ -11,12 +11,12 @@ La plataforma está pensada **para el empresario**: pocas secciones, lenguaje si
 | Sección (menú del empresario) | Rutas | Qué hace |
 | --- | --- | --- |
 | Mi negocio | `/mype`, `/mype/dashboard`, `/mype/diagnostico` | Resumen: cómo está el negocio, cuánto aguanta si pasa algo, cuánto puede pedir y qué hacer ahora |
-| Mis datos | `/mype/perfil`, `/mype/asistente` | Los 5 datos (con «no sé»), garante, socios, temporada alta; asistente tipo chat |
+| Mis datos | `/mype/perfil`, `/mype/asistente` | Los 5 datos (con «no sé»), garante, socios, copia de los datos en un archivo propio (exportar/importar); asistente tipo chat |
 | Mis cuentas | `/mype/ventas`, `/mype/gastos`, `/mype/balance` | Cuaderno de entradas y salidas, CSV, lo que tengo y lo que debo |
 | ¿Y si pasa algo? | `/mype/riesgos` | 17 riesgos (sequía, combustible, proveedor, turismo, problema familiar, robo, extorsión…) explicados en palabras; ajustes avanzados plegados |
-| Financiamiento | `/mype/financiamiento`, `/mype/seguros` | Cuánto puede pedir (S/ 300 a S/ 20 000), qué hacer si no puede pagar la cuota, simulador y opciones |
+| Financiamiento | `/mype/financiamiento`, `/mype/calendario`, `/mype/seguros` | Cuánto puede pedir (S/ 300 a S/ 20 000), calendario de pagos según temporada alta y baja, qué hacer si no puede pagar la cuota, seguros |
 | Mi carpeta | `/mype/pasaporte` | Lista de lo que pide el analista y PDF local |
-| Consejos | `/mype/asesoramiento`, `/mype/formalizacion` | Cuentas, marketing digital, temporada, proveedores, sequía, costos, créditos; formalización paso a paso |
+| Consejos | `/mype/asesoramiento`, `/mype/formalizacion` | Cuentas, marketing digital, temporada, proveedores, sequía y riego, costos, crecer, uso del celular, apoyos (PROCOMPITE, COREMYPE), créditos; formalización paso a paso |
 
 Vistas **para aliados** (`/aliados`): entidad financiera simulada (`/caja`), Estado (`/estado`), validación (`/validacion`), supuestos (`/supuestos`) y demostración (`/demo`).
 
@@ -75,6 +75,8 @@ Respuesta: `{ success: true, data, meta: { demo, methodologyVersion } }` o `{ su
 Seguridad: helmet, CORS con lista exacta de orígenes, límite de peticiones, cuerpo máximo 20 KB, logs sin cuerpo ni tokens.
 
 ## Despliegue
+
+**Producción actual:** web en https://qullqi-masi.vercel.app (Vercel, proyecto `ayni-qullqi`) y API en https://qullqi-masi.onrender.com/api/v1 (Render, servicio `qullqi-masi`). Ambas se despliegan solas desde `main`. Las direcciones anteriores (`ayni-qullqi.vercel.app`, `ayni-qullqi-api.onrender.com`) siguen activas.
 
 **No hay despliegue verificado todavía.** Pasos previstos:
 
