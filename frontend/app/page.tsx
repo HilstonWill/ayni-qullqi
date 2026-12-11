@@ -34,12 +34,18 @@ const NEGOCIOS = [
   },
 ];
 
-/** Siluetas de cerros para el fondo, en capas que se mueven a distinta velocidad. */
-function Cerros({ d, color }: { d: string; color: string }) {
+/** Foto de Machu Picchu de fondo, con parallax y un velo azul para que el texto blanco se lea. */
+function FondoMachuPicchu({ velocidad, relativo = false, posicion = "50% 40%" }: { velocidad: number; relativo?: boolean; posicion?: string }) {
   return (
-    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="h-full w-full" aria-hidden>
-      <path d={d} fill={color} />
-    </svg>
+    <>
+      <Parallax velocidad={velocidad} relativo={relativo} className="absolute inset-x-0 -top-[15%] h-[130%]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/fotos/paisaje.jpg" alt="" className="h-full w-full object-cover" style={{ objectPosition: posicion }} />
+      </Parallax>
+      <div className="absolute inset-0 bg-gradient-to-r from-andino-deep via-andino-deep/80 to-andino-deep/45" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-andino-deep to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-andino-deep/70 to-transparent" />
+    </>
   );
 }
 
@@ -57,18 +63,10 @@ export default function Inicio() {
       {/* ── Portada ─────────────────────────────────────────── */}
       <section className="relative isolate overflow-hidden bg-andino-deep text-white">
         <div className="pointer-events-none absolute inset-0 -z-10">
+          <FondoMachuPicchu velocidad={0.25} />
           <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-andino/40 blur-3xl" />
           <div className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-terracota/30 blur-3xl" />
           <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
-          <Parallax velocidad={0.12} className="absolute inset-x-0 bottom-0 h-56">
-            <Cerros d="M0 200 L160 120 L300 170 L470 70 L640 160 L820 90 L1000 170 L1180 100 L1440 180 L1440 320 L0 320Z" color="#1E3A8A" />
-          </Parallax>
-          <Parallax velocidad={0.22} className="absolute inset-x-0 -bottom-6 h-48">
-            <Cerros d="M0 240 Q240 150 480 220 T960 210 T1440 200 L1440 320 L0 320Z" color="#1a3170" />
-          </Parallax>
-          <Parallax velocidad={0.34} className="absolute inset-x-0 -bottom-10 h-36">
-            <Cerros d="M0 270 Q300 210 620 260 T1440 250 L1440 320 L0 320Z" color="#14234f" />
-          </Parallax>
         </div>
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-28 pt-14 sm:px-6 lg:min-h-[calc(100vh-88px)] lg:grid-cols-[1.02fr_1fr] lg:pb-36 lg:pt-10">
@@ -244,12 +242,7 @@ export default function Inicio() {
       {/* ── Cierre ──────────────────────────────────────────── */}
       <section className="relative isolate overflow-hidden bg-andino-deep text-white">
         <div className="pointer-events-none absolute inset-0 -z-10">
-          <Parallax velocidad={0.18} relativo className="absolute inset-x-0 -bottom-10 h-48">
-            <Cerros d="M0 200 L200 110 L380 170 L560 80 L760 160 L960 90 L1160 170 L1440 110 L1440 320 L0 320Z" color="#1E3A8A" />
-          </Parallax>
-          <Parallax velocidad={0.32} relativo className="absolute inset-x-0 -bottom-12 h-36">
-            <Cerros d="M0 260 Q360 200 720 250 T1440 240 L1440 320 L0 320Z" color="#14234f" />
-          </Parallax>
+          <FondoMachuPicchu velocidad={0.2} relativo posicion="50% 30%" />
         </div>
         <div className="mx-auto grid max-w-5xl gap-8 px-4 py-20 sm:px-6 md:grid-cols-[auto_1fr] md:items-center">
           <Aparecer>
