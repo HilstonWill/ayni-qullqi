@@ -71,7 +71,7 @@ export default function PerfilPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader escena="telar"
         vista="perfil"
         titulo="Mis datos"
         descripcion="Solo 5 preguntas. Si no sabe, marque «No sé»."

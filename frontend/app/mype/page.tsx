@@ -20,7 +20,7 @@ function Cuadro({ icono: I, etiqueta, valor, href, tono = "normal" }: { icono: t
   return (
     <Link
       href={href}
-      className="group flex items-center gap-4 rounded-2xl border border-linea bg-white p-5 shadow-panel transition hover:-translate-y-0.5 hover:border-andino hover:shadow-lg"
+      className="revelar group flex items-center gap-4 rounded-2xl border border-linea bg-white p-5 shadow-panel transition hover:-translate-y-0.5 hover:border-andino hover:shadow-lg"
     >
       <span
         className={cn(

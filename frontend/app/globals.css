@@ -125,3 +125,31 @@ details > summary::-webkit-details-marker {
     padding-bottom: 5rem;
   }
 }
+
+/* ── Efectos de las vistas ───────────────────────────────────────────────
+   Entrada suave al cambiar de página. */
+@keyframes entrar-pagina {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.entrar-pagina { animation: entrar-pagina 420ms cubic-bezier(.2,.8,.2,1) both; }
+
+/* Tarjetas que suben y se aclaran al entrar en pantalla. Va ligado al scroll (sin JavaScript),
+   así que se repite cada vez que la tarjeta vuelve a aparecer. Navegadores sin soporte: sin efecto. */
+@keyframes revelar {
+  from { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  .revelar {
+    animation: revelar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrar-pagina, .revelar { animation: none !important; }
+}
+@media print {
+  .entrar-pagina, .revelar { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

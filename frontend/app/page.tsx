@@ -171,7 +171,7 @@ export default function Inicio() {
                 <Aparecer retraso={i * 120}>
                   <article className="overflow-hidden rounded-3xl border border-linea bg-white shadow-panel transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                     <div className="relative aspect-[4/3]" style={{ perspective: "900px" }}>
-                      <Mosaico escena={escena} columnas={3} filas={3} alVer retraso={i * 150} redondeo="0" className="h-full w-full" />
+                      <Mosaico escena={escena} columnas={3} filas={3} retraso={i * 150} redondeo="0" className="h-full w-full" />
                     </div>
                     <div className="p-6">
                       <h3 className="font-display text-xl font-bold">{titulo}</h3>

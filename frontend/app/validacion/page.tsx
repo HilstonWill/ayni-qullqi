@@ -93,7 +93,7 @@ export default function ValidacionPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
-      <PageHeader
+      <PageHeader escena="alpaca"
         vista="validacion"
         titulo="Registro de validación"
         descripcion="Evidencia de la prueba con las MYPE de la mesa. Use un alias (sin nombres ni datos personales). Se guarda solo en este navegador y se exporta a CSV o PDF."

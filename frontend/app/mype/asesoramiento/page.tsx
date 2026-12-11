@@ -96,7 +96,7 @@ export default function AsesoramientoPage() {
   const ev = useEvaluacionMype();
   return (
     <>
-      <PageHeader
+      <PageHeader escena="cacao"
         vista="asesoramiento"
         titulo="Consejos para su negocio"
         descripcion="Primero, los de su caso."

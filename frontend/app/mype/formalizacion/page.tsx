@@ -18,7 +18,7 @@ export default function FormalizacionPage() {
   const toggle = useMype((s) => s.toggleFormalizacion);
   return (
     <>
-      <PageHeader
+      <PageHeader escena="telar"
         vista="formalizacion"
         titulo="Formalizarme paso a paso"
         descripcion="A su ritmo. Puede usar Ayni Qullqi aunque sea informal."

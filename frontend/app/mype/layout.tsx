@@ -1,5 +1,6 @@
 import { ModoBar } from "@/components/mype/ModoBar";
 import { MypeNav } from "@/components/mype/MypeNav";
+import { Transicion } from "@/components/Transicion";
 
 export default function MypeLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -8,7 +9,7 @@ export default function MypeLayout({ children }: { children: React.ReactNode }) 
         <ModoBar />
         <MypeNav />
       </div>
-      {children}
+      <Transicion seccion="mype">{children}</Transicion>
     </main>
   );
 }

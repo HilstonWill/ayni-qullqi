@@ -31,7 +31,7 @@ export default function PasaportePage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader escena="telar"
         vista="pasaporte"
         titulo="Mi carpeta para la entidad"
         descripcion="Un PDF para llevar a la caja o al banco."

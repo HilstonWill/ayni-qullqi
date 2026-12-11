@@ -34,7 +34,7 @@ export default function CalendarioPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader escena="alpaca"
         vista="calendario"
         titulo="Calendario de pagos"
         descripcion="¿Le alcanza cada mes para la cuota?"

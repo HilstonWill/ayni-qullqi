@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 export default function GastosPage() {
   return (
     <>
-      <PageHeader
+      <PageHeader escena="cacao"
         vista="gastos"
         titulo="Salidas (gastos)"
         descripcion="Anote cada pago."

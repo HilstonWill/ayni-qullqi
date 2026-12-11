@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Providers } from "@/components/Providers";
+import { Transicion } from "@/components/Transicion";
 import { TopBar } from "@/components/TopBar";
 import "./globals.css";
 
@@ -29,7 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col font-sans">
         <TopBar />
         <div className="flex-1">
-          <Providers>{children}</Providers>
+          <Providers>
+            <Transicion seccion="general">{children}</Transicion>
+          </Providers>
         </div>
         <Footer />
       </body>

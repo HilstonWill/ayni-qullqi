@@ -56,7 +56,7 @@ export default function SupuestosPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8">
-      <PageHeader
+      <PageHeader escena="andes"
         vista="supuestos"
         titulo="Supuestos y metodología"
         descripcion={`Parámetros editables solo durante esta sesión del navegador. Son supuestos de demostración, no pronósticos ni criterios bancarios oficiales. Metodología v${METHODOLOGY_VERSION}.`}

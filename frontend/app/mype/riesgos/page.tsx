@@ -105,7 +105,7 @@ export default function RiesgosPage() {
   if (!ev.escenarios) {
     return (
       <>
-        <PageHeader vista="riesgos" titulo="¿Y si pasa algo?" />
+        <PageHeader escena="andes" vista="riesgos" titulo="¿Y si pasa algo?" />
         <Card>
           <CardContent className="p-6">Primero complete sus 5 datos en «Mis datos».</CardContent>
         </Card>
@@ -126,7 +126,7 @@ export default function RiesgosPage() {
 
   return (
     <>
-      <PageHeader vista="riesgos" titulo="¿Y si pasa algo?" descripcion="Toque lo que le preocupa." />
+      <PageHeader escena="andes" vista="riesgos" titulo="¿Y si pasa algo?" descripcion="Toque lo que le preocupa." />
 
       <section className="grid gap-3" data-guia="riesgos">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">

@@ -28,13 +28,11 @@ const azar = (i: number, k: number) => {
 
 /**
  * Dibuja una escena partida en `columnas × filas` fragmentos que llegan desde el fondo y se unen.
- * `alVer`: se arma al entrar en pantalla (si no, al cargar).
  */
 export function Mosaico({
   escena,
   columnas = 4,
   filas = 4,
-  alVer = false,
   retraso = 0,
   className,
   redondeo = "1.5rem",
@@ -42,7 +40,6 @@ export function Mosaico({
   escena: NombreEscena;
   columnas?: number;
   filas?: number;
-  alVer?: boolean;
   retraso?: number;
   className?: string;
   redondeo?: string;
@@ -65,36 +62,33 @@ export function Mosaico({
     }
     const el = ref.current;
     if (!el) return;
+    // Se arma cada vez que entra en pantalla y se vuelve a dispersar al salir: así el efecto se repite al regresar.
     let t1: number | undefined;
     let t2: number | undefined;
-    const armar = () => {
-      t1 = window.setTimeout(() => setUnido(true), retraso + 60);
-      t2 = window.setTimeout(() => setCompleto(true), retraso + 60 + duracion + total * paso);
-    };
-    if (!alVer) {
-      armar();
-    } else {
-      const io = new IntersectionObserver(
-        (entradas) => {
-          if (entradas.some((x) => x.isIntersecting)) {
-            armar();
-            io.disconnect();
-          }
-        },
-        { threshold: 0.25 },
-      );
-      io.observe(el);
-      return () => {
-        io.disconnect();
-        window.clearTimeout(t1);
-        window.clearTimeout(t2);
-      };
-    }
-    return () => {
+    const limpiar = () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };
-  }, [alVer, reducido, retraso, total]);
+    const io = new IntersectionObserver(
+      (entradas) => {
+        const e = entradas[entradas.length - 1]!;
+        limpiar();
+        if (e.isIntersecting) {
+          t1 = window.setTimeout(() => setUnido(true), retraso + 60);
+          t2 = window.setTimeout(() => setCompleto(true), retraso + 60 + duracion + total * paso);
+        } else {
+          setCompleto(false);
+          setUnido(false);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      limpiar();
+    };
+  }, [reducido, retraso, total]);
 
   // Orden de llegada: del centro hacia afuera.
   const orden = Array.from({ length: total }, (_, i) => i).sort((a, b) => {
@@ -220,7 +214,8 @@ export function Aparecer({ children, retraso = 0, className }: { children: React
     if (reducido) return setVisto(true);
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && (setVisto(true), io.disconnect()), { threshold: 0.2 });
+    // Se reinicia al salir de pantalla para repetir la animación al volver.
+    const io = new IntersectionObserver((e) => setVisto(e[e.length - 1]!.isIntersecting), { threshold: 0.12 });
     io.observe(el);
     return () => io.disconnect();
   }, [reducido]);

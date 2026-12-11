@@ -51,7 +51,7 @@ export default function FinanciamientoPage() {
   );
   return (
     <>
-      <PageHeader
+      <PageHeader escena="andes"
         vista="financiamiento"
         titulo="¿Cuánto puedo pedir?"
         descripcion={`Una cuota que pueda pagar aunque le vaya mal (de S/ ${s.montoMinimo.toLocaleString("es-PE")} a S/ ${s.topeMaximo.toLocaleString("es-PE")}). Es una simulación.`}

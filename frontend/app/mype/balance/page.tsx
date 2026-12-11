@@ -31,7 +31,7 @@ export default function BalancePage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader escena="alpaca"
         vista="balance"
         titulo="Lo que tengo y lo que debo"
         descripcion="Lo que gana y lo que vale su negocio."

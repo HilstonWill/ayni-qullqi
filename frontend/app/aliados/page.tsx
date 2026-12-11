@@ -13,7 +13,7 @@ const VISTAS = [
 export default function AliadosPage() {
   return (
     <main className="mx-auto max-w-5xl px-3 py-8 sm:px-6">
-      <PageHeader
+      <PageHeader escena="andes"
         vista="aliados"
         titulo="Para aliados"
         descripcion="Vistas para entidades financieras, gobierno, jurado y el equipo. El empresario no necesita entrar aquí."

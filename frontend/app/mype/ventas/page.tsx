@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 export default function VentasPage() {
   return (
     <>
-      <PageHeader
+      <PageHeader escena="cacao"
         vista="ventas"
         titulo="Entradas (ventas)"
         descripcion="Anote cada venta."

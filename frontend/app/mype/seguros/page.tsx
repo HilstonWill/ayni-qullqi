@@ -12,7 +12,7 @@ export default function SegurosPage() {
   const orden = [...SEGUROS].sort((a, b) => Number(b.riesgos.includes(riesgo) || b.sectores.includes(sector)) - Number(a.riesgos.includes(riesgo) || a.sectores.includes(sector)));
   return (
     <>
-      <PageHeader
+      <PageHeader escena="andes"
         vista="seguros"
         titulo="Seguros: qué preguntar"
         descripcion="Pregunte qué NO cubre. Aquí no se venden seguros."
