@@ -95,6 +95,23 @@ El plan gratuito de Render se suspende sin tráfico: la primera petición puede 
 5. **Pasaporte** (20 s): PDF generado en el navegador.
 6. **Entidad y Estado** (40 s): cartera ficticia, preaprobación bloqueada si el severo es deficitario, indicadores agregados.
 
+## Declaración de uso de IA generativa
+
+El equipo usó IA generativa como herramienta de apoyo durante el desarrollo:
+
+| Herramienta | Para qué se usó |
+|---|---|
+| **Claude Code** (Anthropic, modelo Claude Opus) | Escribir y revisar el código (motor financiero, API, interfaz), las pruebas automáticas y la documentación (este README, `DECISIONES.md`, guía e informe); proponer textos simples para la interfaz; configurar el despliegue en Vercel y Render. |
+| **ChatGPT** (OpenAI) | Ordenar las notas de las reuniones con los empresarios. *(El equipo debe confirmar o completar este uso.)* |
+
+Qué **no** hizo la IA:
+
+- **Los datos de los casos** (taller de telares, cacao y chocolate) vienen de las conversaciones del equipo con los empresarios. Los montos que ellos no dieron están marcados en la plataforma como «estimado».
+- **Las decisiones del producto** las tomó el equipo: qué problema resolver, las reglas (no recomendar crédito si el escenario severo no alcanza) y qué datos pedir.
+- **La plataforma no usa IA al funcionar.** El chat del empresario sigue un guion fijo y todos los cálculos son fórmulas del motor financiero, verificadas con pruebas. Ningún dato del usuario se envía a un servicio de IA.
+
+Todo lo generado con IA fue revisado y probado por el equipo, que es responsable del resultado. Las fotos de la portada son de terceros y su licencia está pendiente de confirmar.
+
 ## Datos y licencias
 
 - Límites distritales: GeoJSON de Cusco bajo licencia MPL-2.0; procedencia en `frontend/public/geo/FUENTE.md`.

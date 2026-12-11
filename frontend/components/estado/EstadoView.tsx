@@ -28,7 +28,8 @@ function colorEscala(v: number | null, max: number) {
   return ESCALA[Math.min(ESCALA.length - 1, Math.floor((v / max) * (ESCALA.length - 1) + 0.0001))]!;
 }
 
-export function EstadoView({ altoMapa = 540, compacto = false }: { altoMapa?: number; compacto?: boolean }) {
+/** `soloMapa`: muestra solo el mapa (portada y «Para aliados»). El mapa va siempre primero: es lo que más se entiende de un vistazo. */
+export function EstadoView({ altoMapa = 540, compacto = false, soloMapa = false }: { altoMapa?: number; compacto?: boolean; soloMapa?: boolean }) {
   const { ind, origen } = useIndicadoresEstado();
   const [capa, setCapa] = useState<Capa>("alerta");
   const [provincia, setProvincia] = useState<string>("");
@@ -62,11 +63,11 @@ export function EstadoView({ altoMapa = 540, compacto = false }: { altoMapa?: nu
 
   return (
     <div className="grid gap-5">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-tinta-suave">
+      <div className={cn("order-3 flex flex-wrap items-center gap-2 text-xs text-tinta-suave", soloMapa && "hidden")}>
         <OrigenBadge origen={origen} />
         <span>{ind.nota}</span>
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6" data-guia="kpis">
+      <div className={cn("order-2 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6", soloMapa && "hidden")} data-guia="kpis">
         <Kpi label="MYPE (cartera ficticia)" valor={ind.total} icono={<ClipboardCheck />} pie={`${ind.diagnosticadas} con diagnóstico completo`} />
         <Kpi label="En distritos con alerta" valor={ind.enRiesgo} tono="rojo" icono={<AlertTriangle />} pie="Alerta ámbar o roja (ficticia)" />
         <Kpi label="Déficit en severo" valor={ind.conDeficitSevero} tono="rojo" icono={<TrendingDown />} />
@@ -83,7 +84,7 @@ export function EstadoView({ altoMapa = 540, compacto = false }: { altoMapa?: nu
           pie={ind.cobertura === null ? "Sin MYPE en riesgo" : pct(ind.cobertura)}
         />
       </div>
-      <div className={cn("grid gap-5", !compacto && "lg:grid-cols-[1fr_320px]")}>
+      <div className={cn("order-1 grid gap-5", !compacto && "lg:grid-cols-[1fr_320px]")}>
         <Card>
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
             <div>

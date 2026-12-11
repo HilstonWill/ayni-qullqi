@@ -1,4 +1,5 @@
 import { AnioTelares } from "@/components/inicio/AnioTelares";
+import { MapaPortada } from "@/components/inicio/MapaPortada";
 import { ArrowRight, FileText, HandCoins, Lock, NotebookPen, Play, ShieldCheck, Sparkles, XCircle, Zap } from "lucide-react";
 import Link from "next/link";
 import { Aparecer, Inclinacion, Mosaico, Parallax } from "@/components/inicio/Efectos";
@@ -149,6 +150,25 @@ export default function Inicio() {
             </Inclinacion>
             <p className="mt-16 text-center text-xs text-white/50">Caso real de un taller de telares, sin nombre. Algunos montos son estimados.</p>
           </Parallax>
+        </div>
+      </section>
+
+      {/* ── Mapa de Cusco: lo primero después de la presentación ─────────── */}
+      <section className="relative bg-andino-deep text-white">
+        <div className="mx-auto max-w-6xl px-4 pb-16 pt-4 sm:px-6">
+          <Aparecer className="mb-8 text-center">
+            <div className="text-sm font-semibold uppercase tracking-wider text-sky-300">Mapa de Cusco</div>
+            <h2 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-tight">¿Hay alerta en su distrito?</h2>
+            <p className="mt-2 text-lg text-white/70">Toque su distrito. Colores de ejemplo para la demostración.</p>
+          </Aparecer>
+          <div className="overflow-hidden rounded-3xl bg-white p-2 text-tinta shadow-2xl sm:p-3" data-guia="mapa-inicio">
+            <MapaPortada />
+          </div>
+          <div className="mt-5 text-center">
+            <Link href="/estado" className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold text-andino-deep hover:bg-white/90">
+              Ver el mapa completo →
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -45,6 +45,7 @@ export const GUIAS: Record<VistaId, Guia> = {
     intro: "Le decimos cuánto aguanta su negocio si pasa algo y cuánto puede pedir. Este recorrido dura 30 segundos.",
     pasos: [
       { id: "hero", titulo: "Empiece aquí", texto: "Toque «Empezar con mi negocio» o mire primero el ejemplo." },
+      { id: "mapa-inicio", titulo: "El mapa de Cusco", texto: "Vea el color de su distrito. Toque uno para ver el detalle." },
       { id: "anio", titulo: "Un año en un minuto", texto: "Pulse «Reproducir» o toque un mes: vea cómo cambia el dinero del taller." },
       { id: "negocios", titulo: "Negocios como el suyo", texto: "Cacao, telares y más: cada uno con sus propios golpes." },
       { id: "como", titulo: "4 pasos", texto: "Así funciona, desde su celular." },

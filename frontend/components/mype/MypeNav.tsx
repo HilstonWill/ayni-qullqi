@@ -123,7 +123,8 @@ export function MypeNav() {
         })}
       </nav>
       {grupo.rutas.length > 1 && (
-        <nav aria-label={`Páginas de ${grupo.label}`} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        <nav aria-label={`Páginas de ${grupo.label}`} className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1">
+          <span className="shrink-0 text-[13px] font-semibold text-tinta-tenue">En {grupo.label}:</span>
           {grupo.rutas.map((r) => {
             const on = activa(path, r.href);
             return (

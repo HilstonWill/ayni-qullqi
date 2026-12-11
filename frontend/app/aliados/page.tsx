@@ -1,5 +1,6 @@
 import { Building2, ClipboardCheck, Landmark, Play, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
+import { EstadoView } from "@/components/estado/EstadoView";
 import { PageHeader } from "@/components/PageHeader";
 
 const VISTAS = [
@@ -16,8 +17,14 @@ export default function AliadosPage() {
       <PageHeader escena="andes"
         vista="aliados"
         titulo="Para aliados"
-        descripcion="Vistas para entidades financieras, gobierno, jurado y el equipo. El empresario no necesita entrar aquí."
+        descripcion="Para entidades, gobierno, jurado y equipo."
       />
+      <section className="mb-6">
+        <EstadoView compacto soloMapa altoMapa={440} />
+        <Link href="/estado" className="mt-3 inline-flex min-h-11 items-center rounded-full bg-andino px-5 font-semibold text-white hover:bg-andino-dark">
+          Ver el mapa completo →
+        </Link>
+      </section>
       <div className="grid gap-4 sm:grid-cols-2">
         {VISTAS.map(({ href, icono: I, titulo, texto }) => (
           <Link key={href} href={href} className="flex gap-4 rounded-2xl border border-linea bg-white p-5 shadow-panel transition hover:border-andino/50 hover:shadow-alza">
