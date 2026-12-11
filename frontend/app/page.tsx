@@ -1,59 +1,252 @@
-import { ArrowRight, FileText, HandCoins, Lock, NotebookPen, Play, Zap } from "lucide-react";
+import { ArrowRight, FileText, HandCoins, Lock, NotebookPen, Play, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import Link from "next/link";
+import { Aparecer, Inclinacion, Mosaico, Parallax } from "@/components/inicio/Efectos";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const PASOS = [
   { icono: NotebookPen, titulo: "Cuente sus números", texto: "Cuánto vende, cuánto gasta y cuánto tiene guardado. 5 preguntas, sin papeles." },
   { icono: Zap, titulo: "Vea qué pasaría", texto: "Si llega una sequía, sube el combustible, falta un proveedor o baja el turismo." },
-  { icono: HandCoins, titulo: "Sepa cuánto puede pedir", texto: "Un monto y una cuota que pueda pagar incluso si le va mal. O qué hacer si hoy no conviene." },
+  { icono: HandCoins, titulo: "Sepa cuánto puede pedir", texto: "Un monto y una cuota que pueda pagar incluso si le va mal, y en qué meses le conviene." },
   { icono: FileText, titulo: "Lleve su carpeta", texto: "Un PDF ordenado para conversar con la caja, banco o cooperativa." },
 ];
 
+const NEGOCIOS = [
+  {
+    escena: "cacao" as const,
+    titulo: "Cacao y chocolate",
+    texto: "Sequías más largas, riego de emergencia y depender de un solo proveedor de cacao.",
+    velocidad: 0.05,
+  },
+  {
+    escena: "telar" as const,
+    titulo: "Textiles y telares",
+    texto: "El turismo como cliente principal y una temporada alta que dura pocos meses.",
+    velocidad: -0.03,
+  },
+  {
+    escena: "alpaca" as const,
+    titulo: "Alpaca, comercio y servicios",
+    texto: "Heladas, caída de ventas, robo o extorsión, y cuotas que no esperan.",
+    velocidad: 0.07,
+  },
+];
+
+/** Siluetas de cerros para el fondo, en capas que se mueven a distinta velocidad. */
+function Cerros({ d, color }: { d: string; color: string }) {
+  return (
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="h-full w-full" aria-hidden>
+      <path d={d} fill={color} />
+    </svg>
+  );
+}
+
+function Tarjeta({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div className={cn("rounded-2xl border border-white/60 bg-white/95 px-4 py-3 text-tinta shadow-[0_18px_40px_-12px_rgba(15,23,42,0.45)] backdrop-blur", className)}>
+      {children}
+    </div>
+  );
+}
+
 export default function Inicio() {
   return (
-    <main>
-      <section className="bg-andino-deep text-white">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-24">
-          <h1 className="font-display text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.08]">¿Cuánto aguanta su negocio si pasa algo?</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
-            Ayni Qullqi le ayuda a ordenar sus números, prepararse para la sequía y otros problemas, y saber cuánto financiamiento puede pagar. Gratis, simple
-            y sin enviar sus datos a nadie.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/mype" className={cn(buttonVariants({ size: "lg" }), "bg-white text-andino-deep hover:bg-white/90")}>
-              Empezar con mi negocio <ArrowRight />
-            </Link>
-            <Link href="/demo" className={cn(buttonVariants({ size: "lg", variant: "acento" }))}>
-              <Play /> Ver demostración
-            </Link>
+    <main className="overflow-x-clip">
+      {/* ── Portada ─────────────────────────────────────────── */}
+      <section className="relative isolate overflow-hidden bg-andino-deep text-white">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-andino/40 blur-3xl" />
+          <div className="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-terracota/30 blur-3xl" />
+          <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+          <Parallax velocidad={0.12} className="absolute inset-x-0 bottom-0 h-56">
+            <Cerros d="M0 200 L160 120 L300 170 L470 70 L640 160 L820 90 L1000 170 L1180 100 L1440 180 L1440 320 L0 320Z" color="#1E3A8A" />
+          </Parallax>
+          <Parallax velocidad={0.22} className="absolute inset-x-0 -bottom-6 h-48">
+            <Cerros d="M0 240 Q240 150 480 220 T960 210 T1440 200 L1440 320 L0 320Z" color="#1a3170" />
+          </Parallax>
+          <Parallax velocidad={0.34} className="absolute inset-x-0 -bottom-10 h-36">
+            <Cerros d="M0 270 Q300 210 620 260 T1440 250 L1440 320 L0 320Z" color="#14234f" />
+          </Parallax>
+        </div>
+
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-28 pt-14 sm:px-6 lg:min-h-[calc(100vh-88px)] lg:grid-cols-[1.02fr_1fr] lg:pb-36 lg:pt-10">
+          <div>
+            <Aparecer>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-medium text-white/90">
+                <Sparkles className="h-4 w-4 text-[#FDE68A]" /> Finanzas para la micro y pequeña empresa de Cusco
+              </span>
+            </Aparecer>
+            <Aparecer retraso={120}>
+              <h1 className="mt-5 font-display text-[clamp(2.4rem,5.2vw,4.2rem)] font-bold leading-[1.04] tracking-tight">
+                ¿Cuánto aguanta su negocio{" "}
+                <span className="bg-gradient-to-r from-[#93C5FD] via-white to-[#5EEAD4] bg-clip-text text-transparent">si pasa algo?</span>
+              </h1>
+            </Aparecer>
+            <Aparecer retraso={240}>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
+                Ordene sus números, vea qué pasaría con una sequía, una helada o una mala temporada, y sepa cuánto financiamiento puede pagar. Gratis, simple y
+                sin enviar sus datos a nadie.
+              </p>
+            </Aparecer>
+            <Aparecer retraso={360}>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/mype" className={cn(buttonVariants({ size: "lg" }), "bg-white text-andino-deep shadow-lg hover:bg-white/90")}>
+                  Empezar con mi negocio <ArrowRight />
+                </Link>
+                <Link href="/demo" className={cn(buttonVariants({ size: "lg", variant: "acento" }), "shadow-lg")}>
+                  <Play /> Ver demostración
+                </Link>
+              </div>
+            </Aparecer>
+            <Aparecer retraso={480}>
+              <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
+                {[
+                  ["5", "preguntas para empezar"],
+                  ["17", "riesgos para probar"],
+                  ["0", "datos enviados a internet"],
+                ].map(([n, t]) => (
+                  <div key={t}>
+                    <dt className="sr-only">{t}</dt>
+                    <dd className="font-display text-3xl font-bold">{n}</dd>
+                    <dd className="text-sm leading-snug text-white/65">{t}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Aparecer>
+          </div>
+
+          <Parallax velocidad={-0.08}>
+            <Inclinacion className="relative mx-auto aspect-[5/4] w-full max-w-[560px]" maximo={9}>
+              <div className="absolute inset-4 rounded-[1.5rem] bg-black/40 blur-2xl" style={{ transform: "translateZ(-80px)" }} />
+              <Mosaico escena="andes" columnas={5} filas={4} className="h-full w-full" retraso={200} />
+              <div className="absolute -left-3 top-8 sm:-left-10" style={{ transform: "translateZ(90px)" }}>
+                <Aparecer retraso={1900}>
+                  <Tarjeta className="flex items-center gap-3">
+                    <span className="relative flex h-3 w-3">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-semaforo-ambar opacity-60" />
+                      <span className="relative inline-flex h-3 w-3 rounded-full bg-semaforo-ambar" />
+                    </span>
+                    <div>
+                      <div className="text-xs text-tinta-suave">Semáforo</div>
+                      <div className="font-semibold">Necesita atención</div>
+                    </div>
+                  </Tarjeta>
+                </Aparecer>
+              </div>
+              <div className="absolute -right-3 top-[42%] sm:-right-8" style={{ transform: "translateZ(130px)" }}>
+                <Aparecer retraso={2150}>
+                  <Tarjeta>
+                    <div className="text-xs text-tinta-suave">Si llega El Niño (fuerte)</div>
+                    <div className="flex items-center gap-1.5 font-semibold">
+                      <ShieldCheck className="h-4 w-4 text-semaforo-verde" /> Su caja aguanta
+                    </div>
+                  </Tarjeta>
+                </Aparecer>
+              </div>
+              <div className="absolute -bottom-6 left-6 sm:left-10" style={{ transform: "translateZ(110px)" }}>
+                <Aparecer retraso={2400}>
+                  <Tarjeta>
+                    <div className="text-xs text-tinta-suave">Puede pedir hasta</div>
+                    <div className="font-display text-2xl font-bold text-andino-dark">S/ 1,900</div>
+                    <div className="text-xs text-tinta-suave">cuota de S/ 223 · 12 meses</div>
+                  </Tarjeta>
+                </Aparecer>
+              </div>
+            </Inclinacion>
+            <p className="mt-16 text-center text-xs text-white/50">Resultados de un negocio de ejemplo (ficticio).</p>
+          </Parallax>
+        </div>
+      </section>
+
+      {/* ── Para quién ──────────────────────────────────────── */}
+      <section className="relative bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+          <Aparecer className="mx-auto max-w-2xl text-center">
+            <div className="text-sm font-semibold uppercase tracking-wider text-terracota">Pensado para negocios como el suyo</div>
+            <h2 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-tight">Cada negocio tiene sus propios golpes</h2>
+            <p className="mt-3 text-lg text-tinta-suave">Elija el problema que le preocupa y vea, en palabras simples, cómo quedaría su dinero.</p>
+          </Aparecer>
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {NEGOCIOS.map(({ escena, titulo, texto, velocidad }, i) => (
+              <Parallax key={titulo} velocidad={velocidad} relativo>
+                <Aparecer retraso={i * 120}>
+                  <article className="overflow-hidden rounded-3xl border border-linea bg-white shadow-panel transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    <div className="relative aspect-[4/3]" style={{ perspective: "900px" }}>
+                      <Mosaico escena={escena} columnas={3} filas={3} alVer retraso={i * 150} redondeo="0" className="h-full w-full" />
+                    </div>
+                    <div className="p-6">
+                      <h3 className="font-display text-xl font-bold">{titulo}</h3>
+                      <p className="mt-1.5 text-tinta-suave">{texto}</p>
+                    </div>
+                  </article>
+                </Aparecer>
+              </Parallax>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-center font-display text-3xl font-bold">Cómo funciona</h2>
-        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {PASOS.map(({ icono: I, titulo, texto }, i) => (
-            <li key={titulo} className="text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-andino text-white">
-                <I className="h-6 w-6" />
-              </span>
-              <div className="mt-3 text-sm font-semibold text-terracota">Paso {i + 1}</div>
-              <h3 className="font-display text-xl font-bold">{titulo}</h3>
-              <p className="mt-1 text-tinta-suave">{texto}</p>
-            </li>
-          ))}
-        </ol>
+      {/* ── Cómo funciona ───────────────────────────────────── */}
+      <section className="bg-andino-wash">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <Aparecer className="text-center">
+            <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold">Cómo funciona</h2>
+            <p className="mt-2 text-lg text-tinta-suave">Cuatro pasos, desde su celular.</p>
+          </Aparecer>
+          <div className="relative mt-14">
+            <div className="absolute left-[12%] right-[12%] top-7 hidden h-0.5 bg-gradient-to-r from-andino/0 via-andino/40 to-andino/0 lg:block" aria-hidden />
+            <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {PASOS.map(({ icono: I, titulo, texto }, i) => (
+                <li key={titulo}>
+                  <Aparecer retraso={i * 140} className="relative text-center">
+                    <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-andino text-white shadow-lg shadow-andino/30">
+                      <I className="h-6 w-6" />
+                    </span>
+                    <div className="mt-4 text-sm font-semibold text-terracota">Paso {i + 1}</div>
+                    <h3 className="font-display text-xl font-bold">{titulo}</h3>
+                    <p className="mt-1 text-tinta-suave">{texto}</p>
+                  </Aparecer>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
-      <section className="bg-arena">
-        <div className="mx-auto flex max-w-4xl items-start gap-4 px-4 py-10 sm:px-6">
-          <Lock className="h-8 w-8 shrink-0 text-andino" />
-          <p className="text-tinta-suave">
-            <b className="text-tinta">Sus datos son suyos.</b> Los cálculos se hacen en su celular o computadora; no se envían a ningún servidor. Sirve para negocios
-            formales e informales. Es una versión de demostración: no otorga créditos ni vende seguros.
-          </p>
+      {/* ── Cierre ──────────────────────────────────────────── */}
+      <section className="relative isolate overflow-hidden bg-andino-deep text-white">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <Parallax velocidad={0.18} relativo className="absolute inset-x-0 -bottom-10 h-48">
+            <Cerros d="M0 200 L200 110 L380 170 L560 80 L760 160 L960 90 L1160 170 L1440 110 L1440 320 L0 320Z" color="#1E3A8A" />
+          </Parallax>
+          <Parallax velocidad={0.32} relativo className="absolute inset-x-0 -bottom-12 h-36">
+            <Cerros d="M0 260 Q360 200 720 250 T1440 240 L1440 320 L0 320Z" color="#14234f" />
+          </Parallax>
+        </div>
+        <div className="mx-auto grid max-w-5xl gap-8 px-4 py-20 sm:px-6 md:grid-cols-[auto_1fr] md:items-center">
+          <Aparecer>
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
+              <Lock className="h-8 w-8" />
+            </span>
+          </Aparecer>
+          <Aparecer retraso={120}>
+            <h2 className="font-display text-3xl font-bold">Sus datos son suyos</h2>
+            <p className="mt-2 max-w-2xl text-lg text-white/75">
+              Los cálculos se hacen en su celular o computadora; no se envían a ningún servidor. Sirve para negocios formales e informales. Es una versión de
+              demostración: no otorga créditos ni vende seguros.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/mype" className={cn(buttonVariants({ size: "lg" }), "bg-white text-andino-deep hover:bg-white/90")}>
+                Empezar ahora <ArrowRight />
+              </Link>
+              <Link
+                href="/aliados"
+                className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white")}
+              >
+                Soy entidad o institución
+              </Link>
+            </div>
+          </Aparecer>
         </div>
       </section>
     </main>

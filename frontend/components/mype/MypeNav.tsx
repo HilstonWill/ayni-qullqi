@@ -1,5 +1,5 @@
 "use client";
-import { BookOpen, FolderOpen, HandCoins, Home, NotebookPen, UserRound, Zap } from "lucide-react";
+import { BookOpen, HandCoins, Home, NotebookPen, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,42 +15,42 @@ interface Grupo {
 
 export const GRUPOS_MYPE: Grupo[] = [
   {
-    label: "Mi negocio",
+    label: "Inicio",
     icono: Home,
     rutas: [
       { href: "/mype", label: "Resumen" },
       { href: "/mype/dashboard", label: "Gráficos" },
-      { href: "/mype/diagnostico", label: "Semáforo explicado" },
+      { href: "/mype/diagnostico", label: "Por qué este color" },
     ],
   },
   {
-    label: "Mis datos",
-    icono: UserRound,
-    rutas: [
-      { href: "/mype/perfil", label: "Mis datos" },
-      { href: "/mype/asistente", label: "Asistente (chat)" },
-    ],
-  },
-  {
-    label: "Mis cuentas",
+    label: "Mis números",
     icono: NotebookPen,
     rutas: [
-      { href: "/mype/ventas", label: "Entradas (ventas)" },
-      { href: "/mype/gastos", label: "Salidas (gastos)" },
-      { href: "/mype/balance", label: "Lo que tengo y lo que debo" },
+      { href: "/mype/perfil", label: "Mis datos" },
+      { href: "/mype/asistente", label: "Chat" },
+      { href: "/mype/ventas", label: "Ventas" },
+      { href: "/mype/gastos", label: "Gastos" },
+      { href: "/mype/balance", label: "Lo que tengo" },
     ],
   },
-  { label: "¿Y si pasa algo?", icono: Zap, rutas: [{ href: "/mype/riesgos", label: "Riesgos" }] },
   {
-    label: "Financiamiento",
-    icono: HandCoins,
+    label: "Si pasa algo",
+    icono: Zap,
     rutas: [
-      { href: "/mype/financiamiento", label: "Cuánto puedo pedir" },
-      { href: "/mype/calendario", label: "Calendario de pagos" },
+      { href: "/mype/riesgos", label: "Problemas" },
       { href: "/mype/seguros", label: "Seguros" },
     ],
   },
-  { label: "Mi carpeta", icono: FolderOpen, rutas: [{ href: "/mype/pasaporte", label: "Mi carpeta" }] },
+  {
+    label: "Préstamo",
+    icono: HandCoins,
+    rutas: [
+      { href: "/mype/financiamiento", label: "Cuánto pedir" },
+      { href: "/mype/calendario", label: "Calendario" },
+      { href: "/mype/pasaporte", label: "Mi carpeta" },
+    ],
+  },
   {
     label: "Consejos",
     icono: BookOpen,
@@ -78,7 +78,7 @@ export function MypeNav() {
   }, [grupo]);
   return (
     <div className="grid gap-2 print:hidden">
-      <nav aria-label="Secciones" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" data-guia="secciones">
+      <nav aria-label="Secciones" className="-mx-1 hidden gap-1 overflow-x-auto px-1 pb-1 sm:flex" data-guia="secciones">
         {GRUPOS_MYPE.map((g) => {
           const on = g === grupo;
           const I = g.icono;
@@ -99,8 +99,30 @@ export function MypeNav() {
           );
         })}
       </nav>
+      <nav
+        aria-label="Secciones"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-linea bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur sm:hidden"
+      >
+        {GRUPOS_MYPE.map((g) => {
+          const on = g === grupo;
+          const I = g.icono;
+          return (
+            <Link
+              key={g.label}
+              href={g.rutas[0]!.href}
+              aria-current={on ? "page" : undefined}
+              className={cn("flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold leading-none", on ? "text-andino" : "text-tinta-suave")}
+            >
+              <span className={cn("flex h-8 w-12 items-center justify-center rounded-full transition", on && "bg-andino-light")}>
+                <I className="h-6 w-6" aria-hidden />
+              </span>
+              {g.label}
+            </Link>
+          );
+        })}
+      </nav>
       {grupo.rutas.length > 1 && (
-        <nav aria-label={`Páginas de ${grupo.label}`} className="-mx-1 flex gap-1 overflow-x-auto border-b border-linea px-1">
+        <nav aria-label={`Páginas de ${grupo.label}`} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
           {grupo.rutas.map((r) => {
             const on = activa(path, r.href);
             return (
@@ -108,7 +130,10 @@ export function MypeNav() {
                 key={r.href}
                 href={r.href}
                 aria-current={on ? "page" : undefined}
-                className={cn("-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium", on ? "border-andino text-andino-dark" : "border-transparent text-tinta-suave hover:text-tinta")}
+                className={cn(
+                  "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[15px] font-semibold transition",
+                  on ? "border-andino bg-andino-light text-andino-dark" : "border-linea bg-white text-tinta-suave hover:text-tinta",
+                )}
               >
                 {r.label}
               </Link>

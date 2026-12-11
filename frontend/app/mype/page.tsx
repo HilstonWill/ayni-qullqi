@@ -1,31 +1,41 @@
 "use client";
-import { soles, textoMeses } from "@ayni/financial-engine";
-import { ArrowRight, CalendarClock, HandCoins, MessageCircle, PiggyBank, Zap } from "lucide-react";
+import { soles } from "@ayni/financial-engine";
+import { AlertTriangle, ArrowRight, CheckCircle2, Circle, HandCoins, MessageCircle, PiggyBank, ShieldCheck, ShieldAlert, XCircle, Zap } from "lucide-react";
 import Link from "next/link";
+import { Escuchar } from "@/components/mype/Escuchar";
 import { buttonVariants } from "@/components/ui/button";
 import { useEvaluacionMype } from "@/lib/hooks";
 import { RIESGO_LABEL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { useMype } from "@/store/mype";
 
+// Pocas palabras: un color, una frase, tres números y un solo paso.
 const ESTADO = {
-  verde: { titulo: "Su negocio está bien", texto: "Con sus números de hoy, el negocio aguanta incluso un mal escenario.", clase: "bg-[#E7F4EC] text-semaforo-verde", punto: "bg-semaforo-verde" },
-  ambar: { titulo: "Su negocio necesita atención", texto: "Hoy funciona, pero le faltan algunas cosas para estar protegido. Vea abajo qué hacer.", clase: "bg-oro-light text-semaforo-ambarTexto", punto: "bg-semaforo-ambar" },
-  rojo: { titulo: "Su negocio está en riesgo", texto: "Si llega un golpe fuerte, el dinero no alcanzaría. Hay pasos que puede dar desde hoy.", clase: "bg-[#FBEAE8] text-semaforo-rojo", punto: "bg-semaforo-rojo" },
+  verde: { titulo: "Su negocio está bien", texto: "Aguanta aunque le vaya mal.", icono: CheckCircle2, clase: "bg-[#E7F4EC] text-semaforo-verde" },
+  ambar: { titulo: "Necesita atención", texto: "Funciona, pero le falta protección.", icono: AlertTriangle, clase: "bg-oro-light text-semaforo-ambarTexto" },
+  rojo: { titulo: "Está en riesgo", texto: "Si llega un golpe fuerte, no alcanzaría.", icono: XCircle, clase: "bg-[#FBEAE8] text-semaforo-rojo" },
 } as const;
 
-function Tarjeta({ icono: I, titulo, valor, detalle, href, cta }: { icono: typeof Zap; titulo: string; valor: string; detalle: string; href: string; cta: string }) {
+function Cuadro({ icono: I, etiqueta, valor, href, tono = "normal" }: { icono: typeof Zap; etiqueta: string; valor: string; href: string; tono?: "normal" | "bien" | "mal" }) {
   return (
-    <div className="flex flex-col rounded-2xl border border-linea bg-white p-5 shadow-panel">
-      <div className="flex items-center gap-2 text-sm font-semibold text-tinta-suave">
-        <I className="h-5 w-5 text-andino" /> {titulo}
-      </div>
-      <div className="tabular mt-2 font-display text-3xl font-bold">{valor}</div>
-      <p className="mt-1 flex-1 text-[15px] text-tinta-suave">{detalle}</p>
-      <Link href={href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-andino hover:gap-2">
-        {cta} <ArrowRight className="h-4 w-4" />
-      </Link>
-    </div>
+    <Link
+      href={href}
+      className="group flex items-center gap-4 rounded-2xl border border-linea bg-white p-5 shadow-panel transition hover:-translate-y-0.5 hover:border-andino hover:shadow-lg"
+    >
+      <span
+        className={cn(
+          "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl",
+          tono === "bien" ? "bg-[#E7F4EC] text-semaforo-verde" : tono === "mal" ? "bg-[#FBEAE8] text-semaforo-rojo" : "bg-andino-light text-andino",
+        )}
+      >
+        <I className="h-7 w-7" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-medium text-tinta-suave">{etiqueta}</span>
+        <span className="tabular block font-display text-2xl font-bold leading-tight sm:text-[28px]">{valor}</span>
+      </span>
+      <ArrowRight className="h-5 w-5 shrink-0 text-tinta-tenue transition group-hover:translate-x-1 group-hover:text-andino" />
+    </Link>
   );
 }
 
@@ -33,107 +43,106 @@ export default function ResumenPage() {
   const ev = useEvaluacionMype();
   const nombre = useMype((s) => s.perfil.nombreComercial);
   const riesgo = useMype((s) => s.riesgo);
+  const e = useMype((s) => s.entrada);
+  const ventas = useMype((s) => s.ventas.length);
+  const mesesAlta = useMype((s) => s.perfil.mesesAlta?.length ?? 0);
 
   if (ev.diagnostico.estado === "incompleto" || !ev.escenarios) {
     return (
-      <div className="mx-auto grid max-w-xl gap-4 py-10 text-center">
-        <MessageCircle className="mx-auto h-12 w-12 text-andino" />
-        <h1 className="font-display text-3xl font-bold">Empecemos con 5 preguntas</h1>
-        <p className="text-lg text-tinta-suave">Cuánto vende, cuánto gasta, cuánto paga de cuota y cuánto tiene guardado. Si no sabe un dato, puede responder «no sé».</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/mype/asistente" className={cn(buttonVariants({ size: "lg" }))}>
-            Responder con el asistente <ArrowRight />
-          </Link>
-          <Link href="/mype/perfil" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>
-            Llenar un formulario
-          </Link>
-        </div>
+      <div className="mx-auto grid max-w-md gap-5 py-10 text-center">
+        <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-andino-light">
+          <MessageCircle className="h-10 w-10 text-andino" />
+        </span>
+        <h1 className="font-display text-3xl font-bold">Empecemos</h1>
+        <p className="text-lg text-tinta-suave">5 preguntas. Si no sabe, diga «no sé».</p>
+        <Link href="/mype/asistente" className={cn(buttonVariants({ size: "lg" }), "h-14 text-lg")}>
+          Responder <ArrowRight />
+        </Link>
       </div>
     );
   }
 
   const nivel = ev.diagnostico.nivel ?? "ambar";
   const est = ESTADO[nivel];
+  const IconoEstado = est.icono;
   const sev = ev.escenarios.severo;
   const nor = ev.escenarios.normal;
   const f = ev.financiamiento;
   const puede = f.decision === "credito_sugerido" && f.monto !== null;
+  const aguanta = sev.brecha <= 0;
+  const paso = ev.reglas[0];
+
+  // Avance: pequeñas metas para que vuelva y complete.
+  const metas = [
+    { hecho: true, texto: "Sus 5 datos", href: "/mype/perfil" },
+    { hecho: ventas > 0 || e.registraVentas === true, texto: "Anotar ventas", href: "/mype/ventas" },
+    { hecho: mesesAlta > 0, texto: "Marcar sus meses buenos", href: "/mype/calendario" },
+    { hecho: (e.cajaDisponible ?? 0) >= (e.costosFijosMensuales ?? 0) + (e.cuotaActual ?? 0), texto: "Ahorrar 1 mes de gastos", href: "/mype/asesoramiento" },
+  ];
+  const hechas = metas.filter((m) => m.hecho).length;
+
+  const textoVoz = `${est.titulo}. ${est.texto} En un mes normal le quedan ${soles(nor.flujoLibre)}. ${
+    aguanta ? `Si llega ${RIESGO_LABEL[riesgo]} fuerte, su caja aguanta.` : `Si llega ${RIESGO_LABEL[riesgo]} fuerte, le faltarían ${soles(sev.brecha)}.`
+  } ${puede ? `Podría pedir hasta ${soles(f.monto)}.` : "Hoy no conviene pedir un préstamo."}${paso ? ` Su próximo paso: ${paso.titulo}.` : ""}`;
 
   return (
-    <div className="grid gap-6">
-      <section className={cn("rounded-2xl p-6 sm:p-8", est.clase)} data-guia="estado">
-        <div className="text-sm font-semibold uppercase tracking-wide opacity-80">{nombre || "Mi negocio"}</div>
-        <h1 className="mt-1 flex items-center gap-3 font-display text-3xl font-bold sm:text-4xl">
-          <span className={cn("h-4 w-4 shrink-0 rounded-full", est.punto)} aria-hidden />
-          {est.titulo}
-        </h1>
-        <p className="mt-2 max-w-2xl text-lg text-tinta">{est.texto}</p>
+    <div className="mx-auto grid max-w-3xl gap-5">
+      <section className={cn("rounded-3xl p-6 sm:p-8", est.clase)} data-guia="estado">
+        <div className="flex items-start gap-4">
+          <IconoEstado className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" strokeWidth={2.2} />
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-sm font-semibold opacity-80">{nombre || "Mi negocio"}</div>
+            <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{est.titulo}</h1>
+            <p className="mt-1 text-lg text-tinta">{est.texto}</p>
+          </div>
+        </div>
+        <Escuchar texto={textoVoz} claro className="mt-4" />
       </section>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Tarjeta
-          icono={PiggyBank}
-          titulo="En un mes normal le queda"
-          valor={soles(nor.flujoLibre)}
-          detalle={nor.flujoLibre >= 0 ? "Después de pagar costos, gastos fijos y su cuota." : "Sus gastos son mayores que sus ingresos: revise sus cuentas."}
-          href="/mype/ventas"
-          cta="Anotar entradas y salidas"
-        />
-        <Tarjeta
-          icono={CalendarClock}
-          titulo={`Si llega fuerte: ${RIESGO_LABEL[riesgo]}`}
-          valor={sev.brecha > 0 ? `Le faltarían ${soles(sev.brecha)}` : "Su caja aguanta"}
-          detalle={
-            sev.brecha > 0
-              ? `Su dinero alcanzaría para ${textoMeses(sev.autonomiaMeses)}.`
-              : sev.flujoLibre >= 0
-                ? "Aun en el peor escenario sigue ganando algo cada mes."
-                : `Pierde dinero cada mes, pero su ahorro cubre el periodo.`
-          }
+      <div className="grid gap-3">
+        <Cuadro icono={PiggyBank} etiqueta="Le queda al mes" valor={soles(nor.flujoLibre)} href="/mype/ventas" tono={nor.flujoLibre >= 0 ? "normal" : "mal"} />
+        <Cuadro
+          icono={aguanta ? ShieldCheck : ShieldAlert}
+          etiqueta={`Si llega: ${RIESGO_LABEL[riesgo]}`}
+          valor={aguanta ? "Aguanta" : `Faltan ${soles(sev.brecha)}`}
           href="/mype/riesgos"
-          cta="Probar otros riesgos"
+          tono={aguanta ? "bien" : "mal"}
         />
-        <Tarjeta
-          icono={HandCoins}
-          titulo="Financiamiento"
-          valor={puede ? `Hasta ${soles(f.monto)}` : "Hoy no conviene endeudarse"}
-          detalle={puede ? `Cuota aproximada de ${soles(f.cuota)} al mes en ${f.plazoMeses} meses (simulación).` : f.textoSimple}
-          href="/mype/financiamiento"
-          cta={puede ? "Ver cómo pedirlo" : "Ver alternativas"}
-        />
+        <Cuadro icono={HandCoins} etiqueta="Puede pedir" valor={puede ? `Hasta ${soles(f.monto)}` : "Mejor no ahora"} href="/mype/financiamiento" />
       </div>
 
-      {ev.reglas.length > 0 && (
-        <section className="rounded-2xl border border-linea bg-white p-5 shadow-panel" data-guia="pasos">
-          <h2 className="font-display text-xl font-bold">Qué hacer ahora</h2>
-          <ol className="mt-3 grid gap-3">
-            {ev.reglas.slice(0, 3).map((r, i) => (
-              <li key={r.id} className="flex gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-andino text-sm font-bold text-white">{i + 1}</span>
-                <div>
-                  <div className="font-semibold">{r.titulo}</div>
-                  <div className="text-[15px] text-tinta-suave">{r.pasos[0]}</div>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <Link href="/mype/asesoramiento" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-andino">
-            Ver todos los consejos <ArrowRight className="h-4 w-4" />
-          </Link>
-        </section>
+      {paso && (
+        <Link href="/mype/asesoramiento" className="flex items-center gap-4 rounded-2xl bg-andino p-5 text-white shadow-lg transition hover:bg-andino-dark" data-guia="pasos">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 font-display text-xl font-bold">1</span>
+          <span className="flex-1">
+            <span className="block text-sm font-semibold text-white/75">Su próximo paso</span>
+            <span className="block text-lg font-bold leading-snug">{paso.titulo}</span>
+          </span>
+          <ArrowRight className="h-6 w-6 shrink-0" />
+        </Link>
       )}
 
-      <p className="text-center text-sm text-tinta-tenue">
-        ¿Cambiaron sus números?{" "}
-        <Link href="/mype/perfil" className="font-semibold text-andino underline">
-          Actualice sus datos
-        </Link>{" "}
-        · Para presentar a una entidad:{" "}
-        <Link href="/mype/pasaporte" className="font-semibold text-andino underline">
-          descargue su carpeta
-        </Link>
-        .
-      </p>
+      <section className="rounded-2xl border border-linea bg-white p-5 shadow-panel">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-lg font-bold">Su avance</h2>
+          <span className="text-sm font-semibold text-andino">
+            {hechas} de {metas.length}
+          </span>
+        </div>
+        <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-arena">
+          <div className="h-full rounded-full bg-andino transition-all duration-700" style={{ width: `${(hechas / metas.length) * 100}%` }} />
+        </div>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {metas.map((m) => (
+            <li key={m.texto}>
+              <Link href={m.href} className={cn("flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-[15px] font-medium transition hover:bg-andino-wash", m.hecho && "text-tinta-suave")}>
+                {m.hecho ? <CheckCircle2 className="h-6 w-6 shrink-0 text-semaforo-verde" /> : <Circle className="h-6 w-6 shrink-0 text-tinta-tenue" />}
+                <span className={cn(m.hecho && "line-through decoration-tinta-tenue")}>{m.texto}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

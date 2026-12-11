@@ -16,14 +16,16 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 import { useState } from "react";
+import { Escuchar } from "@/components/mype/Escuchar";
 import { CampoNumero } from "@/components/mype/CampoNumero";
 import { CajaChart, ReglasList, ScenarioCards } from "@/components/mype/Resultados";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useEvaluacionMype } from "@/lib/hooks";
-import { ESCENARIO_COLOR, ESCENARIO_LABEL, RIESGO_LABEL } from "@/lib/labels";
+import { ESCENARIO_LABEL, RIESGO_LABEL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { useMype } from "@/store/mype";
 
@@ -78,11 +80,11 @@ function BotonRiesgo({ r, I, activo, onClick }: { r: Riesgo; I: LucideIcon; acti
       onClick={onClick}
       aria-pressed={activo}
       className={cn(
-        "flex min-h-16 items-center gap-2 rounded-xl border-2 px-3 py-2 text-left text-sm font-semibold transition",
-        activo ? "border-andino bg-andino-light text-andino-dark" : "border-linea bg-white hover:border-andino/50",
+        "flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-3 text-center text-[14px] font-semibold leading-tight transition",
+        activo ? "border-andino bg-andino text-white shadow-lg" : "border-linea bg-white hover:border-andino/50",
       )}
     >
-      <I className="h-6 w-6 shrink-0" />
+      <I className="h-8 w-8 shrink-0" />
       {RIESGO_LABEL[r]}
     </button>
   );
@@ -124,7 +126,7 @@ export default function RiesgosPage() {
 
   return (
     <>
-      <PageHeader vista="riesgos" titulo="¿Y si pasa algo?" descripcion="Elija qué le preocupa. Le mostramos cómo quedaría su dinero si pasa un poco o si pasa fuerte." />
+      <PageHeader vista="riesgos" titulo="¿Y si pasa algo?" descripcion="Toque lo que le preocupa." />
 
       <section className="grid gap-3" data-guia="riesgos">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -135,24 +137,48 @@ export default function RiesgosPage() {
         </div>
         {!verOtros && (
           <button className="w-fit text-sm font-semibold text-andino underline" onClick={() => setVerOtros(true)}>
-            Ver otros riesgos
+            Ver más problemas
           </button>
         )}
       </section>
 
-      <section className="mt-6 grid gap-4 rounded-2xl border border-linea bg-white p-5 shadow-panel">
-        <h2 className="font-display text-2xl font-bold">{RIESGO_LABEL[riesgo]}: así quedaría su negocio</h2>
-        <ul className="grid gap-2 text-[17px]">
-          <li>
-            <b style={{ color: ESCENARIO_COLOR.moderado }}>Si pasa un poco:</b> {frase(mod)}
-          </li>
-          <li>
-            <b style={{ color: ESCENARIO_COLOR.severo }}>Si pasa fuerte:</b> {frase(sev)}
-          </li>
-        </ul>
-        <ScenarioCards escenarios={ev.escenarios} />
-        <details className="rounded-xl bg-arena p-3">
-          <summary className="cursor-pointer font-semibold">Ver el gráfico de mi caja mes a mes</summary>
+      <section
+        className={cn("mt-6 rounded-3xl p-6", sev.brecha > 0 ? "bg-[#FBEAE8]" : "bg-[#E7F4EC]")}
+        aria-live="polite"
+      >
+        <div className="flex items-start gap-4">
+          {sev.brecha > 0 ? (
+            <XCircle className="h-14 w-14 shrink-0 text-semaforo-rojo" strokeWidth={2.2} />
+          ) : (
+            <CheckCircle2 className="h-14 w-14 shrink-0 text-semaforo-verde" strokeWidth={2.2} />
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-semibold text-tinta-suave">Si llega fuerte: {RIESGO_LABEL[riesgo]}</div>
+            <h2 className={cn("font-display text-3xl font-bold leading-tight", sev.brecha > 0 ? "text-semaforo-rojo" : "text-semaforo-verde")}>
+              {sev.brecha > 0 ? `Le faltarían ${soles(sev.brecha)}` : "Su negocio aguanta"}
+            </h2>
+            <p className="mt-1 text-lg text-tinta">
+              {sev.brecha > 0
+                ? `Su dinero alcanza para ${textoMeses(sev.autonomiaMeses)}.`
+                : sev.flujoLibre >= 0
+                  ? `Cada mes le quedarían ${soles(sev.flujoLibre)}.`
+                  : "Pierde algo cada mes, pero su ahorro alcanza."}
+            </p>
+          </div>
+        </div>
+        <Escuchar
+          claro
+          className="mt-4"
+          texto={`Si llega ${RIESGO_LABEL[riesgo]} fuerte, ${frase(sev)} Si pasa un poco, ${frase(mod)}`}
+        />
+        <details className="mt-4 rounded-2xl bg-white/70 p-4">
+          <summary className="cursor-pointer font-semibold">Ver detalle</summary>
+          <p className="mt-2 text-[15px]">
+            <b>Si pasa un poco:</b> {frase(mod)}
+          </p>
+          <div className="mt-3">
+            <ScenarioCards escenarios={ev.escenarios} />
+          </div>
           <div className="mt-3">
             <CajaChart escenarios={ev.escenarios} />
           </div>
@@ -160,12 +186,12 @@ export default function RiesgosPage() {
       </section>
 
       <section className="mt-6">
-        <h2 className="mb-3 font-display text-xl font-bold">Qué puede hacer</h2>
-        <ReglasList reglas={ev.reglas} max={4} />
+        <h2 className="mb-3 font-display text-xl font-bold">Qué hacer</h2>
+        <ReglasList reglas={ev.reglas} max={2} />
       </section>
 
       <details className="mt-6 rounded-2xl border border-linea bg-white p-5" data-guia="controles" open={editado}>
-        <summary className="cursor-pointer font-display text-lg font-bold">Ajustar los números (avanzado)</summary>
+        <summary className="cursor-pointer font-display text-lg font-bold">Cambiar los números</summary>
         <p className="mt-1 text-sm text-tinta-suave">Los valores por defecto son supuestos de ejemplo, no pronósticos. Cámbielos si conoce mejor su caso.</p>
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           <div className="grid content-start gap-4">
